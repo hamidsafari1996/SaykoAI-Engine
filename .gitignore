@@ -1,15 +1,12 @@
-# Composer dependencies (will be installed by CI)
-saykoai-engine/vendor/
+# Composer (installed in CI; not committed locally)
+/vendor/
 
-# Composer lock file (optional - keep if you want)
-# saykoai-engine/composer.lock
-
-# IDE files
+# IDE
 .cursor/
 .vscode/
 .idea/
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
 
@@ -20,6 +17,7 @@ Thumbs.db
 .env
 .env.*
 
-# Build artifacts
+# Local / CI build output
+/dist/
 *.zip
 *.tar.gz

@@ -1,13 +1,21 @@
-name: Build SaykoAI Engine Plugin for Production
+name: Build SaykoAI Engine
 
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version for the build (e.g. 1.0.0). Defaults to the Plugin Version header.'
+        required: false
+        type: string
 
 permissions:
   contents: write
+
+env:
+  PLUGIN_SLUG: saykoai-engine
 
 jobs:
   build:
@@ -22,25 +30,73 @@ jobs:
         with:
           php-version: '8.2'
           tools: composer
+          coverage: none
 
-      - name: Install Composer dependencies (production only)
+      - name: Detect tests
+        id: detect-tests
         run: |
-          if [ -f "composer.json" ]; then
-            echo "📦 Installing Composer dependencies (no dev)..."
-            composer install --no-dev --no-interaction --no-progress --optimize-autoloader
-            echo "✅ Composer autoloader generated"
+          HAS_TESTS=false
+          if [ -f phpunit.xml ] || [ -f phpunit.xml.dist ]; then
+            HAS_TESTS=true
+          elif [ -d tests ] && find tests -type f \( -name '*Test.php' -o -name '*test.php' \) -print -quit | grep -q .; then
+            HAS_TESTS=true
+          fi
+          echo "has_tests=$HAS_TESTS" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_TESTS" = true ]; then
+            echo "Tests detected — will run PHPUnit."
           else
-            echo "No composer.json found"
+            echo "No tests detected — skipping test step."
           fi
 
-      - name: Create clean directory
-        run: mkdir clean-plugin
+      - name: Install Composer dependencies (with dev, for tests)
+        if: steps.detect-tests.outputs.has_tests == 'true'
+        run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Copy essential plugin files
+      - name: Run PHPUnit
+        if: steps.detect-tests.outputs.has_tests == 'true'
         run: |
-          rsync -av \
+          if [ -f vendor/bin/phpunit ]; then
+            vendor/bin/phpunit
+          else
+            echo "::error::Tests are configured but phpunit/phpunit is not installed. Add it to require-dev in composer.json."
+            exit 1
+          fi
+
+      - name: Install Composer dependencies (production)
+        if: hashFiles('composer.json') != ''
+        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader --prefer-dist
+
+      - name: Resolve build version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION=$(grep -i "^[[:space:]]*\\*[[:space:]]*Version:" saykoai-engine.php | head -1 | sed -E 's/^[^:]*:[[:space:]]*//;s/[[:space:]]*$//')
+          fi
+          if [ -z "$VERSION" ]; then
+            VERSION="dev"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Build version: $VERSION"
+
+      - name: Assemble ThemeForest-ready package
+        run: |
+          STAGING="dist/${PLUGIN_SLUG}"
+          rm -rf dist
+          mkdir -p "$STAGING"
+
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.cursor' \
+            --exclude='.vscode' \
+            --exclude='.idea' \
+            --exclude='.DS_Store' \
+            --exclude='Thumbs.db' \
             --exclude='node_modules' \
-            --exclude='vendor' \
             --exclude='tests' \
             --exclude='__tests__' \
             --exclude='*.test.php' \
@@ -50,70 +106,70 @@ jobs:
             --exclude='composer.lock' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
-            --exclude='.git' \
-            --exclude='.gitignore' \
-            --exclude='.github' \
-            --exclude='.cursor' \
-            --exclude='.vscode' \
-            --exclude='.idea' \
-            --exclude='.DS_Store' \
-            --exclude='Thumbs.db' \
+            --exclude='.env' \
+            --exclude='.env.*' \
             --exclude='*.log' \
-            --exclude='.env*' \
-            --exclude='README.md' \
-            --exclude='CHANGELOG.md' \
-            ./ clean-plugin/
-          # توجه: از ./ استفاده شده نه saykoai-engine/
+            --exclude='dist' \
+            --exclude='*.zip' \
+            --exclude='*.tar.gz' \
+            ./ "$STAGING/"
 
-      - name: Verify plugin structure
-        run: |
-          if [ ! -f "clean-plugin/saykoai-engine.php" ]; then
-            echo "❌ Error: saykoai-engine.php not found in root!"
-            echo "   Files in root:"
-            ls -la clean-plugin/
+          if [ ! -f "$STAGING/saykoai-engine.php" ]; then
+            echo "::error::Main plugin file saykoai-engine.php not found in package."
             exit 1
           fi
-          echo "✅ Plugin main file found"
-          
-          if [ -f "clean-plugin/vendor/autoload.php" ]; then
-            echo "⚠️ Warning: vendor/ was not excluded - checking..."
-            # If vendor exists, it will be included (but we excluded it)
+
+          if [ ! -f "$STAGING/readme.txt" ]; then
+            echo "::warning::readme.txt is missing (recommended for ThemeForest / WordPress.org)."
           fi
 
-      - name: Extract plugin name
-        id: plugin-name
-        run: |
-          PLUGIN_NAME=$(grep -i "^ *Plugin Name:" clean-plugin/saykoai-engine.php | head -1 | sed 's/^ *Plugin Name: *//i' | sed 's/ *$//' | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
-          if [ -z "$PLUGIN_NAME" ]; then
-            PLUGIN_NAME="saykoai-engine"
-          fi
-          echo "name=$PLUGIN_NAME" >> $GITHUB_OUTPUT
-          echo "Plugin name: $PLUGIN_NAME"
+          echo "Package contents:"
+          find "$STAGING" -maxdepth 2 -type f | head -30
 
       - name: Create ZIP archive
+        id: zip
         run: |
-          cd clean-plugin
-          ZIP_NAME="${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip"
-          zip -r "../$ZIP_NAME" . -x "*.DS_Store" -x "*__MACOSX*"
+          VERSION="${{ steps.version.outputs.version }}"
+          ZIP_NAME="${PLUGIN_SLUG}-${VERSION}.zip"
+          cd dist
+          zip -r "../$ZIP_NAME" "${PLUGIN_SLUG}" -x "*.DS_Store" -x "*__MACOSX*"
           cd ..
-          echo "✅ Created: $ZIP_NAME"
-          ls -lh *.zip
+          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+          ls -lh "$ZIP_NAME"
 
-      - name: Upload to GitHub Releases
-        uses: softprops/action-gh-release@v1
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
-          files: "*.zip"
+          name: ${{ env.PLUGIN_SLUG }}-${{ steps.version.outputs.version }}
+          path: ${{ steps.zip.outputs.zip_name }}
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.zip.outputs.zip_name }}
           generate_release_notes: true
-          name: "SaykoAI Engine ${{ github.ref_name }}"
-          draft: false
-          prerelease: false
+          name: SaykoAI Engine ${{ github.ref_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build summary
         run: |
-          echo "## 🎉 Build completed successfully!" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Plugin:** ${{ steps.plugin-name.outputs.name }}" >> $GITHUB_STEP_SUMMARY
-          echo "**Version:** ${GITHUB_REF_NAME#v}" >> $GITHUB_STEP_SUMMARY
-          echo "**ZIP file:** ${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Build completed"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Plugin** | \`${PLUGIN_SLUG}\` |"
+            echo "| **Version** | \`${{ steps.version.outputs.version }}\` |"
+            echo "| **ZIP** | \`${{ steps.zip.outputs.zip_name }}\` |"
+            echo "| **Tests** | ${{ steps.detect-tests.outputs.has_tests == 'true' && 'ran' || 'skipped (none found)' }} |"
+            echo ""
+            echo "The ZIP contains a \`${PLUGIN_SLUG}/\` folder at the root (WordPress / ThemeForest layout)."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo ""
+              echo "Download the artifact from this workflow run, or push a tag \`v*\` to publish a GitHub Release."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
