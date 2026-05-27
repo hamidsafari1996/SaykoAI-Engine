@@ -25,23 +25,22 @@ jobs:
 
       - name: Install Composer dependencies (production only)
         run: |
-          cd saykoai-engine
           if [ -f "composer.json" ]; then
             echo "📦 Installing Composer dependencies (no dev)..."
             composer install --no-dev --no-interaction --no-progress --optimize-autoloader
             echo "✅ Composer autoloader generated"
-            # Remove composer.json and composer.lock from vendor? No, keep them out via rsync
           else
             echo "No composer.json found"
           fi
 
       - name: Create clean directory
-        run: mkdir clean-saykoai-engine
+        run: mkdir clean-plugin
 
       - name: Copy essential plugin files
         run: |
           rsync -av \
             --exclude='node_modules' \
+            --exclude='vendor' \
             --exclude='tests' \
             --exclude='__tests__' \
             --exclude='*.test.php' \
@@ -63,28 +62,28 @@ jobs:
             --exclude='.env*' \
             --exclude='README.md' \
             --exclude='CHANGELOG.md' \
-            saykoai-engine/ clean-saykoai-engine/
-          # vendor/ is NOT excluded - it stays for autoloader
+            ./ clean-plugin/
+          # توجه: از ./ استفاده شده نه saykoai-engine/
 
       - name: Verify plugin structure
         run: |
-          if [ ! -f "clean-saykoai-engine/saykoai-engine.php" ]; then
-            echo "❌ Error: saykoai-engine.php not found!"
+          if [ ! -f "clean-plugin/saykoai-engine.php" ]; then
+            echo "❌ Error: saykoai-engine.php not found in root!"
+            echo "   Files in root:"
+            ls -la clean-plugin/
             exit 1
           fi
           echo "✅ Plugin main file found"
           
-          # Check if vendor/autoload.php exists (if composer was used)
-          if [ -f "clean-saykoai-engine/vendor/autoload.php" ]; then
-            echo "✅ Composer autoloader found"
-          else
-            echo "⚠️ No vendor/autoload.php found - plugin may not work"
+          if [ -f "clean-plugin/vendor/autoload.php" ]; then
+            echo "⚠️ Warning: vendor/ was not excluded - checking..."
+            # If vendor exists, it will be included (but we excluded it)
           fi
 
       - name: Extract plugin name
         id: plugin-name
         run: |
-          PLUGIN_NAME=$(grep -i "^ *Plugin Name:" clean-saykoai-engine/saykoai-engine.php | head -1 | sed 's/^ *Plugin Name: *//i' | sed 's/ *$//' | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
+          PLUGIN_NAME=$(grep -i "^ *Plugin Name:" clean-plugin/saykoai-engine.php | head -1 | sed 's/^ *Plugin Name: *//i' | sed 's/ *$//' | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
           if [ -z "$PLUGIN_NAME" ]; then
             PLUGIN_NAME="saykoai-engine"
           fi
@@ -93,7 +92,7 @@ jobs:
 
       - name: Create ZIP archive
         run: |
-          cd clean-saykoai-engine
+          cd clean-plugin
           ZIP_NAME="${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip"
           zip -r "../$ZIP_NAME" . -x "*.DS_Store" -x "*__MACOSX*"
           cd ..
@@ -118,9 +117,3 @@ jobs:
           echo "**Plugin:** ${{ steps.plugin-name.outputs.name }}" >> $GITHUB_STEP_SUMMARY
           echo "**Version:** ${GITHUB_REF_NAME#v}" >> $GITHUB_STEP_SUMMARY
           echo "**ZIP file:** ${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### Included in ZIP:" >> $GITHUB_STEP_SUMMARY
-          echo "- ✅ All PHP files" >> $GITHUB_STEP_SUMMARY
-          echo "- ✅ `src/` directory (PSR-4)" >> $GITHUB_STEP_SUMMARY
-          echo "- ✅ `vendor/` (only autoloader, no dev tools)" >> $GITHUB_STEP_SUMMARY
-          echo "- ❌ Composer.json and Composer.lock removed" >> $GITHUB_STEP_SUMMARY
