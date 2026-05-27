@@ -1,0 +1,126 @@
+name: Build SaykoAI Engine Plugin for Production
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: Install Composer dependencies (production only)
+        run: |
+          cd saykoai-engine
+          if [ -f "composer.json" ]; then
+            echo "📦 Installing Composer dependencies (no dev)..."
+            composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+            echo "✅ Composer autoloader generated"
+            # Remove composer.json and composer.lock from vendor? No, keep them out via rsync
+          else
+            echo "No composer.json found"
+          fi
+
+      - name: Create clean directory
+        run: mkdir clean-saykoai-engine
+
+      - name: Copy essential plugin files
+        run: |
+          rsync -av \
+            --exclude='node_modules' \
+            --exclude='tests' \
+            --exclude='__tests__' \
+            --exclude='*.test.php' \
+            --exclude='phpunit.xml' \
+            --exclude='phpunit.xml.dist' \
+            --exclude='composer.json' \
+            --exclude='composer.lock' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='.git' \
+            --exclude='.gitignore' \
+            --exclude='.github' \
+            --exclude='.cursor' \
+            --exclude='.vscode' \
+            --exclude='.idea' \
+            --exclude='.DS_Store' \
+            --exclude='Thumbs.db' \
+            --exclude='*.log' \
+            --exclude='.env*' \
+            --exclude='README.md' \
+            --exclude='CHANGELOG.md' \
+            saykoai-engine/ clean-saykoai-engine/
+          # vendor/ is NOT excluded - it stays for autoloader
+
+      - name: Verify plugin structure
+        run: |
+          if [ ! -f "clean-saykoai-engine/saykoai-engine.php" ]; then
+            echo "❌ Error: saykoai-engine.php not found!"
+            exit 1
+          fi
+          echo "✅ Plugin main file found"
+          
+          # Check if vendor/autoload.php exists (if composer was used)
+          if [ -f "clean-saykoai-engine/vendor/autoload.php" ]; then
+            echo "✅ Composer autoloader found"
+          else
+            echo "⚠️ No vendor/autoload.php found - plugin may not work"
+          fi
+
+      - name: Extract plugin name
+        id: plugin-name
+        run: |
+          PLUGIN_NAME=$(grep -i "^ *Plugin Name:" clean-saykoai-engine/saykoai-engine.php | head -1 | sed 's/^ *Plugin Name: *//i' | sed 's/ *$//' | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
+          if [ -z "$PLUGIN_NAME" ]; then
+            PLUGIN_NAME="saykoai-engine"
+          fi
+          echo "name=$PLUGIN_NAME" >> $GITHUB_OUTPUT
+          echo "Plugin name: $PLUGIN_NAME"
+
+      - name: Create ZIP archive
+        run: |
+          cd clean-saykoai-engine
+          ZIP_NAME="${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip"
+          zip -r "../$ZIP_NAME" . -x "*.DS_Store" -x "*__MACOSX*"
+          cd ..
+          echo "✅ Created: $ZIP_NAME"
+          ls -lh *.zip
+
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v1
+        with:
+          files: "*.zip"
+          generate_release_notes: true
+          name: "SaykoAI Engine ${{ github.ref_name }}"
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build summary
+        run: |
+          echo "## 🎉 Build completed successfully!" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Plugin:** ${{ steps.plugin-name.outputs.name }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Version:** ${GITHUB_REF_NAME#v}" >> $GITHUB_STEP_SUMMARY
+          echo "**ZIP file:** ${{ steps.plugin-name.outputs.name }}-${GITHUB_REF_NAME#v}.zip" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Included in ZIP:" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ All PHP files" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ `src/` directory (PSR-4)" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ `vendor/` (only autoloader, no dev tools)" >> $GITHUB_STEP_SUMMARY
+          echo "- ❌ Composer.json and Composer.lock removed" >> $GITHUB_STEP_SUMMARY

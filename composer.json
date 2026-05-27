@@ -1,0 +1,31 @@
+{
+    "name": "saykoai/engine",
+    "description": "Advanced template engine and chat system for WordPress",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "SaykoAI",
+            "email": "info@saykoai.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "SaykoAI\\Engine\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SaykoAI\\Engine\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "*"
+    }
+}

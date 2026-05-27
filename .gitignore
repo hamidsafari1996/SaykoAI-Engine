@@ -1,0 +1,25 @@
+# Composer dependencies (will be installed by CI)
+saykoai-engine/vendor/
+
+# Composer lock file (optional - keep if you want)
+# saykoai-engine/composer.lock
+
+# IDE files
+.cursor/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# Build artifacts
+*.zip
+*.tar.gz
