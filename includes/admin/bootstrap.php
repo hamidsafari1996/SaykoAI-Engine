@@ -1,0 +1,21 @@
+<?php
+/**
+ * Bootstrap SaykoAI Engine admin dashboard and related services.
+ *
+ * @package SaykoAI_Engine
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once SAYKOAI_ENGINE_PLUGIN_DIR . 'includes/admin/helpers.php';
+require_once saykoai_engine_admin_path( 'class-saykoai-custom-fonts.php' );
+
+new SaykoAI_Custom_Fonts();
+
+if ( is_admin() ) {
+	require_once saykoai_engine_admin_path( 'class-saykoai-admin.php' );
+	require_once saykoai_engine_admin_path( 'class-saykoai-plugin-installer.php' );
+	require_once saykoai_engine_admin_path( 'starter-sites/class-starter-sites.php' );
+}

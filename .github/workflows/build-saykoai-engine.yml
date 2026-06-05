@@ -1,3 +1,10 @@
+# Build SaykoAI Engine plugin for ThemeForest / production distribution
+#
+# Ships the template engine, chat system, and SaykoAI admin dashboard
+# (page=saykoai-dashboard), including starter sites, custom fonts, and admin assets.
+#
+# Output: saykoai-engine-{version}.zip with folder saykoai-engine/ at the root.
+
 name: Build SaykoAI Engine
 
 on:
@@ -124,7 +131,42 @@ jobs:
           fi
 
           echo "Package contents:"
-          find "$STAGING" -maxdepth 2 -type f | head -30
+          find "$STAGING" -maxdepth 3 -type f | head -40
+
+      - name: Verify plugin structure
+        run: |
+          PLUGIN="dist/${PLUGIN_SLUG}"
+          missing=0
+
+          for file in \
+            saykoai-engine.php \
+            readme.txt \
+            includes/admin/bootstrap.php \
+            includes/admin/class-saykoai-admin.php \
+            includes/admin/class-saykoai-custom-fonts.php \
+            assets/admin/css/admin-min.css \
+            assets/admin/js/admin-dashboard.js \
+            assets/admin/js/starter-sites.js \
+            assets/admin/js/admin-plugin-installer.js \
+            assets/admin/images/saykologo.svg
+          do
+            if [ ! -f "$PLUGIN/$file" ]; then
+              echo "::error::Required file missing: $file"
+              missing=1
+            fi
+          done
+
+          if [ ! -d "$PLUGIN/includes/admin/starter-sites" ]; then
+            echo "::error::Starter sites module missing: includes/admin/starter-sites/"
+            missing=1
+          fi
+
+          if [ ! -d "$PLUGIN/includes/admin/views" ]; then
+            echo "::error::Dashboard views missing: includes/admin/views/"
+            missing=1
+          fi
+
+          exit $missing
 
       - name: Create ZIP archive
         id: zip
@@ -169,8 +211,11 @@ jobs:
             echo "| **Version** | \`${{ steps.version.outputs.version }}\` |"
             echo "| **ZIP** | \`${{ steps.zip.outputs.zip_name }}\` |"
             echo "| **Tests** | ${{ steps.detect-tests.outputs.has_tests == 'true' && 'ran' || 'skipped (none found)' }} |"
+            echo "| **Admin dashboard** | \`includes/admin/\` + \`assets/admin/\` |"
             echo ""
             echo "The ZIP contains a \`${PLUGIN_SLUG}/\` folder at the root (WordPress / ThemeForest layout)."
+            echo ""
+            echo "Registers \`page=saykoai-dashboard\` (SaykoAI menu), starter sites import, custom fonts, and template post type submenu."
             echo ""
             echo "**Release:** [v${{ steps.version.outputs.version }}](https://github.com/${{ github.repository }}/releases/tag/v${{ steps.version.outputs.version }})"
           } >> "$GITHUB_STEP_SUMMARY"

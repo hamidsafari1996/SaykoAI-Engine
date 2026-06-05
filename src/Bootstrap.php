@@ -63,6 +63,9 @@ class Bootstrap
 
         // Initialize support
         self::init_support();
+
+        // Admin dashboard (saykoai-dashboard)
+        self::init_admin();
     }
 
     /**
@@ -152,6 +155,20 @@ class Bootstrap
     {
         $assets = new Assets();
         $assets->register();
+    }
+
+    /**
+     * Initialize admin dashboard and related services.
+     *
+     * @return void
+     */
+    protected static function init_admin(): void
+    {
+        $bootstrap = SAYKOAI_ENGINE_PLUGIN_DIR . 'includes/admin/bootstrap.php';
+
+        if (file_exists($bootstrap)) {
+            require_once $bootstrap;
+        }
     }
 
     /**
