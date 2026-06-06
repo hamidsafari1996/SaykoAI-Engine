@@ -1,39 +1,25 @@
-# Copyright (C) 2026 SaykoAI
-# This file is distributed under the GPL v2 or later.
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: SaykoAI Engine 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/saykoai-engine\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: SaykoAI Engine\n"
+"POT-Creation-Date: 2026-06-06 11:34+0200\n"
+"PO-Revision-Date: 2026-06-06 11:33+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-06T09:21:51+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: saykoai-engine\n"
-
-#. Plugin Name of the plugin
-#: saykoai-engine.php
-msgid "SaykoAI Engine"
-msgstr ""
-
-#. Plugin URI of the plugin
-#. Author URI of the plugin
-#: saykoai-engine.php
-msgid "https://saykoai.com"
-msgstr ""
-
-#. Description of the plugin
-#: saykoai-engine.php
-msgid "Advanced template engine and chat system for WordPress"
-msgstr ""
-
-#. Author of the plugin
-#: saykoai-engine.php
-msgid "SaykoAI"
-msgstr ""
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: saykoai-engine.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: includes/admin/class-saykoai-admin.php:33
 msgid "SaykoAI Dashboard"
@@ -55,7 +41,9 @@ msgid "Import Content"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:141
-msgid "This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts."
+msgid ""
+"This will import posts, pages, comments, navigation menus, custom fields, "
+"terms and custom posts."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:142
@@ -72,7 +60,9 @@ msgid "Cleanup previous settings and content"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:145
-msgid "This option will remove the previous imported content and will perform a fresh and clean install."
+msgid ""
+"This option will remove the previous imported content and will perform a "
+"fresh and clean install."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:146
@@ -81,7 +71,9 @@ msgid "Install & Activate Plugins"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:147
-msgid "The following plugins are required for this starter site in order to work properly."
+msgid ""
+"The following plugins are required for this starter site in order to work "
+"properly."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:148
@@ -89,7 +81,9 @@ msgid "Installing"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:149
-msgid "Please be patient and do not refresh this page. The import process may take a while depending on your server."
+msgid ""
+"Please be patient and do not refresh this page. The import process may take "
+"a while depending on your server."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:150
@@ -274,7 +268,9 @@ msgid "Changelog"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:314
-msgid "The most innovative, intuitive and lightning fast WordPress theme. Build your next web project visually, in no time."
+msgid ""
+"The most innovative, intuitive and lightning fast WordPress theme. Build "
+"your next web project visually, in no time."
 msgstr ""
 
 #. translators: %s: tab name
@@ -326,7 +322,9 @@ msgid "We strongly recommend you to activate the SaykoAI Engine plugin."
 msgstr ""
 
 #: includes/admin/class-saykoai-plugin-installer.php:125
-msgid "This way you will have access to custom extensions, demo templates and many other awesome features."
+msgid ""
+"This way you will have access to custom extensions, demo templates and many "
+"other awesome features."
 msgstr ""
 
 #: includes/admin/class-saykoai-plugin-installer.php:134
@@ -380,7 +378,9 @@ msgid "Plugin found locally."
 msgstr ""
 
 #: includes/admin/class-saykoai-plugin-installer.php:257
-msgid "The SaykoAI Engine plugin is not available for automatic installation. Please install it manually from the plugins directory."
+msgid ""
+"The SaykoAI Engine plugin is not available for automatic installation. "
+"Please install it manually from the plugins directory."
 msgstr ""
 
 #: includes/admin/class-saykoai-plugin-installer.php:270
@@ -449,7 +449,9 @@ msgid "Could not store the demo package on the server."
 msgstr ""
 
 #: includes/admin/starter-sites/class-starter-import.php:135
-msgid "Demo content could not be saved. The package may be too large for this server."
+msgid ""
+"Demo content could not be saved. The package may be too large for this "
+"server."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-content-installer.php:36
@@ -493,14 +495,17 @@ msgid "There was an error when reading this WXR file"
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-parsers.php:60
-msgid "Details are shown above. The importer will now try again with a different parser..."
+msgid ""
+"Details are shown above. The importer will now try again with a different "
+"parser..."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-parsers.php:115
 #: includes/admin/starter-sites/import/class-parsers.php:120
-#: includes/admin/starter-sites/import/class-parsers.php:377
-#: includes/admin/starter-sites/import/class-parsers.php:594
-msgid "This does not appear to be a WXR file, missing/invalid WXR version number"
+#: includes/admin/starter-sites/import/class-parsers.php:378
+#: includes/admin/starter-sites/import/class-parsers.php:595
+msgid ""
+"This does not appear to be a WXR file, missing/invalid WXR version number"
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-plugins-installer.php:20
@@ -515,7 +520,9 @@ msgstr ""
 #. translators: %s: comma-separated plugin slugs
 #: includes/admin/starter-sites/import/class-plugins-installer.php:101
 #, php-format
-msgid "Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins)."
+msgid ""
+"Could not install required plugins: %s. Ensure ZIP files are hosted on the "
+"demo reference site (Tools → Demo Host → Bundled Plugins)."
 msgstr ""
 
 #. translators: %s: plugin slug
@@ -598,22 +605,25 @@ msgstr ""
 msgid "Remember to update the passwords and roles of imported users."
 msgstr ""
 
-#. translators: %s is the path to the WXR file.
-#: includes/admin/starter-sites/import/class-wp-importer.php:318
+#: includes/admin/starter-sites/import/class-wp-importer.php:319
 #, php-format
-msgid "The export file could not be found at <code>%s</code>. It is likely that this was caused by a permissions problem."
+msgid ""
+"The export file could not be found at <code>%s</code>. It is likely that "
+"this was caused by a permissions problem."
 msgstr ""
 
-#. translators: %s is the WXR version number.
-#: includes/admin/starter-sites/import/class-wp-importer.php:342
+#: includes/admin/starter-sites/import/class-wp-importer.php:343
 #, php-format
-msgid "This WXR file (version %s) may not be supported by this version of the importer. Please consider updating."
+msgid ""
+"This WXR file (version %s) may not be supported by this version of the "
+"importer. Please consider updating."
 msgstr ""
 
-#. translators: %s is the author's display name.
-#: includes/admin/starter-sites/import/class-wp-importer.php:375
+#: includes/admin/starter-sites/import/class-wp-importer.php:376
 #, php-format
-msgid "Failed to import author %s. Their posts will be attributed to the current user."
+msgid ""
+"Failed to import author %s. Their posts will be attributed to the current "
+"user."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-wp-importer.php:409
@@ -621,13 +631,18 @@ msgid "Assign Authors"
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-wp-importer.php:410
-msgid "To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account."
+msgid ""
+"To make it simpler for you to edit and save the imported content, you may "
+"want to reassign the author of the imported item to an existing user of this "
+"site, such as your primary administrator account."
 msgstr ""
 
-#. translators: %s is the default user role.
-#: includes/admin/starter-sites/import/class-wp-importer.php:415
+#: includes/admin/starter-sites/import/class-wp-importer.php:416
 #, php-format
-msgid "If a new user is created by WordPress, a new password will be randomly generated and the new user&#8217;s role will be set as %s. Manually changing the new user&#8217;s details will be necessary."
+msgid ""
+"If a new user is created by WordPress, a new password will be randomly "
+"generated and the new user&#8217;s role will be set as %s. Manually changing "
+"the new user&#8217;s details will be necessary."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-wp-importer.php:431
@@ -666,10 +681,11 @@ msgstr ""
 msgid "- Select -"
 msgstr ""
 
-#. translators: %s is the author's display name.
-#: includes/admin/starter-sites/import/class-wp-importer.php:536
+#: includes/admin/starter-sites/import/class-wp-importer.php:537
 #, php-format
-msgid "Failed to create new user for %s. Their posts will be attributed to the current user."
+msgid ""
+"Failed to create new user for %s. Their posts will be attributed to the "
+"current user."
 msgstr ""
 
 #. translators: %s is the category slug.
@@ -684,32 +700,27 @@ msgstr ""
 msgid "Failed to import post tag %s"
 msgstr ""
 
-#. translators: %1$s is the term taxonomy, %2$s is the term name.
-#. translators: %1$s is the taxonomy name, %2$s is the term name.
-#: includes/admin/starter-sites/import/class-wp-importer.php:724
-#: includes/admin/starter-sites/import/class-wp-importer.php:1036
+#: includes/admin/starter-sites/import/class-wp-importer.php:725
+#: includes/admin/starter-sites/import/class-wp-importer.php:1037
 #, php-format
 msgid "Failed to import %1$s %2$s"
 msgstr ""
 
-#. translators: %1$s is the post type name, %2$s is the post title.
-#: includes/admin/starter-sites/import/class-wp-importer.php:899
+#: includes/admin/starter-sites/import/class-wp-importer.php:900
 #, php-format
 msgid "%1$s &#8220;%1$s&#8221; already exists."
 msgstr ""
 
-#. translators: %1$s is the post type name, %2$s is the post title.
-#: includes/admin/starter-sites/import/class-wp-importer.php:991
+#: includes/admin/starter-sites/import/class-wp-importer.php:992
 #, php-format
 msgid "Failed to import %1$s &#8220;%2$s&#8221;"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-wp-importer.php:1184
+#: includes/admin/starter-sites/import/class-wp-importer.php:1185
 msgid "Menu item skipped due to missing menu slug"
 msgstr ""
 
-#. translators: %s is the menu slug.
-#: includes/admin/starter-sites/import/class-wp-importer.php:1198
+#: includes/admin/starter-sites/import/class-wp-importer.php:1199
 #, php-format
 msgid "Menu item skipped due to invalid menu slug: %s"
 msgstr ""
@@ -754,14 +765,18 @@ msgstr ""
 msgid "Import WordPress"
 msgstr ""
 
-#. translators: %s is the new version number.
-#: includes/admin/starter-sites/import/class-wp-importer.php:1655
+#: includes/admin/starter-sites/import/class-wp-importer.php:1656
 #, php-format
-msgid "A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files."
+msgid ""
+"A new version of this importer is available. Please update to version %s to "
+"ensure compatibility with newer export files."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-wp-importer.php:1676
-msgid "Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site."
+msgid ""
+"Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import "
+"the posts, pages, comments, custom fields, categories, and tags into this "
+"site."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-wp-importer.php:1677
@@ -774,7 +789,9 @@ msgid "Custom Fonts"
 msgstr ""
 
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:17
-msgid "Upload your own font files to use in the Customizer. WOFF2 is required; WOFF and TTF are optional fallbacks for broader browser support."
+msgid ""
+"Upload your own font files to use in the Customizer. WOFF2 is required; WOFF "
+"and TTF are optional fallbacks for broader browser support."
 msgstr ""
 
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:24
@@ -806,42 +823,39 @@ msgid "Uploaded Fonts"
 msgstr ""
 
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:80
-msgid "Refresh the Customizer after adding or removing fonts to see them in the typography options."
+msgid ""
+"Refresh the Customizer after adding or removing fonts to see them in the "
+"typography options."
 msgstr ""
 
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:88
-#: includes/admin/views/tab-home.php:32
-#: includes/admin/views/tab-home.php:50
-#: includes/admin/views/tab-home.php:68
-#: includes/admin/views/tab-home.php:86
-#: includes/admin/views/tab-home.php:104
-#: includes/admin/views/tab-home.php:122
-#: includes/admin/views/tab-home.php:140
-#: includes/admin/views/tab-home.php:158
+#: includes/admin/views/tab-home.php:32 includes/admin/views/tab-home.php:50
+#: includes/admin/views/tab-home.php:68 includes/admin/views/tab-home.php:86
+#: includes/admin/views/tab-home.php:104 includes/admin/views/tab-home.php:122
+#: includes/admin/views/tab-home.php:140 includes/admin/views/tab-home.php:158
 #: includes/admin/views/tab-home.php:175
 msgid "Documentation"
 msgstr ""
 
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:95
-#: includes/admin/views/tab-home.php:36
-#: includes/admin/views/tab-home.php:54
-#: includes/admin/views/tab-home.php:72
-#: includes/admin/views/tab-home.php:90
-#: includes/admin/views/tab-home.php:108
-#: includes/admin/views/tab-home.php:126
-#: includes/admin/views/tab-home.php:144
-#: includes/admin/views/tab-home.php:162
+#: includes/admin/views/tab-home.php:36 includes/admin/views/tab-home.php:54
+#: includes/admin/views/tab-home.php:72 includes/admin/views/tab-home.php:90
+#: includes/admin/views/tab-home.php:108 includes/admin/views/tab-home.php:126
+#: includes/admin/views/tab-home.php:144 includes/admin/views/tab-home.php:162
 #: includes/admin/views/tab-home.php:179
 #: includes/admin/views/tab-starter-sites.php:195
 msgid "Customize"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:19
-msgid "Live Search shows featured images on posts that do not have a featured image"
+msgid ""
+"Live Search shows featured images on posts that do not have a featured image"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:20
-msgid "Single product gallery thumbnails require a double tap the first time the page is loaded on mobile"
+msgid ""
+"Single product gallery thumbnails require a double tap the first time the "
+"page is loaded on mobile"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:28
@@ -853,7 +867,8 @@ msgid "Better integration with latest version of Simply Static plugin"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:37
-msgid "Footer logo - make sure tagline doesn't go outside of bounds if it's too long"
+msgid ""
+"Footer logo - make sure tagline doesn't go outside of bounds if it's too long"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:38
@@ -865,11 +880,14 @@ msgid "Make sure custom taxonomies can be selected for Related Posts criteria"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:40
-msgid "Make sure customizer reset functionality works properly in visibility option"
+msgid ""
+"Make sure customizer reset functionality works properly in visibility option"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:41
-msgid "Paragraph background - change :is() pseudo selector to :where() for a lower specificity"
+msgid ""
+"Paragraph background - change :is() pseudo selector to :where() for a lower "
+"specificity"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:42
@@ -877,11 +895,15 @@ msgid "Update WooCommerce tabs.php template to the latest version"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:43
-msgid "WooCommerce cart and checkout blocks - make sure select fields are correctly styled"
+msgid ""
+"WooCommerce cart and checkout blocks - make sure select fields are correctly "
+"styled"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:46
-msgid "Make sure color picker swatch doesn't go out of bounds when located in popovers"
+msgid ""
+"Make sure color picker swatch doesn't go out of bounds when located in "
+"popovers"
 msgstr ""
 
 #: includes/admin/views/tab-changelog.php:70
@@ -937,15 +959,16 @@ msgid "Color Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:27
-msgid "Manage the colour palette, as well as setting colours for different elements of the website."
+msgid ""
+"Manage the colour palette, as well as setting colours for different elements "
+"of the website."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:43
 msgid "Typography Options"
 msgstr ""
 
-#: includes/admin/views/tab-home.php:45
-#: includes/admin/views/tab-home.php:117
+#: includes/admin/views/tab-home.php:45 includes/admin/views/tab-home.php:117
 msgid "Set the footer type, number of columns, spacing and colors."
 msgstr ""
 
@@ -954,7 +977,9 @@ msgid "Header Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:63
-msgid "Configure the header to your liking with an easy to use drag and drop builder."
+msgid ""
+"Configure the header to your liking with an easy to use drag and drop "
+"builder."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:79
@@ -962,7 +987,9 @@ msgid "Footer Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:81
-msgid "Arrange your footer in a way that actually makes sense with our drag and drop builder."
+msgid ""
+"Arrange your footer in a way that actually makes sense with our drag and "
+"drop builder."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:97
@@ -970,7 +997,9 @@ msgid "Blog Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:99
-msgid "Adjust your blog roll options in a single place and make it stand out in the crowd."
+msgid ""
+"Adjust your blog roll options in a single place and make it stand out in the "
+"crowd."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:115
@@ -990,7 +1019,9 @@ msgid "Sidebar Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:153
-msgid "Change the sidebar behaviour and style with a nice set of options that come in handy."
+msgid ""
+"Change the sidebar behaviour and style with a nice set of options that come "
+"in handy."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:168
@@ -998,7 +1029,9 @@ msgid "LLM Options"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:170
-msgid "Change the LLM behaviour and style with a nice set of options that come in handy."
+msgid ""
+"Change the LLM behaviour and style with a nice set of options that come in "
+"handy."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:190
@@ -1010,7 +1043,9 @@ msgid "Video Tutorials"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:201
-msgid "Learn how to do just about anything within SaykoAI by following our byte-sized video tutorials."
+msgid ""
+"Learn how to do just about anything within SaykoAI by following our byte-"
+"sized video tutorials."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:204
@@ -1022,7 +1057,9 @@ msgid "Knowledge Base"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:219
-msgid "Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components."
+msgid ""
+"Dive in deeper with our documentation and learn advanced tips and tricks "
+"about SaykoAI and its components."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:222
@@ -1034,7 +1071,9 @@ msgid "Support"
 msgstr ""
 
 #: includes/admin/views/tab-home.php:237
-msgid "If your questions that have not been answered by our documentation or video tutorials, just drop us a line."
+msgid ""
+"If your questions that have not been answered by our documentation or video "
+"tutorials, just drop us a line."
 msgstr ""
 
 #: includes/admin/views/tab-home.php:240
@@ -1052,7 +1091,9 @@ msgstr ""
 #. translators: %s: API base URL
 #: includes/admin/views/tab-starter-sites.php:49
 #, php-format
-msgid "Could not reach the demo catalog at %s. Make sure the reference site is running and demo-transfer-host is active."
+msgid ""
+"Could not reach the demo catalog at %s. Make sure the reference site is "
+"running and demo-transfer-host is active."
 msgstr ""
 
 #: includes/admin/views/tab-starter-sites.php:57
@@ -1100,7 +1141,9 @@ msgid "Stackable – Gutenberg Blocks"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:17
-msgid "A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor."
+msgid ""
+"A Library of Page Builder Gutenberg Blocks which will reimagine the way you "
+"use the WordPress Block Editor."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:22
@@ -1108,7 +1151,9 @@ msgid "JetEngine"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:23
-msgid "JetEngine is a dynamic content plugin that lets you build a complex websites fast and cost-effectively."
+msgid ""
+"JetEngine is a dynamic content plugin that lets you build a complex websites "
+"fast and cost-effectively."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:28
@@ -1116,7 +1161,9 @@ msgid "Greenshift"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:29
-msgid "Greenshift helps you create complex pages and animations without code skills and directly inside core editor."
+msgid ""
+"Greenshift helps you create complex pages and animations without code skills "
+"and directly inside core editor."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:34
@@ -1124,7 +1171,9 @@ msgid "Modula – Customizable Gallery Plugin"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:35
-msgid "Build stunning lightbox galleries, masonry grids, custom grids with no more than a few clicks right from the WordPress dashboard."
+msgid ""
+"Build stunning lightbox galleries, masonry grids, custom grids with no more "
+"than a few clicks right from the WordPress dashboard."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:40
@@ -1132,7 +1181,9 @@ msgid "TranslatePress"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:41
-msgid "A better way to translate your WordPress site and go multilingual, directly from the front-end using a visual translation interface.s."
+msgid ""
+"A better way to translate your WordPress site and go multilingual, directly "
+"from the front-end using a visual translation interface.s."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:46
@@ -1140,7 +1191,10 @@ msgid "Brizy Page Builder"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:47
-msgid "A new and innovative way of building WordPress pages visually. No designer or developer skills required. The only tools you'll need to master are clicks and drags."
+msgid ""
+"A new and innovative way of building WordPress pages visually. No designer "
+"or developer skills required. The only tools you'll need to master are "
+"clicks and drags."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:52
@@ -1148,7 +1202,9 @@ msgid "Elementor Page Builder"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:53
-msgid "The most advanced frontend drag & drop page builder. Create high-end, pixel perfect websites at record speeds. Any theme, any page, any design."
+msgid ""
+"The most advanced frontend drag & drop page builder. Create high-end, pixel "
+"perfect websites at record speeds. Any theme, any page, any design."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:58
@@ -1156,7 +1212,9 @@ msgid "HubSpot"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:59
-msgid "Capture, organize and engage web visitors with free forms, live chat, CRM (contact management), email marketing, and analytics."
+msgid ""
+"Capture, organize and engage web visitors with free forms, live chat, CRM "
+"(contact management), email marketing, and analytics."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:64
@@ -1164,7 +1222,9 @@ msgid "WPForms - Contact Form"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:65
-msgid "Drag & Drop online form builder that helps you create beautiful contact forms with just a few clicks."
+msgid ""
+"Drag & Drop online form builder that helps you create beautiful contact "
+"forms with just a few clicks."
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:85
@@ -1175,20 +1235,46 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
+#: src/Chat/ChatAjaxHandler.php:58
+msgid "User must be logged in"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:80
+msgid "Chat ID is required"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:87 src/Chat/ChatController.php:178
+msgid "Failed to create chat"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:110 src/Chat/ChatAjaxHandler.php:152
+#: src/Chat/ChatAjaxHandler.php:189 src/Chat/ChatAjaxHandler.php:218
 #: src/Chat/ChatController.php:155
 msgid "Chat not found"
 msgstr ""
 
-#: src/Chat/ChatController.php:178
-msgid "Failed to create chat"
+#: src/Chat/ChatAjaxHandler.php:158
+msgid "Failed to update chat title"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:183
+msgid "Chat ID, role, and content are required"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:195
+msgid "Failed to add message"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:224 src/Chat/ChatController.php:218
+msgid "Failed to delete chat"
+msgstr ""
+
+#: src/Chat/ChatAjaxHandler.php:228
+msgid "Chat deleted successfully"
 msgstr ""
 
 #: src/Chat/ChatController.php:199
 msgid "Failed to update chat"
-msgstr ""
-
-#: src/Chat/ChatController.php:218
-msgid "Failed to delete chat"
 msgstr ""
 
 #: src/Meta/TemplateMeta.php:174
@@ -1239,8 +1325,7 @@ msgstr ""
 msgid "Chat"
 msgstr ""
 
-#: src/PostTypes/ChatPostType.php:38
-#: src/PostTypes/TemplatePostType.php:30
+#: src/PostTypes/ChatPostType.php:38 src/PostTypes/TemplatePostType.php:30
 msgid "Add New"
 msgstr ""
 
@@ -1312,10 +1397,19 @@ msgstr ""
 msgid "No templates found in trash"
 msgstr ""
 
-#: src/UI/Gutenberg/panels/HeaderPanel.js:13
-msgid "SaykoAI Header Settings"
+#. Plugin Name of the plugin/theme
+msgid "SaykoAI Engine"
 msgstr ""
 
-#: src/UI/Gutenberg/panels/HeaderPanel.js:17
-msgid "Header template settings will appear here."
+#. Plugin URI of the plugin/theme
+#. Author URI of the plugin/theme
+msgid "https://saykoai.com"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Advanced template engine and chat system for WordPress"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "SaykoAI"
 msgstr ""
