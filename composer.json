@@ -22,6 +22,12 @@
             "SaykoAI\\Engine\\Tests\\": "tests/"
         }
     },
+    "scripts": {
+        "make-pot": [
+            "@php -r \"if (!file_exists('wp-cli.phar')) { copy('https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar', 'wp-cli.phar'); }\"",
+            "@php wp-cli.phar i18n make-pot . languages/saykoai-engine.pot --domain=saykoai-engine --exclude=vendor,node_modules,dist,tests"
+        ]
+    },
     "config": {
         "optimize-autoloader": true
     },

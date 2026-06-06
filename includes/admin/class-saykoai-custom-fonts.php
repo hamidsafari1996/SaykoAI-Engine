@@ -171,7 +171,7 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_upload_font() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
@@ -179,7 +179,7 @@ class SaykoAI_Custom_Fonts {
 		$preload = wp_validate_boolean( isset( $_POST['preload'] ) ? wp_unslash( $_POST['preload'] ) : false );
 
 		if ( empty( $family ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font family name is required.', 'saykoai' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Font family name is required.', 'saykoai-engine' ) ), 400 );
 		}
 
 		$woff2 = isset( $_FILES['file'] ) && $_FILES['file']['error'] === UPLOAD_ERR_OK ? $_FILES['file'] : null;
@@ -187,12 +187,12 @@ class SaykoAI_Custom_Fonts {
 		$ttf   = isset( $_FILES['file_ttf'] ) && $_FILES['file_ttf']['error'] === UPLOAD_ERR_OK ? $_FILES['file_ttf'] : null;
 
 		if ( ! $woff2 ) {
-			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file. WOFF and TTF are optional.', 'saykoai' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file. WOFF and TTF are optional.', 'saykoai-engine' ) ), 400 );
 		}
 
 		$ext = strtolower( pathinfo( $woff2['name'], PATHINFO_EXTENSION ) );
 		if ( $ext !== 'woff2' ) {
-			wp_send_json_error( array( 'message' => __( 'The required file must be .woff2. WOFF and TTF are optional.', 'saykoai' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'The required file must be .woff2. WOFF and TTF are optional.', 'saykoai-engine' ) ), 400 );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -244,7 +244,7 @@ class SaykoAI_Custom_Fonts {
 			}
 			$filepath = $target . '/' . $fname;
 			if ( ! move_uploaded_file( $f['tmp_name'], $filepath ) ) {
-				wp_send_json_error( array( 'message' => __( 'Failed to save the uploaded file.', 'saykoai' ) ), 500 );
+				wp_send_json_error( array( 'message' => __( 'Failed to save the uploaded file.', 'saykoai-engine' ) ), 500 );
 			}
 			$entry[ $item['key'] ] = $base_url . $fname;
 			if ( 0 === $idx ) {
@@ -268,18 +268,18 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_delete_font() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
 		$id = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
 		if ( empty( $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-engine' ) ), 400 );
 		}
 
 		$fonts = self::get_fonts();
 		if ( ! isset( $fonts[ $id ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-engine' ) ), 404 );
 		}
 
 		$entry      = $fonts[ $id ];
@@ -314,7 +314,7 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_toggle_preload() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
@@ -322,12 +322,12 @@ class SaykoAI_Custom_Fonts {
 		$preload = wp_validate_boolean( isset( $_POST['preload'] ) ? wp_unslash( $_POST['preload'] ) : false );
 
 		if ( empty( $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-engine' ) ), 400 );
 		}
 
 		$fonts = self::get_fonts();
 		if ( ! isset( $fonts[ $id ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-engine' ) ), 404 );
 		}
 
 		$fonts[ $id ]['preload'] = $preload;

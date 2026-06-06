@@ -26,6 +26,15 @@ function saykoai_engine_admin_path( $file = '' ) {
 }
 
 /**
+ * Plugin text domain for translation functions.
+ *
+ * @return string
+ */
+function saykoai_engine_text_domain() {
+	return defined( 'SAYKOAI_ENGINE_TEXT_DOMAIN' ) ? SAYKOAI_ENGINE_TEXT_DOMAIN : 'saykoai-engine';
+}
+
+/**
  * Public URL to a file under assets/admin/.
  *
  * @param string $file Optional relative path.

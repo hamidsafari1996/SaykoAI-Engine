@@ -33,7 +33,7 @@ class SaykoAI_Starter_Content_Installer {
 		$accept_header = isset( $_SERVER['HTTP_ACCEPT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) : '';
 
 		if ( strpos( $accept_header, 'text/event-stream' ) === false ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid request. SSE Accept header required.', 'saykoai' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid request. SSE Accept header required.', 'saykoai-engine' ) ) );
 		}
 
 		$this->setup_sse_headers();
@@ -47,7 +47,7 @@ class SaykoAI_Starter_Content_Installer {
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();
 
 		if ( empty( $demo['demo']['content'] ) ) {
-			$this->send_sse_error( __( 'No demo content found. Try installing the package again.', 'saykoai' ) );
+			$this->send_sse_error( __( 'No demo content found. Try installing the package again.', 'saykoai-engine' ) );
 		}
 
 		$demo_content = $demo['demo']['content'];
@@ -126,7 +126,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: 1: post type, 2: post title */
-						__( 'Importing %1$s: %2$s', 'saykoai' ),
+						__( 'Importing %1$s: %2$s', 'saykoai-engine' ),
 						$post['post_type'],
 						$post['post_title']
 					)
@@ -239,7 +239,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: %s: file name */
-						__( 'Downloaded image: %s', 'saykoai' ),
+						__( 'Downloaded image: %s', 'saykoai-engine' ),
 						$filename
 					)
 				);
@@ -252,7 +252,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: 1: file name, 2: error message */
-						__( 'Failed: %1$s (%2$s)', 'saykoai' ),
+						__( 'Failed: %1$s (%2$s)', 'saykoai-engine' ),
 						$filename,
 						$error_message
 					)

@@ -29,13 +29,13 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 <div class="max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300">
 	<div class="flex items-center justify-between mb-8">
 		<div>
-			<h2 class="text-xl font-semibold text-gray-900"><?php esc_html_e( 'Starter Sites', 'saykoai' ); ?></h2>
+			<h2 class="text-xl font-semibold text-gray-900"><?php esc_html_e( 'Starter Sites', 'saykoai-engine' ); ?></h2>
 			<p class="text-gray-600 text-sm mt-1">
-				<?php esc_html_e( 'Import a pre-built demo site in a few clicks.', 'saykoai' ); ?>
+				<?php esc_html_e( 'Import a pre-built demo site in a few clicks.', 'saykoai-engine' ); ?>
 			</p>
 		</div>
 		<button type="button" id="saykoai-starter-refresh" class="<?php echo esc_attr( $starter_btn_secondary ); ?>">
-			<?php esc_html_e( 'Refresh', 'saykoai' ); ?>
+			<?php esc_html_e( 'Refresh', 'saykoai-engine' ); ?>
 		</button>
 	</div>
 
@@ -46,7 +46,7 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				<?php
 				printf(
 					/* translators: %s: API base URL */
-					esc_html__( 'Could not reach the demo catalog at %s. Make sure the reference site is running and demo-transfer-host is active.', 'saykoai' ),
+					esc_html__( 'Could not reach the demo catalog at %s. Make sure the reference site is running and demo-transfer-host is active.', 'saykoai-engine' ),
 					esc_html( $api_url )
 				);
 				?>
@@ -54,7 +54,7 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 		</div>
 	<?php elseif ( empty( $demos ) ) : ?>
 		<div class="bg-white border border-gray-200 rounded-lg p-6 text-gray-600">
-			<p><?php esc_html_e( 'No starter sites are available yet.', 'saykoai' ); ?></p>
+			<p><?php esc_html_e( 'No starter sites are available yet.', 'saykoai-engine' ); ?></p>
 		</div>
 	<?php else : ?>
 		<ul class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 list-none m-0 p-0" id="saykoai-starter-grid">
@@ -73,11 +73,11 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 						<div class="absolute inset-0 flex items-center justify-center gap-3 bg-slate-900/55 opacity-0 transition-opacity group-hover:opacity-100">
 							<?php if ( $preview ) : ?>
 								<a href="<?php echo esc_url( $preview ); ?>" class="<?php echo esc_attr( $starter_btn_secondary ); ?>" target="_blank" rel="noopener noreferrer">
-									<?php esc_html_e( 'Preview', 'saykoai' ); ?>
+									<?php esc_html_e( 'Preview', 'saykoai-engine' ); ?>
 								</a>
 							<?php endif; ?>
 							<button type="button" class="saykoai-starter-open-import <?php echo esc_attr( $starter_btn_primary ); ?>">
-								<?php echo esc_html( $is_installed ? __( 'Modify', 'saykoai' ) : __( 'Import', 'saykoai' ) ); ?>
+								<?php echo esc_html( $is_installed ? __( 'Modify', 'saykoai-engine' ) : __( 'Import', 'saykoai-engine' ) ); ?>
 							</button>
 						</div>
 					</div>
@@ -98,29 +98,29 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 <div id="saykoai-starter-modal" class="fixed inset-0 z-[100000] hidden items-center justify-center" aria-hidden="true">
 	<div class="saykoai-starter-modal-backdrop absolute inset-0 bg-slate-900/60"></div>
 	<div class="relative w-full max-w-[560px] max-h-[calc(100vh-48px)] mx-4 bg-white rounded-lg shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="saykoai-starter-modal-title">
-		<button type="button" class="saykoai-starter-modal-close absolute top-3 right-3 z-[2] w-8 h-8 border-0 bg-transparent text-2xl leading-none text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="<?php esc_attr_e( 'Close', 'saykoai' ); ?>">&times;</button>
+		<button type="button" class="saykoai-starter-modal-close absolute top-3 right-3 z-[2] w-8 h-8 border-0 bg-transparent text-2xl leading-none text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="<?php esc_attr_e( 'Close', 'saykoai-engine' ); ?>">&times;</button>
 
 		<div class="px-8 pt-10 pb-6 overflow-y-auto text-center">
 			<div class="saykoai-starter-step" data-step="content">
 				<div class="flex items-center justify-center">
 					<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="14" width="35" height="3" rx="1.5" fill="#0c7ab3"/><rect x="5" y="7" width="30" height="3" rx="1.5" fill="#3497d3"/><rect x="7.5" width="25" height="3" rx="1.5" fill="#44acdf"/><path d="M25,22.67a5,5,0,0,1-10,0H0V36a3.33,3.33,0,0,0,3.33,3.33H36.67A3.33,3.33,0,0,0,40,36V22.67Z" fill="#bdc8d7"/></svg>
 				</div>
-				<h2 id="saykoai-starter-modal-title" class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Content', 'saykoai' ); ?></h2>
-				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Choose what to import from this starter site.', 'saykoai' ); ?></p>
+				<h2 id="saykoai-starter-modal-title" class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Content', 'saykoai-engine' ); ?></h2>
+				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Choose what to import from this starter site.', 'saykoai-engine' ); ?></p>
 				<div class="text-left flex flex-col gap-3">
 					<label class="<?php echo esc_attr( $starter_checkbox ); ?>">
 						<input class="mt-0.5 rounded border-gray-300 text-saykoai-green focus:ring-saykoai-green" type="checkbox" name="import_content" checked />
-						<span class="<?php echo esc_attr( $starter_checkbox_span ); ?>"><?php esc_html_e( 'Import content', 'saykoai' ); ?></span>
+						<span class="<?php echo esc_attr( $starter_checkbox_span ); ?>"><?php esc_html_e( 'Import content', 'saykoai-engine' ); ?></span>
 					</label>
 					<label class="<?php echo esc_attr( $starter_checkbox ); ?>">
 						<input class="mt-0.5 rounded border-gray-300 text-saykoai-green focus:ring-saykoai-green" type="checkbox" name="import_settings" checked />
-						<span class="<?php echo esc_attr( $starter_checkbox_span ); ?>"><?php esc_html_e( 'Import settings', 'saykoai' ); ?></span>
+						<span class="<?php echo esc_attr( $starter_checkbox_span ); ?>"><?php esc_html_e( 'Import settings', 'saykoai-engine' ); ?></span>
 					</label>
 					<label class="<?php echo esc_attr( $starter_checkbox ); ?> border-blue-200 bg-blue-50">
 						<input class="mt-0.5 rounded border-gray-300 text-saykoai-green focus:ring-saykoai-green" type="checkbox" name="cleanup" checked />
 						<span class="<?php echo esc_attr( $starter_checkbox_span ); ?>">
-							<strong><?php esc_html_e( 'Cleanup previous settings and content', 'saykoai' ); ?></strong>
-							<em class="not-italic text-xs text-gray-400"><?php esc_html_e( 'Remove previously imported content before installing this demo.', 'saykoai' ); ?></em>
+							<strong><?php esc_html_e( 'Cleanup previous settings and content', 'saykoai-engine' ); ?></strong>
+							<em class="not-italic text-xs text-gray-400"><?php esc_html_e( 'Remove previously imported content before installing this demo.', 'saykoai-engine' ); ?></em>
 						</span>
 					</label>
 				</div>
@@ -130,8 +130,8 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				<div class="flex items-center justify-center">
 					<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#0C7AB3" d="M20,0v7.6c0,0.3-0.2,0.5-0.5,0.5h-1.5c-0.5-0.7-1.3-1.1-2.1-1.1c-1.5,0-2.6,1.2-2.6,2.6c0,1.5,1.2,2.6,2.6,2.6c0.8,0,1.6-0.4,2.1-1.1h1.5c0.3,0,0.5,0.2,0.5,0.5V20h8.1v-0.8c-0.8-0.7-1.3-1.7-1.3-2.8c0-2,1.7-3.7,3.7-3.7c2,0,3.7,1.7,3.7,3.7c0,1.1-0.5,2.1-1.3,2.8V20H40C40,9,31,0,20,0z"/><path fill="#3497D3" d="M20,40v-7.6c0-0.3,0.2-0.5,0.5-0.5h1.5c0.5,0.7,1.3,1.1,2.1,1.1c1.5,0,2.6-1.2,2.6-2.6c0-1.5-1.2-2.6-2.6-2.6c-0.8,0-1.6,0.4-2.1,1.1h-1.5c-0.3,0-0.5-0.2-0.5-0.5V20h-8.1v0.8c0.8,0.7,1.3,1.7,1.3,2.8c0,2-1.7,3.7-3.7,3.7c-2,0-3.7-1.7-3.7-3.7c0-1.1,0.5-2.1,1.3-2.8V20H0C0,31,9,40,20,40z"/></svg>
 				</div>
-				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Install & Activate Plugins', 'saykoai' ); ?></h2>
-				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Select the plugins you want to install for this starter site.', 'saykoai' ); ?></p>
+				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Install & Activate Plugins', 'saykoai-engine' ); ?></h2>
+				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Select the plugins you want to install for this starter site.', 'saykoai-engine' ); ?></p>
 				<div class="text-left flex flex-col gap-3" id="saykoai-starter-plugins-list"></div>
 			</div>
 
@@ -139,10 +139,10 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				<div class="flex items-center justify-center">
 					<svg class="animate-spin" width="50" height="50" viewBox="0 0 50 50" aria-hidden="true"><path d="M47,38.8c0.3-1,0.5-2,0.5-3.1c0-1.1-0.2-2.1-0.5-3.1l0.2-0.1l1.8-1.7l-1.8-3.1l-2.3,0.7l-0.2,0.1c-1.4-1.5-3.3-2.7-5.4-3.1V25l-0.6-2.4h-3.5L34.5,25v0.3c-2.1,0.5-4,1.6-5.4,3.1l-0.2-0.1l-2.3-0.7l-1.8,3.1l1.7,1.7l0.2,0.1c-0.3,1-0.5,2-0.5,3.1c0,1.1,0.2,2.1,0.5,3.1l-0.2,0.1l-1.8,1.7l1.8,3.1l2.3-0.7l0.2-0.1c1.4,1.5,3.3,2.7,5.4,3.1v0.3l0.6,2.4h3.5l0.6-2.4V46c2.1-0.5,4-1.6,5.4-3.1l0.2,0.1l2.3,0.7l1.8-3.1l-1.7-1.7L47,38.8z M36.9,41.5c-3.3,0-5.9-2.6-5.9-5.9s2.6-5.9,5.9-5.9s5.9,2.6,5.9,5.9S40.1,41.5,36.9,41.5z" fill="#3497D3"/></svg>
 				</div>
-				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Installing…', 'saykoai' ); ?></h2>
-				<p class="text-gray-500 text-sm leading-relaxed mb-6" id="saykoai-starter-progress-desc"><?php esc_html_e( 'Please be patient and do not refresh this page.', 'saykoai' ); ?></p>
+				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Installing…', 'saykoai-engine' ); ?></h2>
+				<p class="text-gray-500 text-sm leading-relaxed mb-6" id="saykoai-starter-progress-desc"><?php esc_html_e( 'Please be patient and do not refresh this page.', 'saykoai-engine' ); ?></p>
 				<div class="flex justify-between text-[13px] text-gray-700 mb-2">
-					<span id="saykoai-starter-progress-label"><?php esc_html_e( 'Preparing…', 'saykoai' ); ?></span>
+					<span id="saykoai-starter-progress-label"><?php esc_html_e( 'Preparing…', 'saykoai-engine' ); ?></span>
 					<span id="saykoai-starter-progress-percent">0%</span>
 				</div>
 				<div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
@@ -152,16 +152,16 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 
 			<div class="saykoai-starter-step saykoai-starter-step-complete hidden" data-step="complete">
 				<div class="w-14 h-14 rounded-full inline-flex items-center justify-center text-[28px] font-bold mx-auto bg-green-100 text-green-600">✓</div>
-				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Complete!', 'saykoai' ); ?></h2>
-				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Your starter site has been imported successfully.', 'saykoai' ); ?></p>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo esc_attr( $starter_btn_primary ); ?>" target="_blank"><?php esc_html_e( 'View Site', 'saykoai' ); ?></a>
+				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Complete!', 'saykoai-engine' ); ?></h2>
+				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Your starter site has been imported successfully.', 'saykoai-engine' ); ?></p>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo esc_attr( $starter_btn_primary ); ?>" target="_blank"><?php esc_html_e( 'View Site', 'saykoai-engine' ); ?></a>
 			</div>
 
 			<div class="saykoai-starter-step saykoai-starter-step-error hidden" data-step="error">
 				<div class="w-14 h-14 rounded-full inline-flex items-center justify-center text-[28px] font-bold mx-auto bg-red-100 text-red-600">!</div>
-				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Failed', 'saykoai' ); ?></h2>
+				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Failed', 'saykoai-engine' ); ?></h2>
 				<p class="text-gray-500 text-sm leading-relaxed mb-6" id="saykoai-starter-error-message"></p>
-				<button type="button" class="<?php echo esc_attr( $starter_btn_primary ); ?>" id="saykoai-starter-retry"><?php esc_html_e( 'Try Again', 'saykoai' ); ?></button>
+				<button type="button" class="<?php echo esc_attr( $starter_btn_primary ); ?>" id="saykoai-starter-retry"><?php esc_html_e( 'Try Again', 'saykoai-engine' ); ?></button>
 			</div>
 		</div>
 
@@ -172,8 +172,8 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				<span class="w-2 h-2 rounded-full bg-gray-300" data-step-index="2"></span>
 			</div>
 			<div class="flex gap-2">
-				<button type="button" class="<?php echo esc_attr( $starter_btn_secondary ); ?>" id="saykoai-starter-back"><?php esc_html_e( 'Back', 'saykoai' ); ?></button>
-				<button type="button" class="<?php echo esc_attr( $starter_btn_primary ); ?>" id="saykoai-starter-next"><?php esc_html_e( 'Next', 'saykoai' ); ?></button>
+				<button type="button" class="<?php echo esc_attr( $starter_btn_secondary ); ?>" id="saykoai-starter-back"><?php esc_html_e( 'Back', 'saykoai-engine' ); ?></button>
+				<button type="button" class="<?php echo esc_attr( $starter_btn_primary ); ?>" id="saykoai-starter-next"><?php esc_html_e( 'Next', 'saykoai-engine' ); ?></button>
 			</div>
 		</div>
 	</div>
@@ -182,17 +182,17 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 <div id="saykoai-starter-success-modal" class="fixed inset-0 z-[100000] hidden items-center justify-center" aria-hidden="true">
 	<div class="saykoai-starter-modal-backdrop absolute inset-0 bg-slate-900/60"></div>
 	<div class="relative w-full max-w-[560px] max-h-[calc(100vh-48px)] mx-4 bg-white rounded-lg shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="saykoai-starter-success-title">
-		<button type="button" class="saykoai-starter-modal-close absolute top-3 right-3 z-[2] w-8 h-8 border-0 bg-transparent text-2xl leading-none text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="<?php esc_attr_e( 'Close', 'saykoai' ); ?>">&times;</button>
+		<button type="button" class="saykoai-starter-modal-close absolute top-3 right-3 z-[2] w-8 h-8 border-0 bg-transparent text-2xl leading-none text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="<?php esc_attr_e( 'Close', 'saykoai-engine' ); ?>">&times;</button>
 		<div class="px-8 pt-10 pb-6 overflow-y-auto text-center">
 			<div class="w-14 h-14 rounded-full inline-flex items-center justify-center text-[28px] font-bold mx-auto bg-green-100 text-green-600">✓</div>
-			<h2 id="saykoai-starter-success-title" class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Complete!', 'saykoai' ); ?></h2>
-			<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Your starter site has been imported successfully.', 'saykoai' ); ?></p>
+			<h2 id="saykoai-starter-success-title" class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Import Complete!', 'saykoai-engine' ); ?></h2>
+			<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'Your starter site has been imported successfully.', 'saykoai-engine' ); ?></p>
 			<div class="flex flex-wrap gap-3 justify-center">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo esc_attr( $starter_btn_primary ); ?>">
-					<?php esc_html_e( 'View Homepage', 'saykoai' ); ?>
+					<?php esc_html_e( 'View Homepage', 'saykoai-engine' ); ?>
 				</a>
 				<a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>" class="<?php echo esc_attr( $starter_btn_secondary ); ?>">
-					<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+					<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 				</a>
 			</div>
 		</div>

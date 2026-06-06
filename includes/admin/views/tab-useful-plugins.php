@@ -13,56 +13,56 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Recommended plugins data
 $recommended_plugins = array(
 	'stackable' => array(
-		'name' => __( 'Stackable – Gutenberg Blocks', 'saykoai' ),
-		'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai' ),
+		'name' => __( 'Stackable – Gutenberg Blocks', 'saykoai-engine' ),
+		'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai-engine' ),
 		'status' => 'active',
 		'action' => 'deactivate',
 	),
 	'jetengine' => array(
-		'name' => __( 'JetEngine', 'saykoai' ),
-		'description' => __( 'JetEngine is a dynamic content plugin that lets you build a complex websites fast and cost-effectively.', 'saykoai' ),
+		'name' => __( 'JetEngine', 'saykoai-engine' ),
+		'description' => __( 'JetEngine is a dynamic content plugin that lets you build a complex websites fast and cost-effectively.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'download',
 	),
 	'greenshift' => array(
-		'name' => __( 'Greenshift', 'saykoai' ),
-		'description' => __( 'Greenshift helps you create complex pages and animations without code skills and directly inside core editor.', 'saykoai' ),
+		'name' => __( 'Greenshift', 'saykoai-engine' ),
+		'description' => __( 'Greenshift helps you create complex pages and animations without code skills and directly inside core editor.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'modula' => array(
-		'name' => __( 'Modula – Customizable Gallery Plugin', 'saykoai' ),
-		'description' => __( 'Build stunning lightbox galleries, masonry grids, custom grids with no more than a few clicks right from the WordPress dashboard.', 'saykoai' ),
+		'name' => __( 'Modula – Customizable Gallery Plugin', 'saykoai-engine' ),
+		'description' => __( 'Build stunning lightbox galleries, masonry grids, custom grids with no more than a few clicks right from the WordPress dashboard.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'translatepress' => array(
-		'name' => __( 'TranslatePress', 'saykoai' ),
-		'description' => __( 'A better way to translate your WordPress site and go multilingual, directly from the front-end using a visual translation interface.s.', 'saykoai' ),
+		'name' => __( 'TranslatePress', 'saykoai-engine' ),
+		'description' => __( 'A better way to translate your WordPress site and go multilingual, directly from the front-end using a visual translation interface.s.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'brizy' => array(
-		'name' => __( 'Brizy Page Builder', 'saykoai' ),
-		'description' => __( 'A new and innovative way of building WordPress pages visually. No designer or developer skills required. The only tools you\'ll need to master are clicks and drags.', 'saykoai' ),
+		'name' => __( 'Brizy Page Builder', 'saykoai-engine' ),
+		'description' => __( 'A new and innovative way of building WordPress pages visually. No designer or developer skills required. The only tools you\'ll need to master are clicks and drags.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'elementor' => array(
-		'name' => __( 'Elementor Page Builder', 'saykoai' ),
-		'description' => __( 'The most advanced frontend drag & drop page builder. Create high-end, pixel perfect websites at record speeds. Any theme, any page, any design.', 'saykoai' ),
+		'name' => __( 'Elementor Page Builder', 'saykoai-engine' ),
+		'description' => __( 'The most advanced frontend drag & drop page builder. Create high-end, pixel perfect websites at record speeds. Any theme, any page, any design.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'hubspot' => array(
-		'name' => __( 'HubSpot', 'saykoai' ),
-		'description' => __( 'Capture, organize and engage web visitors with free forms, live chat, CRM (contact management), email marketing, and analytics.', 'saykoai' ),
+		'name' => __( 'HubSpot', 'saykoai-engine' ),
+		'description' => __( 'Capture, organize and engage web visitors with free forms, live chat, CRM (contact management), email marketing, and analytics.', 'saykoai-engine' ),
 		'status' => 'not_installed',
 		'action' => 'install',
 	),
 	'wpforms' => array(
-		'name' => __( 'WPForms - Contact Form', 'saykoai' ),
-		'description' => __( 'Drag & Drop online form builder that helps you create beautiful contact forms with just a few clicks.', 'saykoai' ),
+		'name' => __( 'WPForms - Contact Form', 'saykoai-engine' ),
+		'description' => __( 'Drag & Drop online form builder that helps you create beautiful contact forms with just a few clicks.', 'saykoai-engine' ),
 		'status' => 'active',
 		'action' => 'deactivate',
 	),
@@ -82,15 +82,15 @@ $recommended_plugins = array(
 			<div class="plugin-actions mt-auto">
 				<?php if ( $plugin['action'] === 'deactivate' ) : ?>
 					<button class="button py-2 px-4 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors">
-						<?php esc_html_e( 'Deactivate', 'saykoai' ); ?>
+						<?php esc_html_e( 'Deactivate', 'saykoai-engine' ); ?>
 					</button>
 				<?php elseif ( $plugin['action'] === 'download' ) : ?>
 					<button class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors">
-						<?php esc_html_e( 'Download', 'saykoai' ); ?>
+						<?php esc_html_e( 'Download', 'saykoai-engine' ); ?>
 					</button>
 				<?php else : ?>
 					<button class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors">
-						<?php esc_html_e( 'Install', 'saykoai' ); ?>
+						<?php esc_html_e( 'Install', 'saykoai-engine' ); ?>
 					</button>
 				<?php endif; ?>
 			</div>

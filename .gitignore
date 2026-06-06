@@ -17,6 +17,9 @@ Thumbs.db
 .env
 .env.*
 
+# WP-CLI (used locally to regenerate POT)
+wp-cli.phar
+
 # Local / CI build output
 /dist/
 *.zip

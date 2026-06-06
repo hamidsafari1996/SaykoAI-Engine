@@ -17,12 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="">
 			<div class="sticky top-6">
 				<div class="p-1">
-					<h3 class="text-lg font-semibold text-gray-900"><?php esc_html_e( 'Extensions', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900"><?php esc_html_e( 'Extensions', 'saykoai-engine' ); ?></h3>
 				</div>
 				<nav class="space-y-1 p-4">
 					<button class="help-tab-btn w-full text-left px-2 py-3 text-sm font-medium rounded-sm hover:bg-neutral-200 transition-all duration-200" data-tab="extensions">
 						<div class="flex items-center">
-							<?php esc_html_e( 'Custom Fonts', 'saykoai' ); ?>
+							<?php esc_html_e( 'Custom Fonts', 'saykoai-engine' ); ?>
 						</div>
 					</button>
 				</nav>

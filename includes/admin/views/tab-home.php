@@ -17,166 +17,166 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="grid grid-cols-1 lg:grid-cols-1">
 		<!-- Left Column - Customizer Shortcuts -->
 		<div class="lg:col-span-3 pb-4">
-			<h2 class="text-xl font-semibold text-gray-900 mb-6"><?php esc_html_e( 'Customizer Shortcuts', 'saykoai' ); ?></h2>
+			<h2 class="text-xl font-semibold text-gray-900 mb-6"><?php esc_html_e( 'Customizer Shortcuts', 'saykoai-engine' ); ?></h2>
 			
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 				<!-- Color Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Color Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Color Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Manage the colour palette, as well as setting colours for different elements of the website.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Manage the colour palette, as well as setting colours for different elements of the website.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=colors' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Typography Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Typography Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Typography Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=typography' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Header Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Header Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Header Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Configure the header to your liking with an easy to use drag and drop builder.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Configure the header to your liking with an easy to use drag and drop builder.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[panel]=header_panel' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Footer Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Footer Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Footer Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Arrange your footer in a way that actually makes sense with our drag and drop builder.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Arrange your footer in a way that actually makes sense with our drag and drop builder.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[panel]=footer_panel' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Blog Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Blog Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Blog Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Adjust your blog roll options in a single place and make it stand out in the crowd.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Adjust your blog roll options in a single place and make it stand out in the crowd.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=blog_options' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Posts Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Posts Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Posts Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=single_post' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Page Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Page Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Page Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Set the page container width, spacing, sidebar and more.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Set the page container width, spacing, sidebar and more.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=page_options' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 
 				<!-- Sidebar Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Sidebar Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Sidebar Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Change the sidebar behaviour and style with a nice set of options that come in handy.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Change the sidebar behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=sidebar_options' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
 				<!-- LLM Options -->
 				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
-					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'LLM Options', 'saykoai' ); ?></h3>
+					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'LLM Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
-						<?php esc_html_e( 'Change the LLM behaviour and style with a nice set of options that come in handy.', 'saykoai' ); ?>
+						<?php esc_html_e( 'Change the LLM behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
 						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
-							<?php esc_html_e( 'Documentation', 'saykoai' ); ?>
+							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
 						<a href="<?php echo esc_url( admin_url( 'customize.php?autofocus[section]=sidebar_options' ) ); ?>" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-admin-customizer text-base mr-1"></span>
-							<?php esc_html_e( 'Customize', 'saykoai' ); ?>
+							<?php esc_html_e( 'Customize', 'saykoai-engine' ); ?>
 						</a>
 					</div>
 				</div>
@@ -187,7 +187,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="space-y-8 bg-white rounded-sm border border-gray-200 p-6 w-full">
 			<!-- Need help or advice? -->
 			<div>
-				<h3 class="text-lg font-semibold text-gray-900 mb-6"><?php esc_html_e( 'Need help or advice?', 'saykoai' ); ?></h3>
+				<h3 class="text-lg font-semibold text-gray-900 mb-6"><?php esc_html_e( 'Need help or advice?', 'saykoai-engine' ); ?></h3>
 				<!-- Video Tutorials -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="p-6">
@@ -196,12 +196,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 ▶
                             </div>
                             <div class="flex-1">
-                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Video Tutorials', 'saykoai' ); ?></h4>
+                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Video Tutorials', 'saykoai-engine' ); ?></h4>
                                 <p class="text-gray-600 text-sm mb-4">
-                                    <?php esc_html_e( 'Learn how to do just about anything within SaykoAI by following our byte-sized video tutorials.', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'Learn how to do just about anything within SaykoAI by following our byte-sized video tutorials.', 'saykoai-engine' ); ?>
                                 </p>
                                 <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
-                                    <?php esc_html_e( 'Watch Tutorials', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'Watch Tutorials', 'saykoai-engine' ); ?>
                                 </a>
                             </div>
                         </div>
@@ -214,12 +214,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 ?
                             </div>
                             <div class="flex-1">
-                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Knowledge Base', 'saykoai' ); ?></h4>
+                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Knowledge Base', 'saykoai-engine' ); ?></h4>
                                 <p class="text-gray-600 text-sm mb-4">
-                                    <?php esc_html_e( 'Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components.', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components.', 'saykoai-engine' ); ?>
                                 </p>
                                 <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
-                                    <?php esc_html_e( 'View Documentation', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'View Documentation', 'saykoai-engine' ); ?>
                                 </a>
                             </div>
                         </div>
@@ -232,12 +232,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 ⚙
                             </div>
                             <div class="flex-1">
-                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Support', 'saykoai' ); ?></h4>
+                                <h4 class="font-semibold text-gray-900 mb-2"><?php esc_html_e( 'Support', 'saykoai-engine' ); ?></h4>
                                 <p class="text-gray-600 text-sm mb-4">
-                                    <?php esc_html_e( 'If your questions that have not been answered by our documentation or video tutorials, just drop us a line.', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'If your questions that have not been answered by our documentation or video tutorials, just drop us a line.', 'saykoai-engine' ); ?>
                                 </p>
                                 <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
-                                    <?php esc_html_e( 'Submit a Ticket', 'saykoai' ); ?>
+                                    <?php esc_html_e( 'Submit a Ticket', 'saykoai-engine' ); ?>
                                 </a>
                             </div>
                         </div>

@@ -22,6 +22,7 @@ define('SAYKOAI_ENGINE_VERSION', '1.0.0');
 define('SAYKOAI_ENGINE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SAYKOAI_ENGINE_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SAYKOAI_ENGINE_PLUGIN_FILE', __FILE__);
+define('SAYKOAI_ENGINE_TEXT_DOMAIN', 'saykoai-engine');
 
 // Autoloader
 if (file_exists(SAYKOAI_ENGINE_PLUGIN_DIR . 'vendor/autoload.php')) {

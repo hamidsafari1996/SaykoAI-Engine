@@ -128,6 +128,8 @@ class Assets
                 SAYKOAI_ENGINE_VERSION,
                 true
             );
+
+            I18n::setScriptTranslations('saykoai-engine-gutenberg');
         }
     }
 }

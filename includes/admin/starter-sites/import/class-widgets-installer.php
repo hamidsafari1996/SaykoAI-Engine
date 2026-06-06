@@ -19,7 +19,7 @@ class SaykoAI_Starter_Widgets_Installer {
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();
 
 		if ( empty( $demo['demo']['widgets'] ) ) {
-			wp_send_json_success( array( 'message' => __( 'No widgets to import.', 'saykoai' ) ) );
+			wp_send_json_success( array( 'message' => __( 'No widgets to import.', 'saykoai-engine' ) ) );
 		}
 
 		$widgets = $demo['demo']['widgets'];
@@ -29,7 +29,7 @@ class SaykoAI_Starter_Widgets_Installer {
 		}
 
 		if ( ! is_array( $widgets ) || ! function_exists( 'saykoai_import_demo_widgets' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid widgets payload.', 'saykoai' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid widgets payload.', 'saykoai-engine' ) ) );
 		}
 
 		saykoai_import_demo_widgets( $widgets );

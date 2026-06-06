@@ -24,6 +24,7 @@ use SaykoAI\Engine\Chat\ChatAjaxHandler;
 use SaykoAI\Engine\Chat\ChatTemplateLoader;
 use SaykoAI\Engine\Support\Assets;
 use SaykoAI\Engine\Support\Helpers;
+use SaykoAI\Engine\Support\I18n;
 
 /**
  * Bootstrap
@@ -46,6 +47,9 @@ class Bootstrap
      */
     public static function init(): void
     {
+        // Load translations.
+        self::init_i18n();
+
         // Initialize core components
         self::init_core();
 
@@ -66,6 +70,17 @@ class Bootstrap
 
         // Admin dashboard (saykoai-dashboard)
         self::init_admin();
+    }
+
+    /**
+     * Initialize internationalization.
+     *
+     * @return void
+     */
+    protected static function init_i18n(): void
+    {
+        $i18n = new I18n();
+        $i18n->register();
     }
 
     /**

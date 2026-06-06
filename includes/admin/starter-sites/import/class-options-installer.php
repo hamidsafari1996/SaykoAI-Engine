@@ -19,7 +19,7 @@ class SaykoAI_Starter_Options_Installer {
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();
 
 		if ( empty( $demo['demo']['options'] ) ) {
-			wp_send_json_success( array( 'message' => __( 'No settings to import.', 'saykoai' ) ) );
+			wp_send_json_success( array( 'message' => __( 'No settings to import.', 'saykoai-engine' ) ) );
 		}
 
 		$payload = $demo['demo']['options'];
@@ -29,7 +29,7 @@ class SaykoAI_Starter_Options_Installer {
 		}
 
 		if ( ! is_array( $payload ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid settings payload.', 'saykoai' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid settings payload.', 'saykoai-engine' ) ) );
 		}
 
 		$import_payload = array_merge(

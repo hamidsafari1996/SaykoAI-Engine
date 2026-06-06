@@ -73,6 +73,15 @@ jobs:
         if: hashFiles('composer.json') != ''
         run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader --prefer-dist
 
+      - name: Generate translation template
+        run: |
+          curl -sL -o wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          php wp-cli.phar i18n make-pot . languages/saykoai-engine.pot \
+            --domain=saykoai-engine \
+            --exclude=vendor,node_modules,dist,tests \
+            --headers='{"Report-Msgid-Bugs-To":"https://saykoai.com/support"}'
+          rm -f wp-cli.phar
+
       - name: Resolve build version
         id: version
         run: |
@@ -141,6 +150,7 @@ jobs:
           for file in \
             saykoai-engine.php \
             readme.txt \
+            languages/saykoai-engine.pot \
             includes/admin/bootstrap.php \
             includes/admin/class-saykoai-admin.php \
             includes/admin/class-saykoai-custom-fonts.php \

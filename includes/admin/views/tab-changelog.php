@@ -16,8 +16,8 @@ $changelog_theme = array(
 		'date'    => '2024-02-06',
 		'changes' => array(
 			'fix' => array(
-				__( 'Live Search shows featured images on posts that do not have a featured image', 'saykoai' ),
-				__( 'Single product gallery thumbnails require a double tap the first time the page is loaded on mobile', 'saykoai' ),
+				__( 'Live Search shows featured images on posts that do not have a featured image', 'saykoai-engine' ),
+				__( 'Single product gallery thumbnails require a double tap the first time the page is loaded on mobile', 'saykoai-engine' ),
 			),
 		),
 	),
@@ -25,7 +25,7 @@ $changelog_theme = array(
 		'date'    => '2024-01-27',
 		'changes' => array(
 			'improvement' => array(
-				__( 'Search module - better logic for subtype in Rest API', 'saykoai' ),
+				__( 'Search module - better logic for subtype in Rest API', 'saykoai-engine' ),
 			),
 		),
 	),
@@ -33,17 +33,17 @@ $changelog_theme = array(
 		'date'    => '2024-01-23',
 		'changes' => array(
 			'improvement' => array(
-				__( 'Better integration with latest version of Simply Static plugin', 'saykoai' ),
-				__( 'Footer logo - make sure tagline doesn\'t go outside of bounds if it\'s too long', 'saykoai' ),
-				__( 'Header elements - add icon visibility option', 'saykoai' ),
-				__( 'Make sure custom taxonomies can be selected for Related Posts criteria', 'saykoai' ),
-				__( 'Make sure customizer reset functionality works properly in visibility option', 'saykoai' ),
-				__( 'Paragraph background - change :is() pseudo selector to :where() for a lower specificity', 'saykoai' ),
-				__( 'Update WooCommerce tabs.php template to the latest version', 'saykoai' ),
-				__( 'WooCommerce cart and checkout blocks - make sure select fields are correctly styled', 'saykoai' ),
+				__( 'Better integration with latest version of Simply Static plugin', 'saykoai-engine' ),
+				__( 'Footer logo - make sure tagline doesn\'t go outside of bounds if it\'s too long', 'saykoai-engine' ),
+				__( 'Header elements - add icon visibility option', 'saykoai-engine' ),
+				__( 'Make sure custom taxonomies can be selected for Related Posts criteria', 'saykoai-engine' ),
+				__( 'Make sure customizer reset functionality works properly in visibility option', 'saykoai-engine' ),
+				__( 'Paragraph background - change :is() pseudo selector to :where() for a lower specificity', 'saykoai-engine' ),
+				__( 'Update WooCommerce tabs.php template to the latest version', 'saykoai-engine' ),
+				__( 'WooCommerce cart and checkout blocks - make sure select fields are correctly styled', 'saykoai-engine' ),
 			),
 			'fix' => array(
-				__( 'Make sure color picker swatch doesn\'t go out of bounds when located in popovers', 'saykoai' ),
+				__( 'Make sure color picker swatch doesn\'t go out of bounds when located in popovers', 'saykoai-engine' ),
 			),
 		),
 	),
@@ -67,15 +67,21 @@ $current_version = wp_get_theme()->get( 'Version' );
  */
 function saykoai_render_changelog_panel( $changelog ) {
 	if ( empty( $changelog ) ) {
-		echo '<p class="text-gray-500 italic">' . esc_html__( 'No entries yet.', 'saykoai' ) . '</p>';
+		echo '<p class="text-gray-500 italic">' . esc_html__( 'No entries yet.', 'saykoai-engine' ) . '</p>';
 		return;
 	}
 	foreach ( $changelog as $version => $data ) :
 		?>
 	<div class="mb-16">
 		<div class="flex items-center justify-between mb-6">
-			<h2 class="text-xl font-medium"><?php echo esc_html( sprintf( __( 'Version: %s', 'saykoai' ), $version ) ); ?></h2>
-			<span class="text-gray-500"><?php echo esc_html( sprintf( __( 'Released on %s', 'saykoai' ), date_i18n( 'F j, Y', strtotime( $data['date'] ) ) ) ); ?></span>
+			<h2 class="text-xl font-medium"><?php
+				/* translators: %s: version number */
+				echo esc_html( sprintf( __( 'Version: %s', 'saykoai-engine' ), $version ) );
+			?></h2>
+			<span class="text-gray-500"><?php
+				/* translators: %s: release date */
+				echo esc_html( sprintf( __( 'Released on %s', 'saykoai-engine' ), date_i18n( 'F j, Y', strtotime( $data['date'] ) ) ) );
+			?></span>
 		</div>
 
 		<?php if ( ! empty( $data['changes']['fix'] ) ) : ?>
@@ -113,30 +119,30 @@ function saykoai_render_changelog_panel( $changelog ) {
 <div class="saykoai-tab-content max-w-6xl mx-auto py-8 px-5 border-x-[.5px] border-stone-300 h-full">
 	<div class="flex items-center gap-4 mb-8 border-b pb-4">
 		<div class="flex-grow">
-			<div class="flex gap-1" role="tablist" aria-label="<?php esc_attr_e( 'Changelog categories', 'saykoai' ); ?>">
+			<div class="flex gap-1" role="tablist" aria-label="<?php esc_attr_e( 'Changelog categories', 'saykoai-engine' ); ?>">
 				<button type="button" role="tab" aria-selected="true" aria-controls="changelog-theme-panel" id="changelog-theme-tab" class="saykoai-changelog-tab saykoai-changelog-tab-active pr-2 font-medium text-xs transition-colors cursor-pointer">
-					<?php esc_html_e( 'Theme', 'saykoai' ); ?>
+					<?php esc_html_e( 'Theme', 'saykoai-engine' ); ?>
 				</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="changelog-engine-panel" id="changelog-engine-tab" class="saykoai-changelog-tab pr-2 font-medium text-xs transition-colors cursor-pointer text-gray-600 hover:text-gray-800">
-					<?php esc_html_e( 'Engine', 'saykoai' ); ?>
+					<?php esc_html_e( 'Engine', 'saykoai-engine' ); ?>
 				</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="changelog-blocks-panel" id="changelog-blocks-tab" class="saykoai-changelog-tab pr-2 font-medium text-xs transition-colors cursor-pointer text-gray-600 hover:text-gray-800">
-					<?php esc_html_e( 'Blocks', 'saykoai' ); ?>
+					<?php esc_html_e( 'Blocks', 'saykoai-engine' ); ?>
 				</button>
 			</div>
 		</div>
 		<div class="flex gap-2">
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
 				<span class="mr-1">N</span>
-				<?php esc_html_e( 'New', 'saykoai' ); ?>
+				<?php esc_html_e( 'New', 'saykoai-engine' ); ?>
 			</span>
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
 				<span class="mr-1">F</span>
-				<?php esc_html_e( 'Fix', 'saykoai' ); ?>
+				<?php esc_html_e( 'Fix', 'saykoai-engine' ); ?>
 			</span>
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
 				<span class="mr-1">I</span>
-				<?php esc_html_e( 'Improvement', 'saykoai' ); ?>
+				<?php esc_html_e( 'Improvement', 'saykoai-engine' ); ?>
 			</span>
 		</div>
 	</div>
