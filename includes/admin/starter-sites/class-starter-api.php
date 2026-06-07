@@ -16,8 +16,9 @@ class SaykoAI_Starter_API {
 
 	const DEFAULT_API_URL = 'http://saykoai-test.local';
 	const TIMEOUT         = 120;
-	const CACHE_KEY       = 'saykoai_starter_catalog';
-	const CACHE_TTL       = 900;
+	const CACHE_KEY               = 'saykoai_starter_catalog';
+	const CACHE_KEY_HOSTED_PLUGINS = 'saykoai_starter_hosted_plugins';
+	const CACHE_TTL               = 900;
 
 	public static function get_api_url() {
 		$url = get_option( 'saykoai_starter_sites_api_url', self::DEFAULT_API_URL );
@@ -139,11 +140,77 @@ class SaykoAI_Starter_API {
 		return $data;
 	}
 
+	/**
+	 * Fetch the demo host's bundled plugin catalog.
+	 *
+	 * @param bool $force Bypass transient cache.
+	 * @return array<string, string> Map of plugin slug => download URL.
+	 */
+	public static function get_hosted_plugins( $force = false ) {
+		if ( ! $force ) {
+			$cached = get_transient( self::CACHE_KEY_HOSTED_PLUGINS );
+			if ( is_array( $cached ) ) {
+				return $cached;
+			}
+		}
+
+		$url  = self::get_rest_url( self::get_api_url(), 'plugins' );
+		$data = self::request( $url );
+
+		if ( is_wp_error( $data ) ) {
+			return array();
+		}
+
+		$plugins = array();
+
+		foreach ( $data as $plugin ) {
+			if ( ! is_array( $plugin ) || empty( $plugin['slug'] ) ) {
+				continue;
+			}
+
+			$slug = sanitize_key( $plugin['slug'] );
+
+			if ( ! $slug ) {
+				continue;
+			}
+
+			$plugins[ $slug ] = ! empty( $plugin['download_url'] )
+				? esc_url_raw( $plugin['download_url'] )
+				: self::get_rest_url( self::get_api_url(), 'plugins/' . $slug );
+		}
+
+		set_transient( self::CACHE_KEY_HOSTED_PLUGINS, $plugins, self::CACHE_TTL );
+
+		return $plugins;
+	}
+
+	public static function is_hosted_plugin( $slug ) {
+		$slug = sanitize_key( $slug );
+
+		if ( ! $slug ) {
+			return false;
+		}
+
+		if ( in_array( $slug, SaykoAI_Admin::get_starter_bundled_plugins(), true ) ) {
+			return true;
+		}
+
+		$hosted = self::get_hosted_plugins();
+
+		return isset( $hosted[ $slug ] );
+	}
+
 	public static function get_plugin_download_url( $slug ) {
 		$slug = sanitize_key( $slug );
 
 		if ( ! $slug ) {
 			return '';
+		}
+
+		$hosted = self::get_hosted_plugins();
+
+		if ( isset( $hosted[ $slug ] ) && $hosted[ $slug ] ) {
+			return $hosted[ $slug ];
 		}
 
 		return self::get_rest_url( self::get_api_url(), 'plugins/' . $slug );

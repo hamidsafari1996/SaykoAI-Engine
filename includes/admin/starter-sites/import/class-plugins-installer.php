@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SaykoAI_Starter_Plugins_Installer {
 
 	public static function is_bundled_plugin( $slug ) {
-		return in_array( sanitize_key( $slug ), SaykoAI_Admin::get_starter_bundled_plugins(), true );
+		return SaykoAI_Starter_API::is_hosted_plugin( $slug );
 	}
 
 	public static function handle_activate() {
@@ -46,7 +46,10 @@ class SaykoAI_Starter_Plugins_Installer {
 
 		remove_action( 'upgrader_process_complete', array( 'Language_Pack_Upgrader', 'async_upgrade' ), 20 );
 
+		SaykoAI_Starter_API::get_hosted_plugins( true );
+
 		$failed_required = array();
+		$plugins         = $this->sort_plugins_for_install( $plugins );
 
 		foreach ( $plugins as $slug ) {
 			$slug = sanitize_key( $slug );
@@ -157,31 +160,70 @@ class SaykoAI_Starter_Plugins_Installer {
 
 		$api = $this->get_plugins_api( $slug );
 
-		if ( ! $api || empty( $api->download_link ) ) {
-			return new WP_Error(
-				'plugin_not_found',
-				sprintf(
-					/* translators: %s: plugin slug */
-					__( 'Could not find plugin "%s" on WordPress.org.', 'saykoai-engine' ),
-					$slug
-				)
-			);
+		if ( $api && ! empty( $api->download_link ) ) {
+			$skin     = new WP_Ajax_Upgrader_Skin();
+			$upgrader = new Plugin_Upgrader( $skin );
+
+			$result = $upgrader->install( $api->download_link );
+
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+
+			if ( false === $result ) {
+				return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-engine' ) );
+			}
+
+			return true;
 		}
 
-		$skin     = new WP_Ajax_Upgrader_Skin();
-		$upgrader = new Plugin_Upgrader( $skin );
+		$host_result = $this->install_bundled_plugin( $slug );
 
-		$result = $upgrader->install( $api->download_link );
-
-		if ( is_wp_error( $result ) ) {
-			return $result;
+		if ( ! is_wp_error( $host_result ) ) {
+			return $host_result;
 		}
 
-		if ( false === $result ) {
-			return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-engine' ) );
-		}
+		return new WP_Error(
+			'plugin_not_found',
+			sprintf(
+				/* translators: %s: plugin slug */
+				__( 'Could not find plugin "%s" on WordPress.org or the demo host.', 'saykoai-engine' ),
+				$slug
+			)
+		);
+	}
 
-		return true;
+	/**
+	 * Ensure dependency plugins install before add-ons.
+	 *
+	 * @param string[] $plugins Plugin slugs.
+	 * @return string[]
+	 */
+	private function sort_plugins_for_install( $plugins ) {
+		$priority = array(
+			'paid-memberships-pro'   => 10,
+			'pmpro-update-manager'   => 20,
+			'saykoai-engine'         => 30,
+			'saykoai-blocks'         => 40,
+		);
+
+		usort(
+			$plugins,
+			function ( $a, $b ) use ( $priority ) {
+				$a_slug = sanitize_key( $a );
+				$b_slug = sanitize_key( $b );
+				$a_rank = isset( $priority[ $a_slug ] ) ? $priority[ $a_slug ] : 100;
+				$b_rank = isset( $priority[ $b_slug ] ) ? $priority[ $b_slug ] : 100;
+
+				if ( $a_rank === $b_rank ) {
+					return strcmp( $a_slug, $b_slug );
+				}
+
+				return $a_rank <=> $b_rank;
+			}
+		);
+
+		return $plugins;
 	}
 
 	private function install_bundled_plugin( $slug ) {

@@ -220,6 +220,8 @@ class SaykoAI_Admin {
 			array(
 				'saykoai-blocks',
 				'saykoai-engine',
+				'paid-memberships-pro',
+				'pmpro-update-manager',
 			)
 		);
 	}
@@ -241,6 +243,8 @@ class SaykoAI_Admin {
 			'greenshiftquery'                                => 'Greenshift Query',
 			'saykoai-blocks'                                 => 'SaykoAI Blocks',
 			'saykoai-engine'                                 => 'SaykoAI Engine',
+			'paid-memberships-pro'                           => 'Paid Memberships Pro',
+			'pmpro-update-manager'                           => 'PMPro Update Manager',
 			'fluentform'                                     => 'Fluent Forms',
 			'translatepress-multilingual'                    => 'TranslatePress',
 		);
