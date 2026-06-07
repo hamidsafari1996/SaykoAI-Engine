@@ -43,6 +43,22 @@ class SaykoAI_Starter_Demo_Session {
 			}
 		}
 
+		if (
+			! empty( $data['fluentforms_file'] )
+			&& is_string( $data['fluentforms_file'] )
+			&& file_exists( $data['fluentforms_file'] )
+		) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$fluentforms = file_get_contents( $data['fluentforms_file'] );
+
+			if ( false !== $fluentforms && is_array( $data['demo'] ) ) {
+				$decoded = json_decode( $fluentforms, true );
+				if ( JSON_ERROR_NONE === json_last_error() && is_array( $decoded ) ) {
+					$data['demo']['fluentforms'] = $decoded;
+				}
+			}
+		}
+
 		return $data;
 	}
 
@@ -68,8 +84,9 @@ class SaykoAI_Starter_Demo_Session {
 		}
 
 		$content      = isset( $demo['content'] ) ? $demo['content'] : '';
+		$fluentforms  = isset( $demo['fluentforms'] ) ? $demo['fluentforms'] : null;
 		$package_meta = $demo;
-		unset( $package_meta['content'] );
+		unset( $package_meta['content'], $package_meta['fluentforms'] );
 
 		$storage = array(
 			'demo'     => wp_json_encode( $package_meta ),
@@ -91,6 +108,21 @@ class SaykoAI_Starter_Demo_Session {
 			$storage['demo'] = wp_json_encode( $demo );
 		}
 
+		if ( $dir && ! empty( $fluentforms ) && is_array( $fluentforms ) ) {
+			$fluentforms_file = trailingslashit( $dir ) . 'import-fluentforms-' . get_current_user_id() . '.json';
+
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			if ( false !== file_put_contents( $fluentforms_file, wp_json_encode( $fluentforms ) ) ) {
+				$storage['fluentforms_file'] = $fluentforms_file;
+			} elseif ( is_string( $storage['demo'] ) ) {
+				$decoded = json_decode( $storage['demo'], true );
+				if ( is_array( $decoded ) ) {
+					$decoded['fluentforms'] = $fluentforms;
+					$storage['demo']        = wp_json_encode( $decoded );
+				}
+			}
+		}
+
 		update_option( self::OPTION_INSTALLING, $storage );
 
 		return true;
@@ -106,6 +138,15 @@ class SaykoAI_Starter_Demo_Session {
 			&& file_exists( $data['content_file'] )
 		) {
 			wp_delete_file( $data['content_file'] );
+		}
+
+		if (
+			is_array( $data )
+			&& ! empty( $data['fluentforms_file'] )
+			&& is_string( $data['fluentforms_file'] )
+			&& file_exists( $data['fluentforms_file'] )
+		) {
+			wp_delete_file( $data['fluentforms_file'] );
 		}
 
 		delete_option( self::OPTION_INSTALLING );

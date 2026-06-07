@@ -167,6 +167,7 @@ class SaykoAI_Admin {
 						'options_step'         => __( 'Importing settings…', 'saykoai-engine' ),
 						'widgets_step'         => __( 'Importing widgets…', 'saykoai-engine' ),
 						'content_step'         => __( 'Importing content…', 'saykoai-engine' ),
+						'fluentforms_step'     => __( 'Importing Fluent Forms…', 'saykoai-engine' ),
 						'finish_step'          => __( 'Finishing import…', 'saykoai-engine' ),
 					),
 				)

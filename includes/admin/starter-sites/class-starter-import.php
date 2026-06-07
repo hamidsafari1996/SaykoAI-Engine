@@ -24,6 +24,7 @@ class SaykoAI_Starter_Import {
 			'saykoai_starter_import_options'      => array( 'SaykoAI_Starter_Options_Installer', 'handle_import' ),
 			'saykoai_starter_import_widgets'      => array( 'SaykoAI_Starter_Widgets_Installer', 'handle_import' ),
 			'saykoai_starter_import_content'      => array( 'SaykoAI_Starter_Content_Installer', 'handle_import' ),
+			'saykoai_starter_import_fluentforms'  => array( 'SaykoAI_Starter_FluentForms_Installer', 'handle_import' ),
 			'saykoai_starter_import_finish'       => array( 'SaykoAI_Starter_Finish_Actions', 'handle_import' ),
 		);
 
@@ -84,6 +85,7 @@ class SaykoAI_Starter_Import {
 		require_once saykoai_engine_admin_path( 'starter-sites/import/class-options-installer.php' );
 		require_once saykoai_engine_admin_path( 'starter-sites/import/class-widgets-installer.php' );
 		require_once saykoai_engine_admin_path( 'starter-sites/import/class-content-installer.php' );
+		require_once saykoai_engine_admin_path( 'starter-sites/import/class-fluentforms-installer.php' );
 		require_once saykoai_engine_admin_path( 'starter-sites/import/class-finish-actions.php' );
 
 		$loaded = true;

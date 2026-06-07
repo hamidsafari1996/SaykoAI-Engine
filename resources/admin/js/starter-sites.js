@@ -297,6 +297,7 @@
 		if (state.config.content) {
 			steps.push('content');
 		}
+		steps.push('fluentforms');
 		steps.push('finish');
 		return steps;
 	}
@@ -309,6 +310,7 @@
 			options: i18n.options_step || 'Importing settings…',
 			widgets: i18n.widgets_step || 'Importing widgets…',
 			content: i18n.content_step || 'Importing content…',
+			fluentforms: i18n.fluentforms_step || 'Importing Fluent Forms…',
 			finish: i18n.finish_step || 'Finishing import…'
 		};
 		return labels[key] || key;
