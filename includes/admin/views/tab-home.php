@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 
-<div class="max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300">
+<div class="max-w-6xl mx-auto py-8 px-6 border border-stone-300">
 
 	<!-- Main Content Grid -->
 	<div class="grid grid-cols-1 lg:grid-cols-1">
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 				<!-- Color Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class="border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Color Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Manage the colour palette, as well as setting colours for different elements of the website.', 'saykoai-engine' ); ?>
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Typography Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Typography Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
@@ -57,7 +57,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Header Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Header Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Configure the header to your liking with an easy to use drag and drop builder.', 'saykoai-engine' ); ?>
@@ -75,7 +75,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Footer Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Footer Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Arrange your footer in a way that actually makes sense with our drag and drop builder.', 'saykoai-engine' ); ?>
@@ -93,7 +93,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Blog Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Blog Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Adjust your blog roll options in a single place and make it stand out in the crowd.', 'saykoai-engine' ); ?>
@@ -111,7 +111,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Posts Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Posts Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
@@ -129,7 +129,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Page Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Page Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Set the page container width, spacing, sidebar and more.', 'saykoai-engine' ); ?>
@@ -147,7 +147,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 
 				<!-- Sidebar Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'Sidebar Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Change the sidebar behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>
@@ -164,7 +164,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 				</div>
 				<!-- LLM Options -->
-				<div class="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow">
+				<div class=" border border-stone-300 p-6 bg-gray-50">
 					<h3 class="text-lg font-semibold text-gray-900 mb-3"><?php esc_html_e( 'LLM Options', 'saykoai-engine' ); ?></h3>
 					<p class="text-gray-600 text-sm mb-4 leading-relaxed">
 						<?php esc_html_e( 'Change the LLM behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>

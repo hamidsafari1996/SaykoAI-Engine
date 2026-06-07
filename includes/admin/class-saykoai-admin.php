@@ -112,6 +112,31 @@ class SaykoAI_Admin {
 		// Localize script for admin dashboard (custom fonts, changelog, etc.)
 		$current_tab = $this->get_current_tab();
 
+		if ( 'useful-plugins' === $current_tab ) {
+			wp_enqueue_script(
+				'saykoai-useful-plugins',
+				saykoai_engine_admin_url( 'js/useful-plugins.js' ),
+				array( 'jquery' ),
+				SAYKOAI_ENGINE_VERSION,
+				true
+			);
+
+			wp_localize_script(
+				'saykoai-useful-plugins',
+				'saykoaiUsefulPlugins',
+				array(
+					'ajax_url' => admin_url( 'admin-ajax.php' ),
+					'nonce'    => wp_create_nonce( SaykoAI_Useful_Plugins::NONCE_ACTION ),
+					'i18n'     => array(
+						'installing'   => __( 'Installing…', 'saykoai-engine' ),
+						'activating'   => __( 'Activating…', 'saykoai-engine' ),
+						'deactivating' => __( 'Deactivating…', 'saykoai-engine' ),
+						'generic_error' => __( 'Something went wrong. Please try again.', 'saykoai-engine' ),
+					),
+				)
+			);
+		}
+
 		if ( 'starter-sites' === $current_tab ) {
 
 			wp_enqueue_script(

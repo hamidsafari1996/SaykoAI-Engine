@@ -11,6 +11,7 @@ const adminScripts = [
 	'admin-dashboard.js',
 	'admin-plugin-installer.js',
 	'starter-sites.js',
+	'useful-plugins.js',
 ];
 
 function minifyAdminScripts(minify) {

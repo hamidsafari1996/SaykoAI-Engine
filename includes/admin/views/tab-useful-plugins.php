@@ -10,86 +10,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Recommended plugins data
-$recommended_plugins = array( // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-	'stackable' => array(
-		'name' => __( 'Stackable – Gutenberg Blocks', 'saykoai-engine' ),
-		'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai-engine' ),
-		'status' => 'active',
-		'action' => 'deactivate',
-	),
-	'jetengine' => array(
-		'name' => __( 'JetEngine', 'saykoai-engine' ),
-		'description' => __( 'JetEngine is a dynamic content plugin that lets you build a complex websites fast and cost-effectively.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'download',
-	),
-	'greenshift' => array(
-		'name' => __( 'Greenshift', 'saykoai-engine' ),
-		'description' => __( 'Greenshift helps you create complex pages and animations without code skills and directly inside core editor.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'modula' => array(
-		'name' => __( 'Modula – Customizable Gallery Plugin', 'saykoai-engine' ),
-		'description' => __( 'Build stunning lightbox galleries, masonry grids, custom grids with no more than a few clicks right from the WordPress dashboard.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'translatepress' => array(
-		'name' => __( 'TranslatePress', 'saykoai-engine' ),
-		'description' => __( 'A better way to translate your WordPress site and go multilingual, directly from the front-end using a visual translation interface.s.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'brizy' => array(
-		'name' => __( 'Brizy Page Builder', 'saykoai-engine' ),
-		'description' => __( 'A new and innovative way of building WordPress pages visually. No designer or developer skills required. The only tools you\'ll need to master are clicks and drags.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'elementor' => array(
-		'name' => __( 'Elementor Page Builder', 'saykoai-engine' ),
-		'description' => __( 'The most advanced frontend drag & drop page builder. Create high-end, pixel perfect websites at record speeds. Any theme, any page, any design.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'hubspot' => array(
-		'name' => __( 'HubSpot', 'saykoai-engine' ),
-		'description' => __( 'Capture, organize and engage web visitors with free forms, live chat, CRM (contact management), email marketing, and analytics.', 'saykoai-engine' ),
-		'status' => 'not_installed',
-		'action' => 'install',
-	),
-	'wpforms' => array(
-		'name' => __( 'WPForms - Contact Form', 'saykoai-engine' ),
-		'description' => __( 'Drag & Drop online form builder that helps you create beautiful contact forms with just a few clicks.', 'saykoai-engine' ),
-		'status' => 'active',
-		'action' => 'deactivate',
-	),
-);
+$recommended_plugins = SaykoAI_Useful_Plugins::get_recommended_plugins(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 ?>
 
-<div class="saykoai-tab-content max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300 h-full">
+<div class="saykoai-tab-content saykoai-useful-plugins-tab max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300 h-full">
 	<div class="plugins-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 		<?php foreach ( $recommended_plugins as $plugin_key => $plugin ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
-		<div class="plugin-card bg-white p-6 rounded-lg shadow-sm border border-gray-100 w-full m-0 flex flex-col">
+		<div class="saykoai-useful-plugin-card p-6 border border-stone-300 w-full m-0 flex flex-col bg-gray-50" data-slug="<?php echo esc_attr( $plugin_key ); ?>">
 			<h3 class="text-xl font-medium mb-2"><?php echo esc_html( $plugin['name'] ); ?></h3>
-			
+
 			<div class="plugin-description mb-6">
 				<p class="text-gray-600"><?php echo esc_html( $plugin['description'] ); ?></p>
+				<?php if ( ! empty( $plugin['download_note'] ) ) : ?>
+					<p class="text-gray-600 mt-3 text-sm"><?php echo esc_html( $plugin['download_note'] ); ?></p>
+				<?php endif; ?>
 			</div>
 
 			<div class="plugin-actions mt-auto">
-				<?php if ( $plugin['action'] === 'deactivate' ) : ?>
-					<button class="button py-2 px-4 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors">
+				<?php if ( ! empty( $plugin['manageable'] ) ) : ?>
+					<button
+						type="button"
+						class="saykoai-useful-plugin-action <?php echo esc_attr( 'deactivate' === $plugin['action'] ? 'py-2 px-4 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors' : 'py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors' ); ?> button"
+						data-slug="<?php echo esc_attr( $plugin_key ); ?>"
+						data-action="<?php echo esc_attr( $plugin['action'] ); ?>"
+					>
+						<span class="saykoai-useful-plugin-action-label"><?php echo esc_html( SaykoAI_Useful_Plugins::get_action_label( $plugin['action'] ) ); ?></span>
+						<span class="saykoai-useful-plugin-spinner hidden ml-2 align-middle" aria-hidden="true">
+							<span class="spinner is-active" style="float:none;margin:0;"></span>
+						</span>
+					</button>
+				<?php elseif ( 'external_download' === $plugin['action'] && ! empty( $plugin['download_url'] ) ) : ?>
+					<a
+						href="<?php echo esc_url( $plugin['download_url'] ); ?>"
+						class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors inline-block"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<?php esc_html_e( 'Download', 'saykoai-engine' ); ?>
+					</a>
+				<?php elseif ( 'deactivate' === $plugin['action'] ) : ?>
+					<button type="button" class="button py-2 px-4 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors" disabled>
 						<?php esc_html_e( 'Deactivate', 'saykoai-engine' ); ?>
 					</button>
-				<?php elseif ( $plugin['action'] === 'download' ) : ?>
-					<button class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors">
+				<?php elseif ( 'download' === $plugin['action'] ) : ?>
+					<button type="button" class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors" disabled>
 						<?php esc_html_e( 'Download', 'saykoai-engine' ); ?>
 					</button>
 				<?php else : ?>
-					<button class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors">
+					<button type="button" class="button py-2 px-4 bg-blue-50 text-blue-700 rounded hover:bg-blue-100 transition-colors" disabled>
 						<?php esc_html_e( 'Install', 'saykoai-engine' ); ?>
 					</button>
 				<?php endif; ?>
