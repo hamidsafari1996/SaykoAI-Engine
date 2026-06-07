@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SaykoAI_Starter_Content_Eraser {
 
 	public static function handle_erase() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
 		$scope = isset( $_POST['scope'] ) ? sanitize_text_field( wp_unslash( $_POST['scope'] ) ) : 'all';
 
 		if ( ! in_array( $scope, array( 'all', 'content', 'widgets' ), true ) ) {

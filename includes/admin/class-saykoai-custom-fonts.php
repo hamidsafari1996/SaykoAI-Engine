@@ -150,20 +150,192 @@ class SaykoAI_Custom_Fonts {
 	}
 
 	/**
-	 * Ensure upload directory exists
+	 * Initialize the WordPress filesystem API.
 	 *
-	 * @return string|WP_Error Path or error.
+	 * @return bool
 	 */
-	private function get_upload_dir() {
+	private function init_wp_filesystem() {
+		global $wp_filesystem;
+
+		if ( $wp_filesystem instanceof WP_Filesystem_Base ) {
+			return true;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+
+		if ( ! WP_Filesystem( false, ABSPATH, true ) ) {
+			return false;
+		}
+
+		return $wp_filesystem instanceof WP_Filesystem_Base;
+	}
+
+	/**
+	 * Whether a PHP upload temp path is usable.
+	 *
+	 * @param string $tmp_name Temp file path from $_FILES.
+	 * @return bool
+	 */
+	private function is_valid_upload_tmp_file( $tmp_name ) {
+		if ( ! is_string( $tmp_name ) || '' === $tmp_name ) {
+			return false;
+		}
+
+		if ( is_uploaded_file( $tmp_name ) ) {
+			return true;
+		}
+
+		// Some Windows / local stacks fail is_uploaded_file() even for legitimate uploads.
+		return is_readable( $tmp_name );
+	}
+
+	/**
+	 * Map a PHP upload error code to a readable message.
+	 *
+	 * @param int $error PHP upload error constant.
+	 * @return string
+	 */
+	private function get_upload_error_message( $error ) {
+		switch ( (int) $error ) {
+			case UPLOAD_ERR_INI_SIZE:
+			case UPLOAD_ERR_FORM_SIZE:
+				return __( 'The font file exceeds the server upload size limit.', 'saykoai-engine' );
+			case UPLOAD_ERR_PARTIAL:
+				return __( 'The font file was only partially uploaded. Please try again.', 'saykoai-engine' );
+			case UPLOAD_ERR_NO_FILE:
+				return __( 'Please select a .woff2 font file.', 'saykoai-engine' );
+			default:
+				return __( 'The font file could not be uploaded.', 'saykoai-engine' );
+		}
+	}
+
+	/**
+	 * Validate and normalize a single uploaded file payload.
+	 *
+	 * @param array|null $file     Upload field from $_FILES.
+	 * @param bool       $required Whether the field must contain a successful upload.
+	 * @return array|null|WP_Error Normalized file array, null when optional and absent, or error.
+	 */
+	private function normalize_uploaded_file( $file, $required = false ) {
+		if ( ! is_array( $file ) ) {
+			return $required
+				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-engine' ) )
+				: null;
+		}
+
+		if ( ! isset( $file['error'] ) ) {
+			return $required
+				? new WP_Error( 'invalid_file', __( 'The font file could not be uploaded.', 'saykoai-engine' ) )
+				: null;
+		}
+
+		$error = (int) $file['error'];
+
+		if ( UPLOAD_ERR_NO_FILE === $error ) {
+			return $required
+				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-engine' ) )
+				: null;
+		}
+
+		if ( UPLOAD_ERR_OK !== $error ) {
+			return $required
+				? new WP_Error( 'upload_error', $this->get_upload_error_message( $error ) )
+				: null;
+		}
+
+		$tmp_name = isset( $file['tmp_name'] ) ? $file['tmp_name'] : '';
+		if ( ! $this->is_valid_upload_tmp_file( $tmp_name ) ) {
+			return $required
+				? new WP_Error( 'invalid_tmp_file', __( 'The font file could not be read after upload.', 'saykoai-engine' ) )
+				: null;
+		}
+
+		$name = isset( $file['name'] ) ? sanitize_file_name( wp_unslash( $file['name'] ) ) : '';
+
+		return array(
+			'name'     => $name,
+			'type'     => isset( $file['type'] ) ? sanitize_mime_type( wp_unslash( $file['type'] ) ) : '',
+			'tmp_name' => $tmp_name,
+			'error'    => $error,
+			'size'     => isset( $file['size'] ) ? absint( $file['size'] ) : 0,
+		);
+	}
+
+	/**
+	 * Save a validated upload into uploads/saykoai-fonts/{subdir}/.
+	 *
+	 * Uses WP_Filesystem instead of move_uploaded_file() for Plugin Check compliance.
+	 *
+	 * @param array  $file   Validated upload file array.
+	 * @param string $subdir Target subdirectory slug.
+	 * @return array|WP_Error Upload result with url/file keys or error.
+	 */
+	private function save_uploaded_font_file( $file, $subdir ) {
 		$upload = wp_upload_dir();
-		if ( $upload['error'] ) {
+		if ( ! empty( $upload['error'] ) ) {
 			return new WP_Error( 'upload_dir', $upload['error'] );
 		}
-		$dir = $upload['basedir'] . '/' . self::UPLOAD_SUBDIR;
-		if ( ! file_exists( $dir ) ) {
-			wp_mkdir_p( $dir );
+
+		$target_dir = trailingslashit( $upload['basedir'] ) . self::UPLOAD_SUBDIR . '/' . $subdir;
+		if ( ! wp_mkdir_p( $target_dir ) ) {
+			return new WP_Error(
+				'mkdir_failed',
+				__( 'Could not create the font upload directory.', 'saykoai-engine' )
+			);
 		}
-		return $dir;
+
+		$fname = ! empty( $file['name'] ) ? $file['name'] : 'font.woff2';
+		$fname = sanitize_file_name( $fname );
+		if ( empty( $fname ) ) {
+			$ext   = strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) );
+			$fname = 'font.' . ( $ext ? $ext : 'woff2' );
+		}
+
+		$filepath = trailingslashit( $target_dir ) . $fname;
+
+		if ( ! $this->init_wp_filesystem() ) {
+			return new WP_Error(
+				'filesystem_unavailable',
+				__( 'WordPress filesystem is not available.', 'saykoai-engine' )
+			);
+		}
+
+		global $wp_filesystem;
+
+		if ( ! $wp_filesystem->copy( $file['tmp_name'], $filepath, true ) ) {
+			return new WP_Error(
+				'copy_failed',
+				__( 'Failed to save the uploaded file.', 'saykoai-engine' )
+			);
+		}
+
+		return array(
+			'file' => $filepath,
+			'url'  => trailingslashit( $upload['baseurl'] ) . self::UPLOAD_SUBDIR . '/' . $subdir . '/' . $fname,
+		);
+	}
+
+	/**
+	 * Remove a directory when it contains no files.
+	 *
+	 * @param string $dir_path Absolute directory path.
+	 * @return void
+	 */
+	private function remove_directory_if_empty( $dir_path ) {
+		if ( ! $this->init_wp_filesystem() ) {
+			return;
+		}
+
+		global $wp_filesystem;
+
+		if ( ! $wp_filesystem->is_dir( $dir_path ) ) {
+			return;
+		}
+
+		$contents = $wp_filesystem->dirlist( $dir_path );
+		if ( empty( $contents ) ) {
+			$wp_filesystem->rmdir( $dir_path, false );
+		}
 	}
 
 	/**
@@ -175,46 +347,42 @@ class SaykoAI_Custom_Fonts {
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
-		$family  = isset( $_POST['family'] ) ? sanitize_text_field( wp_unslash( $_POST['family'] ) ) : '';
-		$preload = wp_validate_boolean( isset( $_POST['preload'] ) ? wp_unslash( $_POST['preload'] ) : false );
+		$family = isset( $_POST['family'] ) ? sanitize_text_field( wp_unslash( $_POST['family'] ) ) : '';
+		$preload = isset( $_POST['preload'] )
+			? wp_validate_boolean( sanitize_text_field( wp_unslash( $_POST['preload'] ) ) )
+			: false;
 
 		if ( empty( $family ) ) {
 			wp_send_json_error( array( 'message' => __( 'Font family name is required.', 'saykoai-engine' ) ), 400 );
 		}
 
-		$woff2 = isset( $_FILES['file'] ) && $_FILES['file']['error'] === UPLOAD_ERR_OK ? $_FILES['file'] : null;
-		$woff  = isset( $_FILES['file_woff'] ) && $_FILES['file_woff']['error'] === UPLOAD_ERR_OK ? $_FILES['file_woff'] : null;
-		$ttf   = isset( $_FILES['file_ttf'] ) && $_FILES['file_ttf']['error'] === UPLOAD_ERR_OK ? $_FILES['file_ttf'] : null;
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_FILES array is validated and sanitized field-by-field inside normalize_uploaded_file().
+		$woff2_file = ( isset( $_FILES['file'] ) && is_array( $_FILES['file'] ) ) ? $_FILES['file'] : null;
+		$woff_file  = ( isset( $_FILES['file_woff'] ) && is_array( $_FILES['file_woff'] ) ) ? $_FILES['file_woff'] : null;
+		$ttf_file   = ( isset( $_FILES['file_ttf'] ) && is_array( $_FILES['file_ttf'] ) ) ? $_FILES['file_ttf'] : null;
+		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		
+		$woff2 = $this->normalize_uploaded_file( $woff2_file, true );
+		$woff  = $this->normalize_uploaded_file( $woff_file );
+		$ttf   = $this->normalize_uploaded_file( $ttf_file );
 
-		if ( ! $woff2 ) {
-			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file. WOFF and TTF are optional.', 'saykoai-engine' ) ), 400 );
+		if ( is_wp_error( $woff2 ) ) {
+			wp_send_json_error( array( 'message' => $woff2->get_error_message() ) );
+		}
+
+		if ( ! is_array( $woff2 ) ) {
+			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file.', 'saykoai-engine' ) ) );
 		}
 
 		$ext = strtolower( pathinfo( $woff2['name'], PATHINFO_EXTENSION ) );
-		if ( $ext !== 'woff2' ) {
+		if ( 'woff2' !== $ext ) {
 			wp_send_json_error( array( 'message' => __( 'The required file must be .woff2. WOFF and TTF are optional.', 'saykoai-engine' ) ), 400 );
-		}
-
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-
-		$upload_dir = $this->get_upload_dir();
-		if ( is_wp_error( $upload_dir ) ) {
-			wp_send_json_error( array( 'message' => $upload_dir->get_error_message() ), 500 );
 		}
 
 		$id     = wp_generate_uuid4();
 		$slug   = sanitize_title( $family );
 		$subdir = $slug . '-' . substr( $id, 0, 8 );
-		$target = $upload_dir . '/' . $subdir;
-
-		if ( ! file_exists( $target ) ) {
-			wp_mkdir_p( $target );
-		}
-
-		$upload_base = wp_upload_dir();
-		$base_url    = $upload_base['baseurl'] . '/' . self::UPLOAD_SUBDIR . '/' . $subdir . '/';
-		$entry       = array(
+		$entry  = array(
 			'family'  => $family,
 			'weight'  => '400',
 			'style'   => 'normal',
@@ -224,43 +392,45 @@ class SaykoAI_Custom_Fonts {
 		$files_to_save = array( array( 'file' => $woff2, 'key' => 'file_url' ) );
 		if ( $woff ) {
 			$woff_ext = strtolower( pathinfo( $woff['name'], PATHINFO_EXTENSION ) );
-			if ( $woff_ext === 'woff' ) {
+			if ( 'woff' === $woff_ext ) {
 				$files_to_save[] = array( 'file' => $woff, 'key' => 'woff_url' );
 			}
 		}
 		if ( $ttf ) {
 			$ttf_ext = strtolower( pathinfo( $ttf['name'], PATHINFO_EXTENSION ) );
-			if ( $ttf_ext === 'ttf' ) {
+			if ( 'ttf' === $ttf_ext ) {
 				$files_to_save[] = array( 'file' => $ttf, 'key' => 'ttf_url' );
 			}
 		}
 
 		foreach ( $files_to_save as $idx => $item ) {
-			$f     = $item['file'];
-			$f_ext = strtolower( pathinfo( $f['name'], PATHINFO_EXTENSION ) );
-			$fname = sanitize_file_name( $f['name'] );
-			if ( empty( $fname ) ) {
-				$fname = ( 0 === $idx ? 'font' : $item['key'] ) . '.' . $f_ext;
+			$uploaded = $this->save_uploaded_font_file( $item['file'], $subdir );
+			if ( is_wp_error( $uploaded ) ) {
+				wp_send_json_error(
+					array(
+						'message' => $uploaded->get_error_message(),
+					)
+				);
 			}
-			$filepath = $target . '/' . $fname;
-			if ( ! move_uploaded_file( $f['tmp_name'], $filepath ) ) {
-				wp_send_json_error( array( 'message' => __( 'Failed to save the uploaded file.', 'saykoai-engine' ) ), 500 );
-			}
-			$entry[ $item['key'] ] = $base_url . $fname;
+
+			$entry[ $item['key'] ] = $uploaded['url'];
 			if ( 0 === $idx ) {
+				$fname = basename( $uploaded['file'] );
 				list( $entry['weight'], $entry['style'] ) = self::infer_weight_style_from_filename( $fname );
 			}
 		}
 
-		$fonts       = self::get_fonts();
+		$fonts        = self::get_fonts();
 		$fonts[ $id ] = $entry;
 		update_option( self::OPTION_KEY, $fonts );
 
-		wp_send_json_success( array(
-			'id'      => $id,
-			'family'  => $family,
-			'preload' => $preload,
-		) );
+		wp_send_json_success(
+			array(
+				'id'      => $id,
+				'family'  => $family,
+				'preload' => $preload,
+			)
+		);
 	}
 
 	/**
@@ -299,8 +469,8 @@ class SaykoAI_Custom_Fonts {
 				$dir_path = dirname( $file_path );
 			}
 		}
-		if ( $dir_path && is_dir( $dir_path ) && count( glob( $dir_path . '/*' ) ) === 0 ) {
-			rmdir( $dir_path );
+		if ( $dir_path ) {
+			$this->remove_directory_if_empty( $dir_path );
 		}
 
 		unset( $fonts[ $id ] );
@@ -319,7 +489,9 @@ class SaykoAI_Custom_Fonts {
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
 		$id      = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
-		$preload = wp_validate_boolean( isset( $_POST['preload'] ) ? wp_unslash( $_POST['preload'] ) : false );
+		$preload = isset( $_POST['preload'] )
+			? wp_validate_boolean( sanitize_text_field( wp_unslash( $_POST['preload'] ) ) )
+			: false;
 
 		if ( empty( $id ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-engine' ) ), 400 );

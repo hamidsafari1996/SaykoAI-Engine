@@ -90,7 +90,7 @@ class SaykoAI_Starter_Import {
 	}
 
 	public function ajax_list_demos() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in dispatch_ajax() via verify_nonce().
 		$force = ! empty( $_POST['force'] );
 
 		$demos = SaykoAI_Starter_API::get_catalog( null, $force );
@@ -108,10 +108,11 @@ class SaykoAI_Starter_Import {
 	}
 
 	public function ajax_fetch_package() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in dispatch_ajax() via verify_nonce().
 		$slug = isset( $_POST['slug'] ) ? sanitize_title( wp_unslash( $_POST['slug'] ) ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( ! $slug ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid demo slug.', 'saykoai-engine' ) ) );
@@ -148,8 +149,9 @@ class SaykoAI_Starter_Import {
 	}
 
 	public function ajax_get_plugins_status() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in dispatch_ajax(). plugins is a JSON string decoded and sanitized per-item in get_plugins_status().
 		$plugins_raw = isset( $_POST['plugins'] ) ? wp_unslash( $_POST['plugins'] ) : '[]';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$plugins     = json_decode( $plugins_raw, true );
 
 		if ( ! is_array( $plugins ) ) {

@@ -2,6 +2,7 @@
 #
 # Ships the template engine, chat system, and SaykoAI admin dashboard
 # (page=saykoai-dashboard), including starter sites, custom fonts, and admin assets.
+# Admin CSS/JS are built from resources/ with Vite before packaging (npm ci && npm run build).
 #
 # Output: saykoai-engine-{version}.zip with folder saykoai-engine/ at the root.
 
@@ -78,9 +79,33 @@ jobs:
           curl -sL -o wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
           php wp-cli.phar i18n make-pot . languages/saykoai-engine.pot \
             --domain=saykoai-engine \
-            --exclude=vendor,node_modules,dist,tests \
+            --exclude=vendor,node_modules,dist,tests,resources \
             --headers='{"Report-Msgid-Bugs-To":"https://saykoai.com/support"}'
           rm -f wp-cli.phar
+
+      - name: Setup Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build admin assets
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run build
+          for file in \
+            assets/admin/css/admin-min.css \
+            assets/admin/js/admin-dashboard.js \
+            assets/admin/js/admin-plugin-installer.js \
+            assets/admin/js/starter-sites.js
+          do
+            if [ ! -f "$file" ]; then
+              echo "::error::Vite build did not produce required file: $file"
+              exit 1
+            fi
+          done
 
       - name: Resolve build version
         id: version
@@ -122,6 +147,10 @@ jobs:
             --exclude='composer.lock' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
+            --exclude='vite.config.js' \
+            --exclude='postcss.config.cjs' \
+            --exclude='tailwind.config.cjs' \
+            --exclude='resources' \
             --exclude='.env' \
             --exclude='.env.*' \
             --exclude='*.log' \
@@ -221,6 +250,7 @@ jobs:
             echo "| **Version** | \`${{ steps.version.outputs.version }}\` |"
             echo "| **ZIP** | \`${{ steps.zip.outputs.zip_name }}\` |"
             echo "| **Tests** | ${{ steps.detect-tests.outputs.has_tests == 'true' && 'ran' || 'skipped (none found)' }} |"
+            echo "| **Admin assets** | Vite build from \`resources/admin/\` → \`assets/admin/\` |"
             echo "| **Admin dashboard** | \`includes/admin/\` + \`assets/admin/\` |"
             echo ""
             echo "The ZIP contains a \`${PLUGIN_SLUG}/\` folder at the root (WordPress / ThemeForest layout)."

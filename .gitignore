@@ -1,6 +1,9 @@
 # Composer (installed in CI; not committed locally)
 /vendor/
 
+# Node
+/node_modules/
+
 # IDE
 .cursor/
 .vscode/

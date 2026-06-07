@@ -8,7 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file; variables are local, not global.
 $custom_fonts = class_exists( 'SaykoAI_Custom_Fonts' ) ? SaykoAI_Custom_Fonts::get_fonts() : array();
 ?>
 <!-- Custom Fonts Section -->
@@ -19,7 +19,7 @@ $custom_fonts = class_exists( 'SaykoAI_Custom_Fonts' ) ? SaykoAI_Custom_Fonts::g
 	<!-- Add Font Form -->
 	<div class="border border-gray-200 rounded-lg p-5 mb-6 bg-gray-50">
 		<h4 class="text-sm font-medium text-gray-700 mb-4"><?php esc_html_e( 'Add Font', 'saykoai-engine' ); ?></h4>
-		<form id="saykoai-add-custom-font" class="space-y-4">
+		<form id="saykoai-add-custom-font" class="space-y-4" enctype="multipart/form-data" method="post">
 			<div>
 				<label for="saykoai-font-family" class="block text-sm font-medium text-gray-700 mb-1"><?php esc_html_e( 'Font Family Name', 'saykoai-engine' ); ?></label>
 				<input type="text" id="saykoai-font-family" name="family" required class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="<?php esc_attr_e( 'e.g., My Brand Font', 'saykoai-engine' ); ?>" />
@@ -60,7 +60,7 @@ $custom_fonts = class_exists( 'SaykoAI_Custom_Fonts' ) ? SaykoAI_Custom_Fonts::g
 			<?php if ( empty( $custom_fonts ) ) : ?>
 				<div class="px-4 py-8 text-center text-gray-500 text-sm"><?php esc_html_e( 'No custom fonts yet. Add one above.', 'saykoai-engine' ); ?></div>
 			<?php else : ?>
-				<?php foreach ( $custom_fonts as $id => $font ) : ?>
+				<?php foreach ( $custom_fonts as $id => $font ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 					<div class="saykoai-font-row flex items-center justify-between px-4 py-3 hover:bg-gray-50" data-id="<?php echo esc_attr( $id ); ?>">
 						<div class="flex-1 min-w-0">
 							<span class="font-medium text-gray-900"><?php echo esc_html( $font['family'] ); ?></span>

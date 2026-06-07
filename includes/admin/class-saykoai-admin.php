@@ -31,7 +31,7 @@ class SaykoAI_Admin {
 	public function add_admin_menu() {
 		add_menu_page(
 			__( 'SaykoAI Dashboard', 'saykoai-engine' ),
-			__( 'saykoai-engine', 'saykoai-engine' ),
+			__( 'SaykoAI', 'saykoai-engine' ),
 			'manage_options',
 			'saykoai-dashboard',
 			array( $this, 'admin_page' ),
@@ -110,7 +110,7 @@ class SaykoAI_Admin {
 		wp_enqueue_script( 'jquery' );
 
 		// Localize script for admin dashboard (custom fonts, changelog, etc.)
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'home';
+		$current_tab = $this->get_current_tab();
 
 		if ( 'starter-sites' === $current_tab ) {
 
@@ -267,15 +267,6 @@ class SaykoAI_Admin {
 	}
 
 	/**
-	 * Get current tab
-	 */
-	private function get_current_tab() {
-		$tabs = $this->get_tabs();
-		$tab  = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'home';
-		return array_key_exists( $tab, $tabs ) ? $tab : 'home';
-	}
-
-	/**
 	 * Get available tabs
 	 */
 	private function get_tabs() {
@@ -286,6 +277,38 @@ class SaykoAI_Admin {
 			'useful-plugins' => __( 'Useful Plugins', 'saykoai-engine' ),
 			'changelog'      => __( 'Changelog', 'saykoai-engine' ),
 		);
+	}
+
+	/**
+	 * Build a nonce-protected URL for a dashboard tab.
+	 *
+	 * @param string $tab_key Tab slug.
+	 * @return string
+	 */
+	private function get_tab_url( $tab_key ) {
+		return wp_nonce_url(
+			admin_url( 'admin.php?page=saykoai-dashboard&tab=' . rawurlencode( $tab_key ) ),
+			'saykoai_admin_nonce'
+		);
+	}
+
+	/**
+	 * Get current tab from the request.
+	 *
+	 * @return string
+	 */
+	private function get_current_tab() {
+		$tabs = $this->get_tabs();
+		$tab  = 'home';
+
+		if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'saykoai_admin_nonce' ) ) {
+			$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'home';
+		} elseif ( current_user_can( 'manage_options' ) && isset( $_GET['tab'] ) ) {
+			// Fallback for legacy/bookmarked tab URLs on this capability-protected screen.
+			$tab = sanitize_key( wp_unslash( $_GET['tab'] ) );
+		}
+
+		return array_key_exists( $tab, $tabs ) ? $tab : 'home';
 	}
 
 	/**
@@ -324,7 +347,7 @@ class SaykoAI_Admin {
 						<?php foreach ( $tabs as $tab_key => $tab_name ) : 
 							$active_class = $current_tab === $tab_key ? 'border-blue-500 text-black' : 'text-gray-500 hover:text-gray-700 hover:border-gray-300';
 						?>
-							<a href="<?php echo esc_url( admin_url( 'admin.php?page=saykoai-dashboard&tab=' . $tab_key ) ); ?>" 
+							<a href="<?php echo esc_url( $this->get_tab_url( $tab_key ) ); ?>"
 							   class="<?php echo esc_attr( $active_class ); ?> whitespace-nowrap py-4 px-10 border-l-[.5px] border-stone-300 font-medium text-sm transition-colors text-center">
 								<?php echo esc_html( $tab_name ); ?>
 							</a>

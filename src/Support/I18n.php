@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 /**
  * Internationalization (i18n)
  *
- * Loads plugin translations and exposes the text domain constant.
+ * Exposes the text domain constant and script translation helper.
  */
 class I18n
 {
@@ -25,21 +25,7 @@ class I18n
      */
     public function register(): void
     {
-        add_action('init', [$this, 'loadTextdomain']);
-    }
-
-    /**
-     * Load plugin translation files from the languages directory.
-     *
-     * @return void
-     */
-    public function loadTextdomain(): void
-    {
-        load_plugin_textdomain(
-            self::TEXT_DOMAIN,
-            false,
-            dirname(plugin_basename(SAYKOAI_ENGINE_PLUGIN_FILE)) . '/languages'
-        );
+        // WordPress 4.6+ loads plugin translations automatically.
     }
 
     /**

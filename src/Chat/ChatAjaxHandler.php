@@ -2,8 +2,6 @@
 
 namespace SaykoAI\Engine\Chat;
 
-use SaykoAI\Engine\Support\I18n;
-
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -55,7 +53,7 @@ class ChatAjaxHandler
     private function requireAuth(): void
     {
         if (!is_user_logged_in()) {
-            wp_send_json_error(__('User must be logged in', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('User must be logged in', 'saykoai-engine'));
             exit;
         }
     }
@@ -77,14 +75,14 @@ class ChatAjaxHandler
         $model   = sanitize_text_field( wp_unslash( $_POST['model'] ?? '' ) );
 
         if ($chatId === '') {
-            wp_send_json_error(__('Chat ID is required', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat ID is required', 'saykoai-engine'));
             return;
         }
 
         $postId = $this->service->createChat($userId, $chatId, $title, $blockId, $model);
 
         if ($postId === false) {
-            wp_send_json_error(__('Failed to create chat', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Failed to create chat', 'saykoai-engine'));
             return;
         }
 
@@ -107,7 +105,7 @@ class ChatAjaxHandler
 
         $postId = $this->service->getChatByExternalId($chatExternalId, $userId);
         if (!$postId) {
-            wp_send_json_error(__('Chat not found', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat not found', 'saykoai-engine'));
             return;
         }
 
@@ -149,13 +147,13 @@ class ChatAjaxHandler
 
         $postId = $this->service->getChatByExternalId($chatExternalId, $userId);
         if (!$postId) {
-            wp_send_json_error(__('Chat not found', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat not found', 'saykoai-engine'));
             return;
         }
 
         $result = $this->service->updateChatTitle($postId, $title);
         if (!$result) {
-            wp_send_json_error(__('Failed to update chat title', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Failed to update chat title', 'saykoai-engine'));
             return;
         }
 
@@ -180,19 +178,19 @@ class ChatAjaxHandler
         $model = sanitize_text_field( wp_unslash( $_POST['model'] ?? '' ) );
 
         if ($chatExternalId === '' || $role === '' || $content === '') {
-            wp_send_json_error(__('Chat ID, role, and content are required', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat ID, role, and content are required', 'saykoai-engine'));
             return;
         }
 
         $postId = $this->service->getChatByExternalId($chatExternalId, $userId);
         if (!$postId) {
-            wp_send_json_error(__('Chat not found', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat not found', 'saykoai-engine'));
             return;
         }
 
         $result = $this->service->addMessage($postId, $role, $content, $model);
         if (!$result) {
-            wp_send_json_error(__('Failed to add message', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Failed to add message', 'saykoai-engine'));
             return;
         }
 
@@ -215,17 +213,17 @@ class ChatAjaxHandler
         $postId = $this->service->getChatByExternalId($chatExternalId, $userId);
         
         if (!$postId) {
-            wp_send_json_error(__('Chat not found', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Chat not found', 'saykoai-engine'));
             return;
         }
 
         $result = $this->service->deleteChat($postId);
         if (!$result) {
-            wp_send_json_error(__('Failed to delete chat', I18n::TEXT_DOMAIN));
+            wp_send_json_error(__('Failed to delete chat', 'saykoai-engine'));
             return;
         }
 
-        wp_send_json_success(['message' => __('Chat deleted successfully', I18n::TEXT_DOMAIN)]);
+        wp_send_json_success(['message' => __('Chat deleted successfully', 'saykoai-engine')]);
     }
 
     /**

@@ -9,7 +9,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file; variables are local, not global.
 // Changelog data by category
 $changelog_theme = array(
 	'2.0.87' => array(
@@ -159,3 +159,4 @@ function saykoai_render_changelog_panel( $changelog ) {
 		<?php saykoai_render_changelog_panel( $changelog_blocks ); ?>
 	</div>
 </div>
+<?php // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>

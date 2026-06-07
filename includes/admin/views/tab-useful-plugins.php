@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Recommended plugins data
-$recommended_plugins = array(
+$recommended_plugins = array( // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 	'stackable' => array(
 		'name' => __( 'Stackable – Gutenberg Blocks', 'saykoai-engine' ),
 		'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai-engine' ),
@@ -71,7 +71,7 @@ $recommended_plugins = array(
 
 <div class="saykoai-tab-content max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300 h-full">
 	<div class="plugins-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-		<?php foreach ( $recommended_plugins as $plugin_key => $plugin ) : ?>
+		<?php foreach ( $recommended_plugins as $plugin_key => $plugin ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 		<div class="plugin-card bg-white p-6 rounded-lg shadow-sm border border-gray-100 w-full m-0 flex flex-col">
 			<h3 class="text-xl font-medium mb-2"><?php echo esc_html( $plugin['name'] ); ?></h3>
 			
