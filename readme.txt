@@ -1,6 +1,6 @@
 === SaykoAI Engine ===
 Contributors: Hamid Safari
-Tags: template, engine, gutenberg, custom post type, ajax
+Tags: template-engine, gutenberg-blocks, custom-post-type, ajax-chat, ai-integration
 Requires at least: 6.5
 Tested up to: 7.0
 Stable tag: 1.0.0
@@ -25,14 +25,14 @@ Key features:
 
 1. Upload the `saykoai-engine` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure settings in Appearance → Customize → SaykoAI Engine (API keys, layouts, etc.)
+3. Configure settings in SaykoAI Engine → Settings in your WordPress dashboard (API keys, layouts, etc.)
 4. Use the provided blocks and shortcodes in your pages/posts
 
 == Frequently Asked Questions ==
 
 = How do I configure AI API keys? =
 
-Go to Appearance → Customize → SaykoAI Engine section and enter your API details.
+Go to SaykoAI Engine → Settings in your WordPress dashboard and enter your API details.
 
 = Are chats private? =
 
@@ -40,12 +40,12 @@ Yes, chats are tied to the logged-in user and only visible to the owner (admins 
 
 = Does it work with any theme? =
 
-Yes, it uses fallback templates and Customizer settings, so it works with most themes. Full Site Editing themes are fully supported.
+Yes, it uses fallback templates and settings, so it works with most themes. Full Site Editing themes are fully supported.
 
 == Screenshots ==
 
 1. Chat interface with message history
-2. Customizer settings for layout and appearance
+2. Settings panel for layout and appearance
 3. Admin view of chat custom post type
 
 == Changelog ==

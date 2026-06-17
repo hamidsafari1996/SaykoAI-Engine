@@ -512,39 +512,3 @@
 	}
 
 })(jQuery);
-const leftEye = document.getElementById('left-eye');
-    const rightEye = document.getElementById('right-eye');
-    const svg = document.getElementById('logo');
-
-    const maxMove = 5;
-
-    document.addEventListener('mousemove', (e) => {
-      const rect = svg.getBoundingClientRect();
-      
-      const scaleX = rect.width / 66;
-      const scaleY = rect.height / 75;
-      
-      const leftCenterX = rect.left + 19.8 * scaleX;
-      const rightCenterX = rect.left + 46.2 * scaleX;
-      const centerY = rect.top + 47.3 * scaleY;
-
-      let dx = e.clientX - leftCenterX;
-      let dy = e.clientY - centerY;
-      let distance = Math.sqrt(dx*dx + dy*dy);
-      
-      if (distance > 0) {
-        dx = (dx / distance) * Math.min(distance * 0.12, maxMove);
-        dy = (dy / distance) * Math.min(distance * 0.12, maxMove);
-      }
-      leftEye.setAttribute('transform', `translate(${dx} ${dy})`);
-
-      dx = e.clientX - rightCenterX;
-      dy = e.clientY - centerY;
-      distance = Math.sqrt(dx*dx + dy*dy);
-      
-      if (distance > 0) {
-        dx = (dx / distance) * Math.min(distance * 0.12, maxMove);
-        dy = (dy / distance) * Math.min(distance * 0.12, maxMove);
-      }
-      rightEye.setAttribute('transform', `translate(${dx} ${dy})`);
-    });

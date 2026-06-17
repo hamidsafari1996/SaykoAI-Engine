@@ -12,49 +12,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file; variables are local, not global.
 // Changelog data by category
 $changelog_theme = array(
-	'2.0.87' => array(
-		'date'    => '2024-02-06',
+	'Version: 1.0.0' => array(
+		'date'    => '2026-06-15',
 		'changes' => array(
-			'fix' => array(
-				__( 'Live Search shows featured images on posts that do not have a featured image', 'saykoai-engine' ),
-				__( 'Single product gallery thumbnails require a double tap the first time the page is loaded on mobile', 'saykoai-engine' ),
-			),
-		),
-	),
-	'2.0.86' => array(
-		'date'    => '2024-01-27',
-		'changes' => array(
-			'improvement' => array(
-				__( 'Search module - better logic for subtype in Rest API', 'saykoai-engine' ),
-			),
-		),
-	),
-	'2.0.85' => array(
-		'date'    => '2024-01-23',
-		'changes' => array(
-			'improvement' => array(
-				__( 'Better integration with latest version of Simply Static plugin', 'saykoai-engine' ),
-				__( 'Footer logo - make sure tagline doesn\'t go outside of bounds if it\'s too long', 'saykoai-engine' ),
-				__( 'Header elements - add icon visibility option', 'saykoai-engine' ),
-				__( 'Make sure custom taxonomies can be selected for Related Posts criteria', 'saykoai-engine' ),
-				__( 'Make sure customizer reset functionality works properly in visibility option', 'saykoai-engine' ),
-				__( 'Paragraph background - change :is() pseudo selector to :where() for a lower specificity', 'saykoai-engine' ),
-				__( 'Update WooCommerce tabs.php template to the latest version', 'saykoai-engine' ),
-				__( 'WooCommerce cart and checkout blocks - make sure select fields are correctly styled', 'saykoai-engine' ),
-			),
-			'fix' => array(
-				__( 'Make sure color picker swatch doesn\'t go out of bounds when located in popovers', 'saykoai-engine' ),
+			'new' => array(
+				__( 'First release.', 'saykoai-engine' ),
 			),
 		),
 	),
 );
 
 $changelog_engine = array(
-	// Add engine changelog entries here
+	'Version: 1.0.0' => array(
+		'date'    => '2026-06-15',
+		'changes' => array(
+			'new' => array(
+				__( 'First release.', 'saykoai-engine' ),
+			),
+		),
+	),
 );
 
 $changelog_blocks = array(
-	// Add blocks changelog entries here
+	'Version: 1.0.0' => array(
+		'date'    => '2026-06-15',
+		'changes' => array(
+			'new' => array(
+				__( 'First release.', 'saykoai-engine' ),
+			),
+		),
+	),
 );
 
 // Get current theme version

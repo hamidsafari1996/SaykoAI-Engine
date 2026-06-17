@@ -2,9 +2,9 @@
 /**
  * Plugin Name: SaykoAI Engine
  * Plugin URI: https://saykoai.com
- * Description: Advanced template engine and chat system for WordPress
+ * Description: This plugin is the companion for the SaykoAI theme, it runs and adds its enhacements only if the SaykoAI theme is installed and active.
  * Version: 1.0.0
- * Author: SaykoAI
+ * Author: Hamid Safari
  * Author URI: https://saykoai.com
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
