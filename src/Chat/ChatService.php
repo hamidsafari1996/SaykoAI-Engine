@@ -90,6 +90,20 @@ class ChatService
             return false;
         }
 
+        // IDEMPOTENCY GUARD: if a chat with this external chat_id already exists
+        // for this user, return the existing post instead of creating a duplicate.
+        // Without this check, a duplicate/retried "create chat" call (e.g. a
+        // race on the frontend, a page refresh mid-creation, or a retried AJAX
+        // request) creates a second saykoai_chat post with the same chat_id.
+        // Later message-append lookups (getChatByExternalId) can then
+        // non-deterministically resolve to either post, so messages may end up
+        // being saved to a post the user never actually views - producing a
+        // chat that "exists" (the one they see) but appears to have no content.
+        $existingPostId = $this->repository->findByChatId($chatId, $userId);
+        if ($existingPostId) {
+            return $existingPostId;
+        }
+
         $postArr = [
             'post_type' => 'saykoai_chat',
             'post_status' => 'publish',
