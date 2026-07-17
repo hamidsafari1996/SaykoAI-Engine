@@ -231,7 +231,17 @@ class ChatService
             return false;
         }
         
-        return $this->repository->updateMeta($postId, 'messages', $encoded) !== false;
+        // IMPORTANT: wp_slash() the encoded JSON before saving.
+        // json_encode() always escapes newlines/tabs/etc. as \n, \t, etc.
+        // (JSON_UNESCAPED_UNICODE only affects multi-byte characters, not
+        // control-character escapes like \n - those are mandatory in JSON).
+        // update_post_meta() runs the value through wp_unslash() before
+        // storing it, which strips those backslashes, turning "\n" into the
+        // literal text "n". Pre-slashing with wp_slash() cancels that out:
+        // wp_unslash() removes exactly the one layer of backslashes we added,
+        // leaving the intended JSON (with working \n escapes) intact in the
+        // database.
+        return $this->repository->updateMeta($postId, 'messages', wp_slash($encoded)) !== false;
     }
 
     /**
@@ -269,7 +279,30 @@ class ChatService
             ];
         }
 
-        $result = $this->repository->updateMeta($postId, 'messages', wp_json_encode($messages));
+        // IMPORTANT: must use JSON_UNESCAPED_UNICODE (and JSON_UNESCAPED_SLASHES
+        // to match addMessage()'s encoding elsewhere in this class).
+        // Without JSON_UNESCAPED_UNICODE, json_encode() escapes every non-ASCII
+        // character (Persian text, em dashes, typographic quotes, etc.) as a
+        // \uXXXX sequence. WordPress's update_post_meta()/update_metadata()
+        // runs the value through wp_unslash() before storing it, which strips
+        // the backslash from those \uXXXX sequences - corrupting the stored
+        // JSON (e.g. "\u2014" silently becomes the literal text "u2014").
+        // This was previously missing here, which is why messages saved via
+        // appendMessages() (the main save path) could come back garbled while
+        // messages saved via addMessage() (which already had this flag) were
+        // fine.
+        //
+        // wp_slash() is also required, separately from JSON_UNESCAPED_UNICODE:
+        // json_encode() always escapes control characters like newlines as
+        // \n (there's no flag to avoid this - it's mandatory in JSON), and
+        // the same wp_unslash() call above strips THOSE backslashes too,
+        // turning "\n" into the literal text "n" (e.g. multi-paragraph
+        // responses losing their line breaks and gluing words together as
+        // "...risks.nnI can help..."). Pre-slashing with wp_slash() adds one
+        // extra layer of backslashes so that after wp_unslash() removes one
+        // layer, the JSON's real \n /\u escapes survive intact.
+        $encoded = wp_json_encode($messages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $result = $this->repository->updateMeta($postId, 'messages', wp_slash($encoded));
 
         // Update title if empty
         $currentTitle = get_the_title($postId);
