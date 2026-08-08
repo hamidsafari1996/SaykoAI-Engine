@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class SaykoAI_Starter_API {
 
-	const DEFAULT_API_URL = 'http://saykoai-test.local';
+	const DEFAULT_API_URL = 'https://saykoai.site/demo';
 	const TIMEOUT         = 120;
 	const CACHE_KEY               = 'saykoai_starter_catalog';
 	const CACHE_KEY_HOSTED_PLUGINS = 'saykoai_starter_hosted_plugins';
