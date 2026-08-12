@@ -1,340 +1,437 @@
 <?php
 /**
- * SaykoAI Plugin Installer
- * Handles installation and activation of required plugins
+ * Install and activate plugins required by a demo.
  *
  * @package SaykoAI
  */
 
-// Prevent direct access.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * SaykoAI Plugin Installer class
- */
-class SaykoAI_Plugin_Installer {
+class SaykoAI_Starter_Plugins_Installer {
 
 	/**
-	 * Plugin slug
+	 * Non-fatal install/activation failures for plugins that are NOT in
+	 * SaykoAI_Admin::get_starter_required_plugins(). These used to be
+	 * silently discarded (just `continue`d past) with no record anywhere,
+	 * so a plugin could end up installed-but-not-activated (e.g. Paid
+	 * Memberships Pro / PMPro Update Manager) with nothing in the response
+	 * to indicate that happened. Collected here so handle_activate() can
+	 * surface them to the admin instead of hiding them.
+	 *
+	 * @var array<int, array{slug: string, stage: string, message: string}>
 	 */
-	const PLUGIN_SLUG = 'saykoai-engine/saykoai-engine.php';
+	private $soft_failures = array();
 
-	/**
-	 * Option name to track if notice was dismissed
-	 */
-	const NOTICE_DISMISSED_OPTION = 'saykoai_engine_notice_dismissed';
-
-	/**
-	 * Option name to track theme activation
-	 */
-	const THEME_ACTIVATED_OPTION = 'saykoai_theme_activated';
-
-	/**
-	 * Constructor
-	 */
-	public function __construct() {
-		// Track theme activation
-		add_action( 'after_switch_theme', array( $this, 'track_theme_activation' ) );
-
-		// Show admin notice
-		add_action( 'admin_notices', array( $this, 'show_plugin_notice' ) );
-
-		// AJAX handlers
-		add_action( 'wp_ajax_saykoai_install_engine_plugin', array( $this, 'ajax_install_plugin' ) );
-		add_action( 'wp_ajax_saykoai_activate_engine_plugin', array( $this, 'ajax_activate_plugin' ) );
-		add_action( 'wp_ajax_saykoai_dismiss_engine_notice', array( $this, 'ajax_dismiss_notice' ) );
-
-		// Enqueue admin scripts
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+	public static function is_bundled_plugin( $slug ) {
+		return SaykoAI_Starter_API::is_hosted_plugin( $slug );
 	}
 
-	/**
-	 * Track theme activation
-	 */
-	public function track_theme_activation() {
-		update_option( self::THEME_ACTIVATED_OPTION, true );
-		// Reset dismissed notice when theme is activated
-		delete_option( self::NOTICE_DISMISSED_OPTION );
-	}
-
-	/**
-	 * Check if plugin is installed
-	 */
-	public function is_plugin_installed() {
-		if ( ! function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	public static function handle_activate() {
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Sorry, you do not have permission to install plugins.', 'saykoai-engine' ) ) );
 		}
 
-		$all_plugins = get_plugins();
-		return isset( $all_plugins[ self::PLUGIN_SLUG ] );
-	}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
+		$plugins = isset( $_POST['plugins'] ) ? sanitize_text_field( wp_unslash( $_POST['plugins'] ) ) : '';
 
-	/**
-	 * Check if plugin is activated
-	 */
-	public function is_plugin_activated() {
-		// ThemeForest requirement: avoid is_plugin_active(); rely on plugin bootstrap instead.
-		return class_exists( '\SaykoAI\Engine\Bootstrap' );
-	}
-
-	/**
-	 * Check if notice should be shown
-	 */
-	public function should_show_notice() {
-		// Don't show if plugin is already activated
-		if ( $this->is_plugin_activated() ) {
-			return false;
+		if ( '' === $plugins ) {
+			wp_send_json_error( array( 'message' => __( 'No plugins to install.', 'saykoai-engine' ) ) );
 		}
 
-		// Don't show if notice was dismissed
-		if ( get_option( self::NOTICE_DISMISSED_OPTION, false ) ) {
-			return false;
+		$installer = new self();
+		$result    = $installer->install_plugins( explode( ':', $plugins ) );
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
 		}
 
-		// Show if theme was activated (or always show if plugin is not activated)
-		$theme_activated = get_option( self::THEME_ACTIVATED_OPTION, false );
-		
-		// Show notice if theme was activated or if we're in admin and plugin is not activated
-		return $theme_activated || ( is_admin() && ! $this->is_plugin_activated() );
+		wp_send_json_success();
 	}
 
-	/**
-	 * Show admin notice
-	 */
-	public function show_plugin_notice() {
-		if ( ! $this->should_show_notice() ) {
-			return;
+	public function install_plugins( $plugins ) {
+		if ( empty( $plugins ) ) {
+			return new WP_Error( 'no_plugins', __( 'No plugins to install.', 'saykoai-engine' ) );
 		}
 
-		$is_installed = $this->is_plugin_installed();
-		$action_text = $is_installed ? __( 'Activate SaykoAI Engine', 'saykoai-engine' ) : __( 'Install & Activate SaykoAI Engine', 'saykoai-engine' );
-		$action_class = $is_installed ? 'saykoai-activate-engine' : 'saykoai-install-engine';
-		$logo_url = saykoai_engine_admin_url( 'images/saykologo.svg' );
-		?>
-		<div class="notice notice-info is-dismissible saykoai-engine-notice" id="saykoai-engine-notice">
-			<div class="saykoai-notice-content">
-				<div class="saykoai-notice-icon">
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'saykoai-engine', 'saykoai-engine' ); ?>" />
-				</div>
-				<div class="saykoai-notice-text">
-					<h3 class="saykoai-notice-title"><?php esc_html_e( 'Thanks for installing SaykoAI, you rock!', 'saykoai-engine' ); ?></h3>
-					<p class="saykoai-notice-description">
-						<?php esc_html_e( 'We strongly recommend you to activate the SaykoAI Engine plugin.', 'saykoai-engine' ); ?><br>
-						<?php esc_html_e( 'This way you will have access to custom extensions, demo templates and many other awesome features.', 'saykoai-engine' ); ?>
-					</p>
-					<div class="saykoai-notice-actions">
-						<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
-							<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-							<span class="button-spinner">
-								<span class="spinner is-active saykoai-notice-spinner"></span>
-							</span>
-						</button>
-						<a href="#" class="saykoai-notice-link"><?php esc_html_e( 'Why you need SaykoAI Engine?', 'saykoai-engine' ); ?></a>
-					</div>
-				</div>
-			</div>
-			<button type="button" class="notice-dismiss saykoai-dismiss-notice">
-				<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice.', 'saykoai-engine' ); ?></span>
-			</button>
-		</div>
-		<?php
-	}
+		$this->require_upgrader();
 
-	/**
-	 * Enqueue admin scripts and styles
-	 */
-	public function enqueue_scripts( $hook ) {
-		// Only load on admin pages
-		if ( ! is_admin() ) {
-			return;
+		remove_action( 'upgrader_process_complete', array( 'Language_Pack_Upgrader', 'async_upgrade' ), 20 );
+
+		SaykoAI_Starter_API::get_hosted_plugins( true );
+
+		$failed_required = array();
+		$plugins         = $this->sort_plugins_for_install( $plugins );
+
+		foreach ( $plugins as $slug ) {
+			$slug = sanitize_key( $slug );
+
+			if ( ! $slug ) {
+				continue;
+			}
+
+			if ( SaykoAI_Starter_Demo_Session::is_plugin_active_by_slug( $slug ) ) {
+				continue;
+			}
+
+			$installed = $this->download_and_install( $slug );
+
+			if ( is_wp_error( $installed ) ) {
+				if ( 'plugin_not_found' === $installed->get_error_code() || 'plugin_skipped' === $installed->get_error_code() ) {
+					if ( in_array( $slug, SaykoAI_Admin::get_starter_required_plugins(), true ) ) {
+						$failed_required[] = $slug;
+					} else {
+						$this->soft_failures[] = array(
+							'slug'    => $slug,
+							'stage'   => 'install',
+							'message' => $installed->get_error_message(),
+						);
+					}
+					continue;
+				}
+				return $installed;
+			}
+
+			$activated = $this->activate_plugin( $slug );
+
+			if ( is_wp_error( $activated ) ) {
+				if ( in_array( $activated->get_error_code(), array( 'not_installed', 'activation_skipped' ), true ) ) {
+					if ( in_array( $slug, SaykoAI_Admin::get_starter_required_plugins(), true ) ) {
+						$failed_required[] = $slug;
+					} else {
+						$this->soft_failures[] = array(
+							'slug'    => $slug,
+							'stage'   => 'activate',
+							'message' => $activated->get_error_message(),
+						);
+					}
+					continue;
+				}
+				return $activated;
+			}
+
+			if ( 'woocommerce' === $slug ) {
+				if ( empty( get_option( 'woocommerce_db_version' ) ) ) {
+					update_option( 'woocommerce_db_version', '0.0.0' );
+				}
+				if ( class_exists( 'WC_Install' ) ) {
+					WC_Install::install();
+				}
+			}
 		}
 
-		// Enqueue notice styles from admin.css when notice is shown
-		if ( $this->should_show_notice() ) {
-			wp_enqueue_style(
-				'saykoai-admin',
-				saykoai_engine_admin_url( 'css/admin-min.css' ),
-				array( 'common' ),
-				SAYKOAI_ENGINE_VERSION
+		if ( ! empty( $failed_required ) ) {
+			return new WP_Error(
+				'required_plugins_failed',
+				sprintf(
+					/* translators: %s: comma-separated plugin slugs */
+					__( 'Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins).', 'saykoai-engine' ),
+					implode( ', ', $failed_required )
+				)
 			);
 		}
 
-		// Enqueue scripts
-		wp_enqueue_script(
-			'saykoai-plugin-installer',
-			saykoai_engine_admin_url( 'js/admin-plugin-installer.js' ),
-			array( 'jquery', 'wp-i18n' ),
-			SAYKOAI_ENGINE_VERSION,
-			true
-		);
+		return true;
+	}
 
-		if ( class_exists( '\SaykoAI\Engine\Support\I18n' ) ) {
-			\SaykoAI\Engine\Support\I18n::setScriptTranslations( 'saykoai-plugin-installer' );
+	private function require_upgrader() {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
+	}
+
+	private function get_plugins_api( $slug ) {
+		static $api = array();
+
+		if ( ! isset( $api[ $slug ] ) ) {
+			$response = plugins_api(
+				'plugin_information',
+				array(
+					'slug'   => $slug,
+					'fields' => array( 'sections' => false ),
+				)
+			);
+
+			$api[ $slug ] = is_wp_error( $response ) ? false : $response;
 		}
 
-		wp_localize_script(
-			'saykoai-plugin-installer',
-			'saykoaiPluginInstaller',
-			array(
-				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'saykoai_plugin_installer' ),
-				'i18n'     => array(
-					'installing'   => __( 'Installing...', 'saykoai-engine' ),
-					'activating'   => __( 'Activating...', 'saykoai-engine' ),
-					'success'      => __( 'Plugin installed and activated successfully!', 'saykoai-engine' ),
-					'error'        => __( 'An error occurred. Please try again.', 'saykoai-engine' ),
-					'error_install' => __( 'Failed to install plugin. Please try again.', 'saykoai-engine' ),
-					'error_activate' => __( 'Failed to activate plugin. Please try again.', 'saykoai-engine' ),
-				),
+		return $api[ $slug ];
+	}
+
+	private function is_plugin_installed( $slug ) {
+		wp_cache_delete( 'plugins', 'plugins' );
+
+		foreach ( get_plugins() as $plugin => $data ) {
+			$parts = explode( '/', $plugin );
+			if ( strtolower( $parts[0] ) === strtolower( $slug ) ) {
+				return $plugin;
+			}
+		}
+
+		return false;
+	}
+
+	private function download_and_install( $slug ) {
+		if ( $this->is_plugin_installed( $slug ) ) {
+			return true;
+		}
+
+		if ( self::is_bundled_plugin( $slug ) ) {
+			return $this->install_bundled_plugin( $slug );
+		}
+
+		$api = $this->get_plugins_api( $slug );
+
+		if ( $api && ! empty( $api->download_link ) ) {
+			$skin     = new WP_Ajax_Upgrader_Skin();
+			$upgrader = new Plugin_Upgrader( $skin );
+
+			$result = $upgrader->install( $api->download_link );
+
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+
+			if ( false === $result ) {
+				return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-engine' ) );
+			}
+
+			return true;
+		}
+
+		$host_result = $this->install_bundled_plugin( $slug );
+
+		if ( ! is_wp_error( $host_result ) ) {
+			return $host_result;
+		}
+
+		return new WP_Error(
+			'plugin_not_found',
+			sprintf(
+				/* translators: %s: plugin slug */
+				__( 'Could not find plugin "%s" on WordPress.org or the demo host.', 'saykoai-engine' ),
+				$slug
 			)
 		);
 	}
 
 	/**
-	 * AJAX handler to install plugin
+	 * Ensure dependency plugins install before add-ons.
+	 *
+	 * @param string[] $plugins Plugin slugs.
+	 * @return string[]
 	 */
-	public function ajax_install_plugin() {
-		// Check permissions
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to install plugins.', 'saykoai-engine' ) ), 403 );
+	private function sort_plugins_for_install( $plugins ) {
+		$priority = array(
+			'paid-memberships-pro'   => 10,
+			'pmpro-update-manager'   => 20,
+			'saykoai-engine'         => 30,
+			'saykoai-blocks'         => 40,
+		);
+
+		usort(
+			$plugins,
+			function ( $a, $b ) use ( $priority ) {
+				$a_slug = sanitize_key( $a );
+				$b_slug = sanitize_key( $b );
+				$a_rank = isset( $priority[ $a_slug ] ) ? $priority[ $a_slug ] : 100;
+				$b_rank = isset( $priority[ $b_slug ] ) ? $priority[ $b_slug ] : 100;
+
+				if ( $a_rank === $b_rank ) {
+					return strcmp( $a_slug, $b_slug );
+				}
+
+				return $a_rank <=> $b_rank;
+			}
+		);
+
+		return $plugins;
+	}
+
+	private function install_bundled_plugin( $slug ) {
+		$url = SaykoAI_Starter_API::get_plugin_download_url( $slug );
+
+		if ( ! $url ) {
+			return new WP_Error( 'plugin_skipped', __( 'Bundled plugin download URL is not available.', 'saykoai-engine' ) );
 		}
 
-		// Verify nonce
-		if ( ! check_ajax_referer( 'saykoai_plugin_installer', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'saykoai-engine' ) ), 403 );
+		$temp_file = $this->download_bundled_plugin_package( $url, $slug );
+
+		if ( is_wp_error( $temp_file ) ) {
+			return $temp_file;
 		}
 
-		// Check if plugin is already installed
-		if ( $this->is_plugin_installed() ) {
-			wp_send_json_success( array( 'message' => __( 'Plugin is already installed.', 'saykoai-engine' ), 'installed' => true ) );
-		}
+		$skin     = new WP_Ajax_Upgrader_Skin();
+		$upgrader = new Plugin_Upgrader( $skin );
 
-		// First, check if plugin already exists locally
-		$plugin_path = WP_PLUGIN_DIR . '/saykoai-engine/saykoai-engine.php';
-		
-		if ( file_exists( $plugin_path ) ) {
-			// Plugin already exists locally, just activate it
-			wp_clean_plugins_cache();
-			wp_send_json_success( array( 'message' => __( 'Plugin found locally.', 'saykoai-engine' ), 'installed' => true ) );
-		}
-
-		// If plugin doesn't exist locally, try to get it from WordPress.org
-		if ( ! function_exists( 'request_filesystem_credentials' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-		if ( ! function_exists( 'install_plugin' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-		}
-
-		// Get plugin information from WordPress.org
-		$api = plugins_api(
-			'plugin_information',
+		$result = $upgrader->install(
+			$temp_file,
 			array(
-				'slug'   => 'saykoai-engine',
-				'fields' => array(
-					'short_description' => false,
-					'sections'          => false,
-					'requires'          => false,
-					'rating'            => false,
-					'ratings'           => false,
-					'downloaded'        => false,
-					'last_updated'      => false,
-					'added'             => false,
-					'tags'              => false,
-					'compatibility'     => false,
-					'homepage'          => false,
-					'donate_link'       => false,
-				),
+				'clear_update_cache' => false,
 			)
 		);
 
-		if ( is_wp_error( $api ) || ! isset( $api->download_link ) ) {
-			// Plugin is not available in WordPress.org
-			wp_send_json_error( array( 
-				'message' => __( 'The SaykoAI Engine plugin is not available for automatic installation. Please install it manually from the plugins directory.', 'saykoai-engine' ) 
-			), 404 );
-		}
-
-		// Install plugin from WordPress.org
-		$upgrader = new Plugin_Upgrader();
-		$install_result = $upgrader->install( $api->download_link );
-
-		if ( is_wp_error( $install_result ) ) {
-			wp_send_json_error( array( 'message' => $install_result->get_error_message() ), 500 );
-		}
-
-		if ( ! $install_result ) {
-			wp_send_json_error( array( 'message' => __( 'Installation failed.', 'saykoai-engine' ) ), 500 );
-		}
-
-		// Clear plugin cache
-		wp_clean_plugins_cache();
-
-		wp_send_json_success( array( 'message' => __( 'Plugin installed successfully.', 'saykoai-engine' ), 'installed' => true ) );
-	}
-
-	/**
-	 * AJAX handler to activate plugin
-	 */
-	public function ajax_activate_plugin() {
-		// Check permissions
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to activate plugins.', 'saykoai-engine' ) ), 403 );
-		}
-
-		// Verify nonce
-		if ( ! check_ajax_referer( 'saykoai_plugin_installer', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'saykoai-engine' ) ), 403 );
-		}
-
-		// Check if plugin is installed
-		if ( ! $this->is_plugin_installed() ) {
-			wp_send_json_error( array( 'message' => __( 'Plugin is not installed.', 'saykoai-engine' ) ), 404 );
-		}
-
-		// Check if already activated
-		if ( $this->is_plugin_activated() ) {
-			wp_send_json_success( array( 'message' => __( 'Plugin is already activated.', 'saykoai-engine' ), 'activated' => true ) );
-		}
-
-		// Include required files
-		if ( ! function_exists( 'activate_plugin' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		// Clear plugin cache
-		wp_clean_plugins_cache();
-
-		// Activate plugin
-		$result = activate_plugin( self::PLUGIN_SLUG );
+		wp_delete_file( $temp_file );
 
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );
+			return new WP_Error( 'plugin_skipped', $result->get_error_message() );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Plugin activated successfully.', 'saykoai-engine' ), 'activated' => true ) );
+		if ( false === $result ) {
+			$errors = $skin->get_errors();
+
+			if ( is_wp_error( $errors ) && $errors->has_errors() ) {
+				return new WP_Error( 'plugin_skipped', $errors->get_error_message() );
+			}
+
+			return new WP_Error(
+				'plugin_skipped',
+				sprintf(
+					/* translators: %s: plugin slug */
+					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-engine' ),
+					$slug
+				)
+			);
+		}
+
+		wp_clean_plugins_cache( true );
+
+		return true;
 	}
 
-	/**
-	 * AJAX handler to dismiss notice
-	 */
-	public function ajax_dismiss_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai-engine' ) ), 403 );
+	private function download_bundled_plugin_package( $url, $slug ) {
+		$response = wp_remote_get(
+			$url,
+			array(
+				'timeout'   => 300,
+				'sslverify' => false,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error(
+				'plugin_skipped',
+				sprintf(
+					/* translators: 1: plugin slug, 2: error message */
+					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-engine' ),
+					$slug,
+					$response->get_error_message()
+				)
+			);
 		}
 
-		if ( ! check_ajax_referer( 'saykoai_plugin_installer', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'saykoai-engine' ) ), 403 );
+		$code = wp_remote_retrieve_response_code( $response );
+
+		if ( 200 !== (int) $code ) {
+			return new WP_Error(
+				'plugin_skipped',
+				sprintf(
+					/* translators: 1: plugin slug, 2: HTTP status code */
+					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-engine' ),
+					$slug,
+					(int) $code
+				)
+			);
 		}
 
-		update_option( self::NOTICE_DISMISSED_OPTION, true );
-		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'saykoai-engine' ) ) );
+		$body = wp_remote_retrieve_body( $response );
+
+		if ( '' === $body ) {
+			return new WP_Error(
+				'plugin_skipped',
+				sprintf(
+					/* translators: %s: plugin slug */
+					__( 'Demo host returned an empty package for "%s".', 'saykoai-engine' ),
+					$slug
+				)
+			);
+		}
+
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+
+		$temp_file = wp_tempnam( $slug . '.zip' );
+
+		if ( ! $temp_file ) {
+			return new WP_Error( 'plugin_skipped', __( 'Could not create a temporary file for plugin installation.', 'saykoai-engine' ) );
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		if ( false === file_put_contents( $temp_file, $body ) ) {
+			wp_delete_file( $temp_file );
+			return new WP_Error( 'plugin_skipped', __( 'Could not save the downloaded plugin package.', 'saykoai-engine' ) );
+		}
+
+		return $temp_file;
+	}
+
+	private function activate_plugin( $slug ) {
+		$plugin_file = $this->is_plugin_installed( $slug );
+
+		if ( ! $plugin_file ) {
+			return new WP_Error(
+				'not_installed',
+				sprintf(
+					/* translators: %s: plugin slug */
+					__( 'Plugin "%s" is not installed.', 'saykoai-engine' ),
+					$slug
+				)
+			);
+		}
+
+		if ( is_plugin_active( $plugin_file ) ) {
+			return true;
+		}
+
+		// IMPORTANT: $silent must be false (not true).
+		// When $silent=true, WordPress core's activate_plugin() skips firing
+		// do_action("activate_{$plugin}", ...) - which is exactly the hook
+		// that register_activation_hook() attaches to. Many plugins (Fluent
+		// Forms among them) rely on that hook to create their database
+		// tables on first activation. With $silent=true, the plugin gets
+		// marked "active" and its files get loaded, but that one-time setup
+		// routine never runs - so the plugin looks activated in wp-admin,
+		// yet its tables don't exist, causing fatal "table doesn't exist"
+		// errors the first time a page/editor screen touches that plugin's
+		// data.
+		//
+		// This was previously worked around only for WooCommerce (see the
+		// manual WC_Install::install() call above) rather than fixed at the
+		// source; Fluent Forms hit the same underlying issue.
+		//
+		// $silent=false makes this behave like a normal manual activation
+		// from the Plugins screen (which is why deactivating/reactivating
+		// Fluent Forms by hand fixed it). It also fires the generic
+		// 'activate_plugin' / 'activated_plugin' actions, which is standard
+		// WordPress behavior and should not itself cause problems in this
+		// AJAX context.
+		//
+		// NOTE: do NOT wrap this call in an extra ob_start()/ob_end_clean()
+		// pair. WordPress core's activate_plugin() already opens its own
+		// output buffer internally around the plugin's activation hook and
+		// safely converts any stray output into a WP_Error('unexpected_output',
+		// ...) instead of letting it leak into the response - no additional
+		// buffering is needed here, and adding one caused real problems:
+		// on hosts with zlib.output_compression enabled, the extra buffer
+		// level confused activate_plugin()'s own output-length check (some
+		// plugins, e.g. Paid Memberships Pro and PMPro Update Manager, were
+		// then incorrectly treated as having produced unexpected output and
+		// failed to activate), and left a mismatched buffer level that
+		// produced "ob_end_flush(): Failed to send buffer of zlib output
+		// compression" notices at shutdown.
+		$result = activate_plugin( $plugin_file, '', false, false );
+
+		if ( is_wp_error( $result ) ) {
+			return new WP_Error(
+				'activation_skipped',
+				$result->get_error_message()
+			);
+		}
+
+		return true;
 	}
 }
-
-// Initialize the plugin installer
-new SaykoAI_Plugin_Installer();
-
