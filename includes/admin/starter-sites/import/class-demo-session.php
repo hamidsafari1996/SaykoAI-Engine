@@ -95,17 +95,6 @@ class SaykoAI_Starter_Demo_Session {
 
 		$dir = self::get_storage_dir();
 
-		// ====================================================================
-		// SAYKOAI-DIAGNOSTIC (temporary - remove once fluentforms issue fixed)
-		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-		error_log( sprintf(
-			'SAYKOAI-DIAGNOSTIC demo session: storage dir=%s, fluentforms in $demo=%s (count=%d)',
-			$dir ? $dir : '(false/unavailable)',
-			isset( $demo['fluentforms'] ) && is_array( $demo['fluentforms'] ) ? 'yes' : 'no',
-			isset( $demo['fluentforms'] ) && is_array( $demo['fluentforms'] ) ? count( $demo['fluentforms'] ) : -1
-		) );
-		// ====================================================================
-
 		if ( $dir && '' !== $content ) {
 			$content_file = trailingslashit( $dir ) . 'import-' . get_current_user_id() . '.xml';
 
@@ -119,40 +108,18 @@ class SaykoAI_Starter_Demo_Session {
 			$storage['demo'] = wp_json_encode( $demo );
 		}
 
-		// IMPORTANT (SAYKOAI-FIX): this block must guarantee fluentforms data
-		// ends up SOMEWHERE (either its own file, or embedded directly in
-		// $storage['demo']) - never silently dropped.
-		//
-		// The original version only attempted to save fluentforms at all
-		// when $dir (the uploads storage directory) was truthy, with NO
-		// fallback for when it wasn't. That's inconsistent with how
-		// $content is handled above, which always falls back to embedding
-		// directly in $storage['demo'] if the directory or file write isn't
-		// available. On hosts where get_storage_dir()/wp_upload_dir() or
-		// file_put_contents() fail, $dir can be false, and the old
-		// "if ($dir && ...)" block below was skipped entirely - fluentforms
-		// data vanished with no error anywhere.
-		if ( ! empty( $fluentforms ) && is_array( $fluentforms ) ) {
-			$fluentforms_saved = false;
+		if ( $dir && ! empty( $fluentforms ) && is_array( $fluentforms ) ) {
+			$fluentforms_file = trailingslashit( $dir ) . 'import-fluentforms-' . get_current_user_id() . '.json';
 
-			if ( $dir ) {
-				$fluentforms_file = trailingslashit( $dir ) . 'import-fluentforms-' . get_current_user_id() . '.json';
-
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-				if ( false !== file_put_contents( $fluentforms_file, wp_json_encode( $fluentforms ) ) ) {
-					$storage['fluentforms_file'] = $fluentforms_file;
-					$fluentforms_saved           = true;
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			if ( false !== file_put_contents( $fluentforms_file, wp_json_encode( $fluentforms ) ) ) {
+				$storage['fluentforms_file'] = $fluentforms_file;
+			} elseif ( is_string( $storage['demo'] ) ) {
+				$decoded = json_decode( $storage['demo'], true );
+				if ( is_array( $decoded ) ) {
+					$decoded['fluentforms'] = $fluentforms;
+					$storage['demo']        = wp_json_encode( $decoded );
 				}
-			}
-
-			if ( ! $fluentforms_saved ) {
-				// Embed directly into $storage['demo'] rather than losing it.
-				$decoded = is_string( $storage['demo'] ) ? json_decode( $storage['demo'], true ) : null;
-				if ( ! is_array( $decoded ) ) {
-					$decoded = $package_meta;
-				}
-				$decoded['fluentforms'] = $fluentforms;
-				$storage['demo']        = wp_json_encode( $decoded );
 			}
 		}
 
