@@ -802,4 +802,3 @@ class SaykoAI_WXR_Parser_Regex {
 		return fclose( $fp );
 	}
 }
-

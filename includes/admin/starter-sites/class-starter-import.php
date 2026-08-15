@@ -126,6 +126,21 @@ class SaykoAI_Starter_Import {
 			wp_send_json_error( array( 'message' => $package->get_error_message() ) );
 		}
 
+		// ====================================================================
+		// SAYKOAI-DIAGNOSTIC (temporary - remove once fluentforms issue fixed)
+		// Confirms whether the remote demo package (saykoai.site) actually
+		// includes fluentforms data at fetch time, before it reaches local
+		// session storage.
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		error_log( sprintf(
+			'SAYKOAI-DIAGNOSTIC demo fetch [%s]: fluentforms key present=%s, is_array=%s, count=%d',
+			$slug,
+			isset( $package['fluentforms'] ) ? 'yes' : 'no',
+			isset( $package['fluentforms'] ) && is_array( $package['fluentforms'] ) ? 'yes' : 'no',
+			isset( $package['fluentforms'] ) && is_array( $package['fluentforms'] ) ? count( $package['fluentforms'] ) : -1
+		) );
+		// ====================================================================
+
 		if ( ! SaykoAI_Starter_Demo_Session::store_installing_demo( $package ) ) {
 			wp_send_json_error( array( 'message' => __( 'Could not store the demo package on the server.', 'saykoai-engine' ) ) );
 		}

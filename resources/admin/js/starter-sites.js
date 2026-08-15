@@ -459,17 +459,7 @@
 			state.importerData = null;
 			return runContentImport().then(function() { return; });
 		}
-		if (stepKey === 'fluentforms') {
-			return withBackoff(function() {
-				return ajaxPost('saykoai_starter_import_fluentforms');
-			}).then(function(res) {
-				if (!res.success) {
-					throw new Error(
-						(res.data && res.data.message) || i18n.generic_error
-					);
-				}
-			});
-		}
+
 		if (stepKey === 'finish') {
 			return withBackoff(function() {
 				return ajaxPost('saykoai_starter_import_finish');

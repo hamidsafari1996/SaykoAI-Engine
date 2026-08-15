@@ -15,6 +15,20 @@ class SaykoAI_Starter_FluentForms_Installer {
 		$demo  = SaykoAI_Starter_Demo_Session::get_installing_demo();
 		$forms = self::get_forms_from_demo( $demo );
 
+		// ====================================================================
+		// SAYKOAI-DIAGNOSTIC (temporary - remove once fluentforms issue fixed)
+		// Confirms whether fluentforms data survived through session
+		// storage/retrieval by the time this import step runs.
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		error_log( sprintf(
+			'SAYKOAI-DIAGNOSTIC fluentforms import: session demo.fluentforms present=%s, count=%d, session keys=%s, fluentform_available=%s',
+			isset( $demo['demo']['fluentforms'] ) ? 'yes' : 'no',
+			is_array( $forms ) ? count( $forms ) : -1,
+			implode( ',', array_keys( $demo ) ),
+			self::is_fluentform_available() ? 'yes' : 'no'
+		) );
+		// ====================================================================
+
 		if ( empty( $forms ) ) {
 			wp_send_json_success(
 				array(
@@ -33,6 +47,16 @@ class SaykoAI_Starter_FluentForms_Installer {
 		}
 
 		$id_map = self::import_forms( $forms );
+
+		// ====================================================================
+		// SAYKOAI-DIAGNOSTIC (temporary - remove once fluentforms issue fixed)
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		error_log( sprintf(
+			'SAYKOAI-DIAGNOSTIC fluentforms import_forms result: is_wp_error=%s, %s',
+			is_wp_error( $id_map ) ? 'yes' : 'no',
+			is_wp_error( $id_map ) ? $id_map->get_error_message() : ( 'id_map=' . wp_json_encode( $id_map ) )
+		) );
+		// ====================================================================
 
 		if ( is_wp_error( $id_map ) ) {
 			wp_send_json_error( array( 'message' => $id_map->get_error_message() ) );
