@@ -362,7 +362,22 @@ class SaykoAI_Starter_Plugins_Installer {
 			return true;
 		}
 
-		$result = activate_plugin( $plugin_file, '', false, true );
+		// IMPORTANT: $silent must be false here. Passing true prevents
+		// WordPress from firing the plugin's activation hooks
+		// (register_activation_hook), which is where plugins like Fluent
+		// Forms create their database tables (fluentform_forms,
+		// fluentform_form_meta, ...). With silent=true the plugin gets
+		// marked "active" and its classes/constants load fine (so
+		// is_plugin_active()/FLUENTFORM checks pass and the rest of the
+		// import appears to succeed), but its tables are never created -
+		// causing "table doesn't exist" fatals until the user manually
+		// deactivates/reactivates the plugin from wp-admin (which runs the
+		// hook normally). Some plugins may echo output or trigger notices
+		// during activation, so we buffer that output rather than letting
+		// it corrupt the AJAX JSON response.
+		ob_start();
+		$result = activate_plugin( $plugin_file, '', false, false );
+		ob_end_clean();
 
 		if ( is_wp_error( $result ) ) {
 			return new WP_Error(
