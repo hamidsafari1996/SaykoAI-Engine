@@ -91,6 +91,13 @@
 
 	function openImport(e) {
 		e.preventDefault();
+
+		// Check if SaykoAI Blocks is licensed. If not, show purchase modal instead.
+		if ( ! window.saykoaiBlocksLicensed ) {
+			document.getElementById('saykoai-starter-purchase-modal').style.display = 'flex';
+			return;
+		}
+
 		var $card = $(this).closest('.saykoai-starter-card');
 		state.demo = {
 			slug: $card.data('slug'),

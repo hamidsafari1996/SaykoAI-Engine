@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Manage the colour palette, as well as setting colours for different elements of the website.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/7-how-can-i-create-global-color-settings/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -45,7 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/9-how-can-i-apply-global-typography-settings/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -63,7 +63,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Configure the header to your liking with an easy to use drag and drop builder.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/how-to-create-a-header/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -81,7 +81,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Arrange your footer in a way that actually makes sense with our drag and drop builder.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/how-to-create-and-customize-a-footer/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -99,7 +99,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Adjust your blog roll options in a single place and make it stand out in the crowd.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/how-can-i-set-one-page-as-the-homepage-and-another-page-for-blog-posts/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -117,7 +117,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Set the footer type, number of columns, spacing and colors.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/how-to-create-and-customize-a-single-post-page/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -135,7 +135,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Set the page container width, spacing, sidebar and more.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/category/blog-and-page-settings/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -153,7 +153,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Change the sidebar behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/how-to-create-and-customize-a-sidebar/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -170,7 +170,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<?php esc_html_e( 'Change the LLM behaviour and style with a nice set of options that come in handy.', 'saykoai-engine' ); ?>
 					</p>
 					<div class="flex gap-3">
-						<a href="#" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
+						<a href="https://saykoai.site/document/category/llm-ai-integration/" class="inline-flex items-center text-sm text-gray-600 hover:text-primary-600 transition-colors">
 							<span class="dashicons dashicons-book-alt text-base mr-1"></span>
 							<?php esc_html_e( 'Documentation', 'saykoai-engine' ); ?>
 						</a>
@@ -200,7 +200,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <p class="text-gray-600 text-sm mb-4">
                                     <?php esc_html_e( 'Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components.', 'saykoai-engine' ); ?>
                                 </p>
-                                <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
+                                <a href="https://saykoai.site/document/" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
                                     <?php esc_html_e( 'View Documentation', 'saykoai-engine' ); ?>
                                 </a>
                             </div>
@@ -216,7 +216,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <p class="text-gray-600 text-sm mb-4">
                                     <?php esc_html_e( 'If your questions that have not been answered by our documentation or video tutorials, just drop us a line.', 'saykoai-engine' ); ?>
                                 </p>
-                                <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
+                                <a href="tg://resolve?domain=SaykoAI_support" class="text-sm text-blue-600 hover:text-blue-700 font-medium" target="_blank">
                                     <?php esc_html_e( 'Submit a Ticket', 'saykoai-engine' ); ?>
                                 </a>
                             </div>

@@ -19,7 +19,7 @@ class SaykoAI_Admin {
 	 * Constructor
 	 */
 	public function __construct() {
-		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 1 );
+		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 0 );
 		add_action( 'admin_head', array( $this, 'admin_menu_icon_styles' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'wp_ajax_saykoai_toggle_option', array( $this, 'ajax_toggle_option' ) );
@@ -48,8 +48,8 @@ class SaykoAI_Admin {
 			'saykoai-dashboard',
 			array( $this, 'admin_page' )
 		);
-	}
 
+	}
 	/**
 	 * Output inline styles so the custom menu icon matches other admin icons (20px)
 	 * Uses ::after to render the icon for consistent size inside and outside the dashboard panel.
@@ -77,6 +77,9 @@ class SaykoAI_Admin {
 				background-size: 20px 20px !important;
 				background-position: center;
 				background-repeat: no-repeat;
+			}
+			#adminmenu span.fs-submenu-item.fs-sub:before{
+				content: none;
 			}
 		</style>';
 	}
