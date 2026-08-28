@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\PostTypes;
+namespace SaykoAI\Companion\PostTypes;
 
 /**
  * Template Post Type
@@ -25,16 +25,16 @@ class TemplatePostType
             self::POST_TYPE,
             [
                 'labels' => [
-                    'name' => __('Templates', 'saykoai-engine'),
-                    'singular_name' => __('Template', 'saykoai-engine'),
-                    'add_new' => __('Add New', 'saykoai-engine'),
-                    'add_new_item' => __('Add New Template', 'saykoai-engine'),
-                    'edit_item' => __('Edit Template', 'saykoai-engine'),
-                    'new_item' => __('New Template', 'saykoai-engine'),
-                    'view_item' => __('View Template', 'saykoai-engine'),
-                    'search_items' => __('Search Templates', 'saykoai-engine'),
-                    'not_found' => __('No templates found', 'saykoai-engine'),
-                    'not_found_in_trash' => __('No templates found in trash', 'saykoai-engine'),
+                    'name' => __('Templates', 'saykoai-companion'),
+                    'singular_name' => __('Template', 'saykoai-companion'),
+                    'add_new' => __('Add New', 'saykoai-companion'),
+                    'add_new_item' => __('Add New Template', 'saykoai-companion'),
+                    'edit_item' => __('Edit Template', 'saykoai-companion'),
+                    'new_item' => __('New Template', 'saykoai-companion'),
+                    'view_item' => __('View Template', 'saykoai-companion'),
+                    'search_items' => __('Search Templates', 'saykoai-companion'),
+                    'not_found' => __('No templates found', 'saykoai-companion'),
+                    'not_found_in_trash' => __('No templates found in trash', 'saykoai-companion'),
                 ],
                 'public' => false,
                 'show_ui' => true,

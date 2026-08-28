@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Core\Contracts;
+namespace SaykoAI\Companion\Core\Contracts;
 
 /**
  * Driver Interface

@@ -1,5 +1,5 @@
 {
-  "name": "saykoai-engine",
+  "name": "saykoai-companion",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,16 +10,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamidsafari1996/SaykoAI-Engine.git"
+    "url": "git+https://github.com/hamidsafari1996/saykoai-companion.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hamidsafari1996/SaykoAI-Engine/issues"
+    "url": "https://github.com/hamidsafari1996/saykoai-companion/issues"
   },
-  "homepage": "https://github.com/hamidsafari1996/SaykoAI-Engine#readme",
-  "description": "Build tooling for SaykoAI Engine admin assets.",
+  "homepage": "https://github.com/hamidsafari1996/saykoai-companion#readme",
+  "description": "Build tooling for SaykoAI Companion admin assets.",
   "devDependencies": {
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.28.0",

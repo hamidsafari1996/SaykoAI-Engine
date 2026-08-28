@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Meta;
+namespace SaykoAI\Companion\Meta;
 
 if (!defined('ABSPATH')) {
     exit;

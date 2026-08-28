@@ -1,6 +1,6 @@
 {
-    "name": "saykoai/engine",
-    "description": "Advanced template engine and chat system for WordPress",
+    "name": "saykoai/companion",
+    "description": "Advanced template companion and chat system for WordPress",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -14,18 +14,18 @@
     },
     "autoload": {
         "psr-4": {
-            "SaykoAI\\Engine\\": "src/"
+            "SaykoAI\\Companion\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "SaykoAI\\Engine\\Tests\\": "tests/"
+            "SaykoAI\\Companion\\Tests\\": "tests/"
         }
     },
     "scripts": {
         "make-pot": [
             "@php -r \"if (!file_exists('wp-cli.phar')) { copy('https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar', 'wp-cli.phar'); }\"",
-            "@php wp-cli.phar i18n make-pot . languages/saykoai-engine.pot --domain=saykoai-engine --exclude=vendor,node_modules,dist,tests"
+            "@php wp-cli.phar i18n make-pot . languages/saykoai-companion.pot --domain=saykoai-companion --exclude=vendor,node_modules,dist,tests"
         ]
     },
     "config": {

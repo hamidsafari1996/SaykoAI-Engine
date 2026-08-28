@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Support;
+namespace SaykoAI\Companion\Support;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -83,7 +83,7 @@ class Helpers
  */
 function saykoai_should_show_header(?int $post_id = null): bool
 {
-    return \SaykoAI\Engine\Meta\PostPageMeta::should_show_header($post_id);
+    return \SaykoAI\Companion\Meta\PostPageMeta::should_show_header($post_id);
 }
 
 /**
@@ -94,5 +94,5 @@ function saykoai_should_show_header(?int $post_id = null): bool
  */
 function saykoai_should_show_footer(?int $post_id = null): bool
 {
-    return \SaykoAI\Engine\Meta\PostPageMeta::should_show_footer($post_id);
+    return \SaykoAI\Companion\Meta\PostPageMeta::should_show_footer($post_id);
 }

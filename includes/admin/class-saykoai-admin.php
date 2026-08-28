@@ -30,20 +30,20 @@ class SaykoAI_Admin {
 	 */
 	public function add_admin_menu() {
 		add_menu_page(
-			__( 'SaykoAI Dashboard', 'saykoai-engine' ),
-			__( 'SaykoAI', 'saykoai-engine' ),
+			__( 'SaykoAI Dashboard', 'saykoai-companion' ),
+			__( 'SaykoAI', 'saykoai-companion' ),
 			'manage_options',
 			'saykoai-dashboard',
 			array( $this, 'admin_page' ),
-			saykoai_engine_admin_url( 'images/saykologo.svg' ),
+			saykoai_companion_admin_url( 'images/saykologo.svg' ),
 			2
 		);
 
 		// Dashboard submenu
 		add_submenu_page(
 			'saykoai-dashboard',
-			__( 'Dashboard', 'saykoai-engine' ),
-			__( 'Dashboard', 'saykoai-engine' ),
+			__( 'Dashboard', 'saykoai-companion' ),
+			__( 'Dashboard', 'saykoai-companion' ),
 			'manage_options',
 			'saykoai-dashboard',
 			array( $this, 'admin_page' )
@@ -55,7 +55,7 @@ class SaykoAI_Admin {
 	 * Uses ::after to render the icon for consistent size inside and outside the dashboard panel.
 	 */
 	public function admin_menu_icon_styles() {
-		$icon_url = esc_url( saykoai_engine_admin_url( 'images/saykologo.svg' ) );
+		$icon_url = esc_url( saykoai_companion_admin_url( 'images/saykologo.svg' ) );
 		echo '<style type="text/css">
 			#adminmenu li#toplevel_page_saykoai-dashboard .wp-menu-image {
 				position: relative;
@@ -94,19 +94,19 @@ class SaykoAI_Admin {
 		}
 
 		wp_enqueue_style( 'common' );
-		wp_enqueue_style( 'saykoai-admin', saykoai_engine_admin_url( 'css/admin-min.css' ), array( 'common' ), SAYKOAI_ENGINE_VERSION );
+		wp_enqueue_style( 'saykoai-admin', saykoai_companion_admin_url( 'css/admin-min.css' ), array( 'common' ), SAYKOAI_COMPANION_VERSION );
 
 		// Enqueue admin dashboard script
 		wp_enqueue_script(
 			'saykoai-admin-dashboard',
-			saykoai_engine_admin_url( 'js/admin-dashboard.js' ),
+			saykoai_companion_admin_url( 'js/admin-dashboard.js' ),
 			array( 'jquery', 'wp-i18n' ),
-			SAYKOAI_ENGINE_VERSION,
+			SAYKOAI_COMPANION_VERSION,
 			true
 		);
 
-		if ( class_exists( '\SaykoAI\Engine\Support\I18n' ) ) {
-			\SaykoAI\Engine\Support\I18n::setScriptTranslations( 'saykoai-admin-dashboard' );
+		if ( class_exists( '\SaykoAI\Companion\Support\I18n' ) ) {
+			\SaykoAI\Companion\Support\I18n::setScriptTranslations( 'saykoai-admin-dashboard' );
 		}
 
 		// Enqueue jQuery (should already be loaded, but ensure it)
@@ -118,9 +118,9 @@ class SaykoAI_Admin {
 		if ( 'useful-plugins' === $current_tab ) {
 			wp_enqueue_script(
 				'saykoai-useful-plugins',
-				saykoai_engine_admin_url( 'js/useful-plugins.js' ),
+				saykoai_companion_admin_url( 'js/useful-plugins.js' ),
 				array( 'jquery' ),
-				SAYKOAI_ENGINE_VERSION,
+				SAYKOAI_COMPANION_VERSION,
 				true
 			);
 
@@ -131,10 +131,10 @@ class SaykoAI_Admin {
 					'ajax_url' => admin_url( 'admin-ajax.php' ),
 					'nonce'    => wp_create_nonce( SaykoAI_Useful_Plugins::NONCE_ACTION ),
 					'i18n'     => array(
-						'installing'   => __( 'Installing…', 'saykoai-engine' ),
-						'activating'   => __( 'Activating…', 'saykoai-engine' ),
-						'deactivating' => __( 'Deactivating…', 'saykoai-engine' ),
-						'generic_error' => __( 'Something went wrong. Please try again.', 'saykoai-engine' ),
+						'installing'   => __( 'Installing…', 'saykoai-companion' ),
+						'activating'   => __( 'Activating…', 'saykoai-companion' ),
+						'deactivating' => __( 'Deactivating…', 'saykoai-companion' ),
+						'generic_error' => __( 'Something went wrong. Please try again.', 'saykoai-companion' ),
 					),
 				)
 			);
@@ -144,14 +144,14 @@ class SaykoAI_Admin {
 
 			wp_enqueue_script(
 				'saykoai-starter-sites',
-				saykoai_engine_admin_url( 'js/starter-sites.js' ),
+				saykoai_companion_admin_url( 'js/starter-sites.js' ),
 				array( 'jquery', 'wp-i18n' ),
-				SAYKOAI_ENGINE_VERSION,
+				SAYKOAI_COMPANION_VERSION,
 				true
 			);
 
-			if ( class_exists( '\SaykoAI\Engine\Support\I18n' ) ) {
-				\SaykoAI\Engine\Support\I18n::setScriptTranslations( 'saykoai-starter-sites' );
+			if ( class_exists( '\SaykoAI\Companion\Support\I18n' ) ) {
+				\SaykoAI\Companion\Support\I18n::setScriptTranslations( 'saykoai-starter-sites' );
 			}
 
 			wp_localize_script(
@@ -165,38 +165,38 @@ class SaykoAI_Admin {
 					'requiredPlugins'  => SaykoAI_Admin::get_starter_required_plugins(),
 					'bundledPlugins'   => SaykoAI_Admin::get_starter_bundled_plugins(),
 					'i18n'      => array(
-						'import_content'       => __( 'Import Content', 'saykoai-engine' ),
-						'import_content_desc'  => __( 'This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts.', 'saykoai-engine' ),
-						'import_settings'      => __( 'Import Settings', 'saykoai-engine' ),
-						'import_settings_desc' => __( 'Import theme customizer settings and widgets.', 'saykoai-engine' ),
-						'cleanup'              => __( 'Cleanup previous settings and content', 'saykoai-engine' ),
-						'cleanup_desc'         => __( 'This option will remove the previous imported content and will perform a fresh and clean install.', 'saykoai-engine' ),
-						'plugins_title'        => __( 'Install & Activate Plugins', 'saykoai-engine' ),
-						'plugins_desc'         => __( 'The following plugins are required for this starter site in order to work properly.', 'saykoai-engine' ),
-						'installing'           => __( 'Installing', 'saykoai-engine' ),
-						'installing_desc'      => __( 'Please be patient and do not refresh this page. The import process may take a while depending on your server.', 'saykoai-engine' ),
-						'back'                 => __( 'Back', 'saykoai-engine' ),
-						'next'                 => __( 'Next', 'saykoai-engine' ),
-						'install'              => __( 'Install', 'saykoai-engine' ),
-						'preview'              => __( 'Preview', 'saykoai-engine' ),
-						'import'               => __( 'Import', 'saykoai-engine' ),
-						'modify'               => __( 'Modify', 'saykoai-engine' ),
-						'close'                => __( 'Close', 'saykoai-engine' ),
-						'view_site'            => __( 'View Site', 'saykoai-engine' ),
-						'retry'                => __( 'Try Again', 'saykoai-engine' ),
-						'complete'             => __( 'Import Complete!', 'saykoai-engine' ),
-						'complete_desc'        => __( 'Your starter site has been imported successfully.', 'saykoai-engine' ),
-						'error'                => __( 'Import Failed', 'saykoai-engine' ),
-						'generic_error'        => __( 'Something went wrong during the import. Please try again.', 'saykoai-engine' ),
-						'fetching'             => __( 'Fetching demo package…', 'saykoai-engine' ),
-						'registering'          => __( 'Preparing demo…', 'saykoai-engine' ),
-						'plugins_step'         => __( 'Installing plugins…', 'saykoai-engine' ),
-						'erase_step'           => __( 'Cleaning previous content…', 'saykoai-engine' ),
-						'options_step'         => __( 'Importing settings…', 'saykoai-engine' ),
-						'widgets_step'         => __( 'Importing widgets…', 'saykoai-engine' ),
-						'content_step'         => __( 'Importing content…', 'saykoai-engine' ),
-						'fluentforms_step'     => __( 'Importing Fluent Forms…', 'saykoai-engine' ),
-						'finish_step'          => __( 'Finishing import…', 'saykoai-engine' ),
+						'import_content'       => __( 'Import Content', 'saykoai-companion' ),
+						'import_content_desc'  => __( 'This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts.', 'saykoai-companion' ),
+						'import_settings'      => __( 'Import Settings', 'saykoai-companion' ),
+						'import_settings_desc' => __( 'Import theme customizer settings and widgets.', 'saykoai-companion' ),
+						'cleanup'              => __( 'Cleanup previous settings and content', 'saykoai-companion' ),
+						'cleanup_desc'         => __( 'This option will remove the previous imported content and will perform a fresh and clean install.', 'saykoai-companion' ),
+						'plugins_title'        => __( 'Install & Activate Plugins', 'saykoai-companion' ),
+						'plugins_desc'         => __( 'The following plugins are required for this starter site in order to work properly.', 'saykoai-companion' ),
+						'installing'           => __( 'Installing', 'saykoai-companion' ),
+						'installing_desc'      => __( 'Please be patient and do not refresh this page. The import process may take a while depending on your server.', 'saykoai-companion' ),
+						'back'                 => __( 'Back', 'saykoai-companion' ),
+						'next'                 => __( 'Next', 'saykoai-companion' ),
+						'install'              => __( 'Install', 'saykoai-companion' ),
+						'preview'              => __( 'Preview', 'saykoai-companion' ),
+						'import'               => __( 'Import', 'saykoai-companion' ),
+						'modify'               => __( 'Modify', 'saykoai-companion' ),
+						'close'                => __( 'Close', 'saykoai-companion' ),
+						'view_site'            => __( 'View Site', 'saykoai-companion' ),
+						'retry'                => __( 'Try Again', 'saykoai-companion' ),
+						'complete'             => __( 'Import Complete!', 'saykoai-companion' ),
+						'complete_desc'        => __( 'Your starter site has been imported successfully.', 'saykoai-companion' ),
+						'error'                => __( 'Import Failed', 'saykoai-companion' ),
+						'generic_error'        => __( 'Something went wrong during the import. Please try again.', 'saykoai-companion' ),
+						'fetching'             => __( 'Fetching demo package…', 'saykoai-companion' ),
+						'registering'          => __( 'Preparing demo…', 'saykoai-companion' ),
+						'plugins_step'         => __( 'Installing plugins…', 'saykoai-companion' ),
+						'erase_step'           => __( 'Cleaning previous content…', 'saykoai-companion' ),
+						'options_step'         => __( 'Importing settings…', 'saykoai-companion' ),
+						'widgets_step'         => __( 'Importing widgets…', 'saykoai-companion' ),
+						'content_step'         => __( 'Importing content…', 'saykoai-companion' ),
+						'fluentforms_step'     => __( 'Importing Fluent Forms…', 'saykoai-companion' ),
+						'finish_step'          => __( 'Finishing import…', 'saykoai-companion' ),
 					),
 				)
 			);
@@ -207,17 +207,17 @@ class SaykoAI_Admin {
 			'font_nonce'   => wp_create_nonce( 'saykoai_custom_fonts' ),
 			'toggle_nonce' => wp_create_nonce( 'saykoai_admin_toggle' ),
 			'i18n'         => array(
-				'preload'          => __( 'Preload', 'saykoai-engine' ),
-				'delete_font'      => __( 'Delete this font?', 'saykoai-engine' ),
-				'no_fonts_yet'     => __( 'No custom fonts yet. Add one above.', 'saykoai-engine' ),
-				'error_label'      => __( 'Error', 'saykoai-engine' ),
-				'request_failed'   => __( 'Request failed.', 'saykoai-engine' ),
-				'select_woff2'     => __( 'Please select a .woff2 font file.', 'saykoai-engine' ),
-				'font_added'       => __( 'Font added successfully.', 'saykoai-engine' ),
-				'upload_failed'    => __( 'Upload failed.', 'saykoai-engine' ),
-				'uploading'        => __( 'Uploading...', 'saykoai-engine' ),
-				'add_font'         => __( 'Add Font', 'saykoai-engine' ),
-				'delete_btn'       => __( 'Delete', 'saykoai-engine' ),
+				'preload'          => __( 'Preload', 'saykoai-companion' ),
+				'delete_font'      => __( 'Delete this font?', 'saykoai-companion' ),
+				'no_fonts_yet'     => __( 'No custom fonts yet. Add one above.', 'saykoai-companion' ),
+				'error_label'      => __( 'Error', 'saykoai-companion' ),
+				'request_failed'   => __( 'Request failed.', 'saykoai-companion' ),
+				'select_woff2'     => __( 'Please select a .woff2 font file.', 'saykoai-companion' ),
+				'font_added'       => __( 'Font added successfully.', 'saykoai-companion' ),
+				'upload_failed'    => __( 'Upload failed.', 'saykoai-companion' ),
+				'uploading'        => __( 'Uploading...', 'saykoai-companion' ),
+				'add_font'         => __( 'Add Font', 'saykoai-companion' ),
+				'delete_btn'       => __( 'Delete', 'saykoai-companion' ),
 			),
 		) );
 	}
@@ -232,7 +232,7 @@ class SaykoAI_Admin {
 			'saykoai_starter_required_plugins',
 			array(
 				'saykoai-blocks',
-				'saykoai-engine',
+				'saykoai-companion',
 			)
 		);
 	}
@@ -247,7 +247,7 @@ class SaykoAI_Admin {
 			'saykoai_starter_bundled_plugins',
 			array(
 				'saykoai-blocks',
-				'saykoai-engine',
+				'saykoai-companion',
 				'paid-memberships-pro',
 				'pmpro-update-manager',
 			)
@@ -270,7 +270,7 @@ class SaykoAI_Admin {
 			'greenshift-animation-and-page-builder-blocks'   => 'Greenshift – Gutenberg Blocks',
 			'greenshiftquery'                                => 'Greenshift Query',
 			'saykoai-blocks'                                 => 'SaykoAI Blocks',
-			'saykoai-engine'                                 => 'SaykoAI Engine',
+			'saykoai-companion'                                 => 'SaykoAI Companion',
 			'paid-memberships-pro'                           => 'Paid Memberships Pro',
 			'pmpro-update-manager'                           => 'PMPro Update Manager',
 			'fluentform'                                     => 'Fluent Forms',
@@ -283,7 +283,7 @@ class SaykoAI_Admin {
 	 */
 	public function ajax_toggle_option() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-companion' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_admin_toggle', 'nonce' );
 		$option = isset( $_POST['option'] ) ? sanitize_key( wp_unslash( $_POST['option'] ) ) : '';
@@ -293,7 +293,7 @@ class SaykoAI_Admin {
 			'saykoai_enable_product_reviews',
 		);
 		if ( ! in_array( $option, $allowed, true ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid option', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid option', 'saykoai-companion' ) ), 400 );
 		}
 		update_option( $option, (bool) $value );
 		wp_send_json_success( array( 'saved' => true ) );
@@ -304,11 +304,11 @@ class SaykoAI_Admin {
 	 */
 	private function get_tabs() {
 		return array(
-			'home'           => __( 'Home', 'saykoai-engine' ),
-			'starter-sites'  => __( 'Starter Sites', 'saykoai-engine' ),
-			'extensions'     => __( 'Extensions', 'saykoai-engine' ),
-			'useful-plugins' => __( 'Useful Plugins', 'saykoai-engine' ),
-			'changelog'      => __( 'Changelog', 'saykoai-engine' ),
+			'home'           => __( 'Home', 'saykoai-companion' ),
+			'starter-sites'  => __( 'Starter Sites', 'saykoai-companion' ),
+			'extensions'     => __( 'Extensions', 'saykoai-companion' ),
+			'useful-plugins' => __( 'Useful Plugins', 'saykoai-companion' ),
+			'changelog'      => __( 'Changelog', 'saykoai-companion' ),
 		);
 	}
 
@@ -387,7 +387,7 @@ class SaykoAI_Admin {
 							</div>
 						</div>
 						<p class="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-							<?php esc_html_e( 'Powerful WordPress theme for quickly building AI and SaaS websites with full customization features.', 'saykoai-engine' ); ?>
+							<?php esc_html_e( 'Powerful WordPress theme for quickly building AI and SaaS websites with full customization features.', 'saykoai-companion' ); ?>
 						</p>
 					</div>
 				</div>
@@ -422,14 +422,14 @@ class SaykoAI_Admin {
 	 * Render tab content
 	 */
 	private function render_tab_content( $tab ) {
-		$view_file = saykoai_engine_admin_path( 'views/tab-' . $tab . '.php' );
+		$view_file = saykoai_companion_admin_path( 'views/tab-' . $tab . '.php' );
 		
 		if ( file_exists( $view_file ) ) {
 			include $view_file;
 		} else {
 			echo '<div class="notice notice-error"><p>' . sprintf( 
 				/* translators: %s: tab name */
-				esc_html__( 'View file for "%s" tab not found.', 'saykoai-engine' ), 
+				esc_html__( 'View file for "%s" tab not found.', 'saykoai-companion' ), 
 				esc_html( $tab ) 
 			) . '</p></div>';
 		}

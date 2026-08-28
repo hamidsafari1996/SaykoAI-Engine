@@ -1,7 +1,7 @@
 <?php
 /**
  * Single template for saykoai_chat post type
- * Loaded from saykoai-engine plugin
+ * Loaded from saykoai-companion plugin
  * Preserves Customizer settings and Gutenberg block rendering
  */
 

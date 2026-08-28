@@ -33,7 +33,7 @@ class SaykoAI_Starter_Content_Installer {
 		$accept_header = isset( $_SERVER['HTTP_ACCEPT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) : '';
 
 		if ( strpos( $accept_header, 'text/event-stream' ) === false ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid request. SSE Accept header required.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid request. SSE Accept header required.', 'saykoai-companion' ) ) );
 		}
 
 		$this->setup_sse_headers();
@@ -47,12 +47,12 @@ class SaykoAI_Starter_Content_Installer {
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();
 
 		if ( empty( $demo['demo']['content'] ) ) {
-			$this->send_sse_error( __( 'No demo content found. Try installing the package again.', 'saykoai-engine' ) );
+			$this->send_sse_error( __( 'No demo content found. Try installing the package again.', 'saykoai-companion' ) );
 		}
 
 		$demo_content = $demo['demo']['content'];
 
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-wp-importer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-wp-importer.php' );
 
 		$wp_import              = new SaykoAI_WP_Import();
 		$wp_import->silent_mode = true;
@@ -126,7 +126,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: 1: post type, 2: post title */
-						__( 'Importing %1$s: %2$s', 'saykoai-engine' ),
+						__( 'Importing %1$s: %2$s', 'saykoai-companion' ),
 						$post['post_type'],
 						$post['post_title']
 					)
@@ -239,7 +239,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: %s: file name */
-						__( 'Downloaded image: %s', 'saykoai-engine' ),
+						__( 'Downloaded image: %s', 'saykoai-companion' ),
 						$filename
 					)
 				);
@@ -252,7 +252,7 @@ class SaykoAI_Starter_Content_Installer {
 				$this->send_sse_status(
 					sprintf(
 						/* translators: 1: file name, 2: error message */
-						__( 'Failed: %1$s (%2$s)', 'saykoai-engine' ),
+						__( 'Failed: %1$s (%2$s)', 'saykoai-companion' ),
 						$filename,
 						$error_message
 					)

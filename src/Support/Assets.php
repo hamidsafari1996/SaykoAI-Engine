@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Support;
+namespace SaykoAI\Companion\Support;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -39,24 +39,24 @@ class Assets
         }
 
         // Enqueue admin styles (only if file exists)
-        $admin_css_path = SAYKOAI_ENGINE_PLUGIN_DIR . 'assets/css/admin.css';
+        $admin_css_path = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/css/admin.css';
         if (file_exists($admin_css_path)) {
         wp_enqueue_style(
-            'saykoai-engine-admin',
-            SAYKOAI_ENGINE_PLUGIN_URL . 'assets/css/admin.css',
+            'saykoai-companion-admin',
+            SAYKOAI_COMPANION_PLUGIN_URL . 'assets/css/admin.css',
             [],
-            SAYKOAI_ENGINE_VERSION
+            SAYKOAI_COMPANION
         );
         }
 
         // Enqueue admin scripts (only if file exists)
-        $admin_js_path = SAYKOAI_ENGINE_PLUGIN_DIR . 'assets/js/admin.js';
+        $admin_js_path = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/js/admin.js';
         if (file_exists($admin_js_path)) {
         wp_enqueue_script(
-            'saykoai-engine-admin',
-            SAYKOAI_ENGINE_PLUGIN_URL . 'assets/js/admin.js',
+            'saykoai-companion-admin',
+            SAYKOAI_COMPANION_PLUGIN_URL . 'assets/js/admin.js',
             ['jquery'],
-            SAYKOAI_ENGINE_VERSION,
+            SAYKOAI_COMPANION,
             true
         );
         }
@@ -70,24 +70,24 @@ class Assets
     public function enqueue_frontend_assets(): void
     {
         // Enqueue frontend styles (only if file exists)
-        $frontend_css_path = SAYKOAI_ENGINE_PLUGIN_DIR . 'assets/css/frontend.css';
+        $frontend_css_path = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/css/frontend.css';
         if (file_exists($frontend_css_path)) {
         wp_enqueue_style(
-            'saykoai-engine-frontend',
-            SAYKOAI_ENGINE_PLUGIN_URL . 'assets/css/frontend.css',
+            'saykoai-companion-frontend',
+            SAYKOAI_COMPANION_PLUGIN_URL . 'assets/css/frontend.css',
             [],
-            SAYKOAI_ENGINE_VERSION
+            SAYKOAI_COMPANION
         );
         }
 
         // Enqueue frontend scripts (only if file exists)
-        $frontend_js_path = SAYKOAI_ENGINE_PLUGIN_DIR . 'assets/js/frontend.js';
+        $frontend_js_path = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/js/frontend.js';
         if (file_exists($frontend_js_path)) {
         wp_enqueue_script(
-            'saykoai-engine-frontend',
-            SAYKOAI_ENGINE_PLUGIN_URL . 'assets/js/frontend.js',
+            'saykoai-companion-frontend',
+            SAYKOAI_COMPANION_PLUGIN_URL . 'assets/js/frontend.js',
             ['jquery'],
-            SAYKOAI_ENGINE_VERSION,
+            SAYKOAI_COMPANION,
             true
         );
         }
@@ -109,12 +109,12 @@ class Assets
         // Enqueue Gutenberg script only if compiled version exists.
         // The raw src/UI/Gutenberg/index.js uses ES6 imports that browsers cannot resolve;
         // loading it causes "Unexpected token '<'" when imports 404 and return HTML.
-        $compiled_path = SAYKOAI_ENGINE_PLUGIN_DIR . 'assets/js/gutenberg.js';
-        $compiled_url = SAYKOAI_ENGINE_PLUGIN_URL . 'assets/js/gutenberg.js';
+        $compiled_path = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/js/gutenberg.js';
+        $compiled_url = SAYKOAI_COMPANION_PLUGIN_URL . 'assets/js/gutenberg.js';
         
         if (file_exists($compiled_path)) {
             wp_enqueue_script(
-                'saykoai-engine-gutenberg',
+                'saykoai-companion-gutenberg',
                 $compiled_url,
                 [
                     'wp-plugins',
@@ -125,11 +125,11 @@ class Assets
                     'wp-i18n',
                     'wp-editor',
                 ],
-                SAYKOAI_ENGINE_VERSION,
+                SAYKOAI_COMPANION,
                 true
             );
 
-            I18n::setScriptTranslations('saykoai-engine-gutenberg');
+            I18n::setScriptTranslations('saykoai-companion-gutenberg');
         }
     }
 }

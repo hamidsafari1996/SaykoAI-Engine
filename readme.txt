@@ -1,4 +1,4 @@
-=== SaykoAI Engine ===
+=== SaykoAI Companion ===
 Contributors: Hamid Safari
 Tags: template-engine, gutenberg-blocks, custom-post-type, ajax-chat, ai-integration
 Requires at least: 6.5
@@ -12,7 +12,7 @@ Advanced template engine and chat system for WordPress with custom post types, A
 
 == Description ==
 
-SaykoAI Engine is a powerful WordPress plugin that provides an advanced template system, custom post types (like saykoai_chat and saykoai_template), real-time AJAX chat management, and seamless integration with AI prompts and models. Ideal for building interactive AI chat blocks, prompt-to-text/image features, and dynamic layouts.
+SaykoAI Companion is a powerful WordPress plugin that provides an advanced template system, custom post types (like saykoai_chat and saykoai_template), real-time AJAX chat management, and seamless integration with AI prompts and models. Ideal for building interactive AI chat blocks, prompt-to-text/image features, and dynamic layouts.
 
 Key features:
 - Custom post types for chats and templates
@@ -23,16 +23,16 @@ Key features:
 
 == Installation ==
 
-1. Upload the `saykoai-engine` folder to the `/wp-content/plugins/` directory
+1. Upload the `saykoai-companion` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure settings in SaykoAI Engine → Settings in your WordPress dashboard (API keys, layouts, etc.)
+3. Configure settings in SaykoAI Companion → Settings in your WordPress dashboard (API keys, layouts, etc.)
 4. Use the provided blocks and shortcodes in your pages/posts
 
 == Frequently Asked Questions ==
 
 = How do I configure AI API keys? =
 
-Go to SaykoAI Engine → Settings in your WordPress dashboard and enter your API details.
+Go to SaykoAI Companion → Settings in your WordPress dashboard and enter your API details.
 
 = Are chats private? =
 

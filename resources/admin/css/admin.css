@@ -40,8 +40,8 @@ input[type="checkbox"]:checked {
 .toggle-dot { transition: transform 0.3s ease-in-out; }
 #saykoai-progress-bar { width: 0%; }
 
-/* Plugin Installer Notice (SaykoAI Engine) */
-.saykoai-engine-notice {
+/* Plugin Installer Notice (SaykoAI Companion) */
+.saykoai-companion-notice {
   border: 1px solid #c3c4c7;
   border-left: 4px solid #2271b1 !important;
   box-shadow: 0 1px 1px rgba(0,0,0,.04);
@@ -50,12 +50,12 @@ input[type="checkbox"]:checked {
   margin: 15px 0;
   position: relative;
 }
-.saykoai-engine-notice .saykoai-notice-content {
+.saykoai-companion-notice .saykoai-notice-content {
   display: flex;
   align-items: flex-start;
   padding: 20px;
 }
-.saykoai-engine-notice .saykoai-notice-icon {
+.saykoai-companion-notice .saykoai-notice-icon {
   width: 48px;
   height: 48px;
   min-width: 48px;
@@ -69,36 +69,36 @@ input[type="checkbox"]:checked {
   padding: 0;
   overflow: hidden;
 }
-.saykoai-engine-notice .saykoai-notice-icon img {
+.saykoai-companion-notice .saykoai-notice-icon img {
   width: 32px;
   height: 32px;
   display: block;
   object-fit: contain;
 }
-.saykoai-engine-notice .saykoai-notice-text {
+.saykoai-companion-notice .saykoai-notice-text {
   flex: 1;
   min-width: 0;
 }
-.saykoai-engine-notice .saykoai-notice-title {
+.saykoai-companion-notice .saykoai-notice-title {
   margin: 0 0 8px 0;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
   color: #1d2327;
 }
-.saykoai-engine-notice .saykoai-notice-description {
+.saykoai-companion-notice .saykoai-notice-description {
   margin: 0 0 16px 0;
   font-size: 14px;
   line-height: 1.5;
   color: #646970;
 }
-.saykoai-engine-notice .saykoai-notice-actions {
+.saykoai-companion-notice .saykoai-notice-actions {
   display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
-.saykoai-engine-notice .saykoai-notice-button {
+.saykoai-companion-notice .saykoai-notice-button {
   height: 36px;
   line-height: 34px;
   padding: 0 16px;
@@ -108,29 +108,29 @@ input[type="checkbox"]:checked {
   display: inline-flex;
   align-items: center;
 }
-.saykoai-engine-notice .saykoai-notice-button .button-spinner {
+.saykoai-companion-notice .saykoai-notice-button .button-spinner {
   display: none;
 }
-.saykoai-engine-notice .saykoai-notice-button .button-spinner .saykoai-notice-spinner {
+.saykoai-companion-notice .saykoai-notice-button .button-spinner .saykoai-notice-spinner {
   float: none;
   margin: 0 0 0 8px;
 }
-.saykoai-engine-notice .saykoai-notice-error-message {
+.saykoai-companion-notice .saykoai-notice-error-message {
   color: #d63638;
   margin: 8px 0 0 0;
   font-size: 12px;
 }
-.saykoai-engine-notice .saykoai-notice-link {
+.saykoai-companion-notice .saykoai-notice-link {
   color: #2271b1;
   text-decoration: none;
   font-size: 13px;
   line-height: 1.5;
 }
-.saykoai-engine-notice .saykoai-notice-link:hover {
+.saykoai-companion-notice .saykoai-notice-link:hover {
   color: #135e96;
   text-decoration: underline;
 }
-.saykoai-engine-notice .notice-dismiss {
+.saykoai-companion-notice .notice-dismiss {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -144,7 +144,7 @@ input[type="checkbox"]:checked {
   align-items: center;
   justify-content: center;
 }
-.saykoai-engine-notice .notice-dismiss:before {
+.saykoai-companion-notice .notice-dismiss:before {
   content: "\f158";
   font: normal 20px/1 dashicons;
   speak: never;
@@ -155,9 +155,9 @@ input[type="checkbox"]:checked {
   transition: color .1s ease-in;
   color: #787c82;
 }
-.saykoai-engine-notice .notice-dismiss:hover:before {
+.saykoai-companion-notice .notice-dismiss:hover:before {
   color: #1d2327;
 }
-.saykoai-engine-notice .button-spinner .spinner {
+.saykoai-companion-notice .button-spinner .spinner {
   margin: 0 0 0 8px !important;
 }

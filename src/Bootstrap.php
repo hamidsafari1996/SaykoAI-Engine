@@ -1,30 +1,30 @@
 <?php
 
-namespace SaykoAI\Engine;
+namespace SaykoAI\Companion;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-use SaykoAI\Engine\Core\DriverResolver;
-use SaykoAI\Engine\Core\TemplateEngine;
-use SaykoAI\Engine\PostTypes\TemplatePostType;
-use SaykoAI\Engine\PostTypes\ChatPostType;
-use SaykoAI\Engine\Drivers\HeaderDriver;
-use SaykoAI\Engine\Drivers\FooterDriver;
-use SaykoAI\Engine\Drivers\SidebarDriver;
-use SaykoAI\Engine\Drivers\SingleDriver;
-use SaykoAI\Engine\Drivers\LayoutDriver;
-use SaykoAI\Engine\Meta\TemplateMeta;
-use SaykoAI\Engine\Meta\PostPageMeta;
-use SaykoAI\Engine\Chat\ChatRepository;
-use SaykoAI\Engine\Chat\ChatService;
-use SaykoAI\Engine\Chat\ChatController;
-use SaykoAI\Engine\Chat\ChatAjaxHandler;
-use SaykoAI\Engine\Chat\ChatTemplateLoader;
-use SaykoAI\Engine\Support\Assets;
-use SaykoAI\Engine\Support\Helpers;
-use SaykoAI\Engine\Support\I18n;
+use SaykoAI\Companion\Core\DriverResolver;
+use SaykoAI\Companion\Core\TemplateEngine;
+use SaykoAI\Companion\PostTypes\TemplatePostType;
+use SaykoAI\Companion\PostTypes\ChatPostType;
+use SaykoAI\Companion\Drivers\HeaderDriver;
+use SaykoAI\Companion\Drivers\FooterDriver;
+use SaykoAI\Companion\Drivers\SidebarDriver;
+use SaykoAI\Companion\Drivers\SingleDriver;
+use SaykoAI\Companion\Drivers\LayoutDriver;
+use SaykoAI\Companion\Meta\TemplateMeta;
+use SaykoAI\Companion\Meta\PostPageMeta;
+use SaykoAI\Companion\Chat\ChatRepository;
+use SaykoAI\Companion\Chat\ChatService;
+use SaykoAI\Companion\Chat\ChatController;
+use SaykoAI\Companion\Chat\ChatAjaxHandler;
+use SaykoAI\Companion\Chat\ChatTemplateLoader;
+use SaykoAI\Companion\Support\Assets;
+use SaykoAI\Companion\Support\Helpers;
+use SaykoAI\Companion\Support\I18n;
 
 /**
  * Bootstrap
@@ -179,7 +179,7 @@ class Bootstrap
      */
     protected static function init_admin(): void
     {
-        $bootstrap = SAYKOAI_ENGINE_PLUGIN_DIR . 'includes/admin/bootstrap.php';
+        $bootstrap = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/admin/bootstrap.php';
 
         if (file_exists($bootstrap)) {
             require_once $bootstrap;

@@ -73,7 +73,7 @@ class SaykoAI_Starter_API {
 				'remote_api_error',
 				sprintf(
 					/* translators: %d: HTTP status code */
-					__( 'Remote API returned HTTP %d.', 'saykoai-engine' ),
+					__( 'Remote API returned HTTP %d.', 'saykoai-companion' ),
 					$code
 				)
 			);
@@ -84,7 +84,7 @@ class SaykoAI_Starter_API {
 		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $data ) ) {
 			return new WP_Error(
 				'remote_api_error',
-				__( 'Remote API returned invalid JSON.', 'saykoai-engine' )
+				__( 'Remote API returned invalid JSON.', 'saykoai-companion' )
 			);
 		}
 
@@ -120,7 +120,7 @@ class SaykoAI_Starter_API {
 		$slug = sanitize_title( $slug );
 
 		if ( ! $slug ) {
-			return new WP_Error( 'invalid_slug', __( 'Invalid demo slug.', 'saykoai-engine' ) );
+			return new WP_Error( 'invalid_slug', __( 'Invalid demo slug.', 'saykoai-companion' ) );
 		}
 
 		$url  = self::get_rest_url( $base_url ? $base_url : self::get_api_url(), 'demos/' . $slug );
@@ -133,7 +133,7 @@ class SaykoAI_Starter_API {
 		if ( empty( $data['content'] ) ) {
 			return new WP_Error(
 				'invalid_package',
-				__( 'Remote demo package is missing content.', 'saykoai-engine' )
+				__( 'Remote demo package is missing content.', 'saykoai-companion' )
 			);
 		}
 

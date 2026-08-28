@@ -33,7 +33,7 @@ class SaykoAI_Starter_FluentForms_Installer {
 			wp_send_json_success(
 				array(
 					'imported' => 0,
-					'message'  => __( 'No Fluent Forms data in this demo.', 'saykoai-engine' ),
+					'message'  => __( 'No Fluent Forms data in this demo.', 'saykoai-companion' ),
 				)
 			);
 		}
@@ -41,7 +41,7 @@ class SaykoAI_Starter_FluentForms_Installer {
 		if ( ! self::is_fluentform_available() ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Fluent Forms must be installed and active to import forms from this demo.', 'saykoai-engine' ),
+					'message' => __( 'Fluent Forms must be installed and active to import forms from this demo.', 'saykoai-companion' ),
 				)
 			);
 		}
@@ -69,7 +69,7 @@ class SaykoAI_Starter_FluentForms_Installer {
 				'imported' => count( $id_map ),
 				'message'  => sprintf(
 					/* translators: %d: number of imported forms */
-					_n( '%d Fluent Form imported.', '%d Fluent Forms imported.', count( $id_map ), 'saykoai-engine' ),
+					_n( '%d Fluent Form imported.', '%d Fluent Forms imported.', count( $id_map ), 'saykoai-companion' ),
 					count( $id_map )
 				),
 			)
@@ -154,14 +154,14 @@ class SaykoAI_Starter_FluentForms_Installer {
 		} else {
 			return new WP_Error(
 				'invalid_fluentform',
-				__( 'A Fluent Forms export entry is missing form fields.', 'saykoai-engine' )
+				__( 'A Fluent Forms export entry is missing form fields.', 'saykoai-companion' )
 			);
 		}
 
 		$title = isset( $form_item['title'] ) ? sanitize_text_field( $form_item['title'] ) : '';
 
 		$form = array(
-			'title'       => $title ? $title : __( 'Blank Form', 'saykoai-engine' ),
+			'title'       => $title ? $title : __( 'Blank Form', 'saykoai-companion' ),
 			'form_fields' => $form_fields,
 			'status'      => sanitize_text_field( $form_item['status'] ?? 'published' ),
 			'has_payment' => sanitize_text_field( $form_item['has_payment'] ?? 0 ),
@@ -183,7 +183,7 @@ class SaykoAI_Starter_FluentForms_Installer {
 		if ( ! $form_id ) {
 			return new WP_Error(
 				'fluentform_import_failed',
-				__( 'Could not import a Fluent Form.', 'saykoai-engine' )
+				__( 'Could not import a Fluent Form.', 'saykoai-companion' )
 			);
 		}
 

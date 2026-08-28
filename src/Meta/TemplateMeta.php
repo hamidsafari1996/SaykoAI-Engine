@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Meta;
+namespace SaykoAI\Companion\Meta;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -171,7 +171,7 @@ class TemplateMeta
     {
         add_meta_box(
             'saykoai_template_meta',
-            __('Template Settings', 'saykoai-engine'),
+            __('Template Settings', 'saykoai-companion'),
             [$this, 'render_meta_box'],
             'saykoai_template',
             'side',
@@ -195,17 +195,17 @@ class TemplateMeta
         ?>
         <table class="form-table">
             <tr>
-                <th><label for="driver_type"><?php esc_html_e('Driver Type', 'saykoai-engine'); ?></label></th>
+                <th><label for="driver_type"><?php esc_html_e('Driver Type', 'saykoai-companion'); ?></label></th>
                 <td>
                     <select name="driver_type" id="driver_type">
-                        <option value=""><?php esc_html_e('Select...', 'saykoai-engine'); ?></option>
-                        <option value="header" <?php selected($driver_type, 'header'); ?>><?php esc_html_e('Header', 'saykoai-engine'); ?></option>
-                        <option value="footer" <?php selected($driver_type, 'footer'); ?>><?php esc_html_e('Footer', 'saykoai-engine'); ?></option>
-                        <option value="sidebar" <?php selected($driver_type, 'sidebar'); ?>><?php esc_html_e('Sidebar', 'saykoai-engine'); ?></option>
-                        <option value="side_panel" <?php selected($driver_type, 'side_panel'); ?>><?php esc_html_e('Side Panel', 'saykoai-engine'); ?></option>
-                        <option value="single_post" <?php selected($driver_type, 'single_post'); ?>><?php esc_html_e('Single Post', 'saykoai-engine'); ?></option>
-                        <option value="single_chat" <?php selected($driver_type, 'single_chat'); ?>><?php esc_html_e('Single Chat', 'saykoai-engine'); ?></option>
-                        <option value="layout" <?php selected($driver_type, 'layout'); ?>><?php esc_html_e('Layout', 'saykoai-engine'); ?></option>
+                        <option value=""><?php esc_html_e('Select...', 'saykoai-companion'); ?></option>
+                        <option value="header" <?php selected($driver_type, 'header'); ?>><?php esc_html_e('Header', 'saykoai-companion'); ?></option>
+                        <option value="footer" <?php selected($driver_type, 'footer'); ?>><?php esc_html_e('Footer', 'saykoai-companion'); ?></option>
+                        <option value="sidebar" <?php selected($driver_type, 'sidebar'); ?>><?php esc_html_e('Sidebar', 'saykoai-companion'); ?></option>
+                        <option value="side_panel" <?php selected($driver_type, 'side_panel'); ?>><?php esc_html_e('Side Panel', 'saykoai-companion'); ?></option>
+                        <option value="single_post" <?php selected($driver_type, 'single_post'); ?>><?php esc_html_e('Single Post', 'saykoai-companion'); ?></option>
+                        <option value="single_chat" <?php selected($driver_type, 'single_chat'); ?>><?php esc_html_e('Single Chat', 'saykoai-companion'); ?></option>
+                        <option value="layout" <?php selected($driver_type, 'layout'); ?>><?php esc_html_e('Layout', 'saykoai-companion'); ?></option>
                     </select>
                 </td>
             </tr>

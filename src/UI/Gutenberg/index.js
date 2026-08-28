@@ -8,7 +8,7 @@
 import { registerPlugin } from '@wordpress/plugins';
 import HeaderPanel from './panels/HeaderPanel';
 
-registerPlugin('saykoai-engine', {
+registerPlugin('saykoai-companion', {
     render: () => <HeaderPanel />,
     icon: 'admin-settings',
 });

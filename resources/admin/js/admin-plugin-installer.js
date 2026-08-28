@@ -6,7 +6,7 @@
 	'use strict';
 
 	$(document).ready(function() {
-		var $notice = $('#saykoai-engine-notice');
+		var $notice = $('#saykoai-companion-notice');
 		
 		if (!$notice.length) {
 			return;

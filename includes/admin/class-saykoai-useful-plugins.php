@@ -24,7 +24,7 @@ class SaykoAI_Useful_Plugins {
 	public static function get_hosted_plugin_slugs() {
 		return array(
 			'saykoai-blocks',
-			'saykoai-engine',
+			'saykoai-companion',
 		);
 	}
 
@@ -58,16 +58,16 @@ class SaykoAI_Useful_Plugins {
 	public static function get_recommended_plugins() {
 		$repo_plugins = array(
 			'stackable-ultimate-gutenberg-blocks' => array(
-				'name'        => __( 'Stackable – Gutenberg Blocks', 'saykoai-engine' ),
-				'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai-engine' ),
+				'name'        => __( 'Stackable – Gutenberg Blocks', 'saykoai-companion' ),
+				'description' => __( 'A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor.', 'saykoai-companion' ),
 			),
 			'greenshift-animation-and-page-builder-blocks' => array(
-				'name'        => __( 'Greenshift', 'saykoai-engine' ),
-				'description' => __( 'Greenshift helps you create complex pages and animations without code skills and directly inside core editor.', 'saykoai-engine' ),
+				'name'        => __( 'Greenshift', 'saykoai-companion' ),
+				'description' => __( 'Greenshift helps you create complex pages and animations without code skills and directly inside core editor.', 'saykoai-companion' ),
 			),
 			'fluentform' => array(
-				'name'        => __( 'Fluent Forms', 'saykoai-engine' ),
-				'description' => __( 'Build powerful contact and lead capture forms with a drag-and-drop builder, conditional logic, and integrations.', 'saykoai-engine' ),
+				'name'        => __( 'Fluent Forms', 'saykoai-companion' ),
+				'description' => __( 'Build powerful contact and lead capture forms with a drag-and-drop builder, conditional logic, and integrations.', 'saykoai-companion' ),
 			),
 		);
 
@@ -88,12 +88,12 @@ class SaykoAI_Useful_Plugins {
 
 		$hosted_plugins = array(
 			'saykoai-blocks' => array(
-				'name'        => __( 'SaykoAI Blocks', 'saykoai-engine' ),
-				'description' => __( 'Gutenberg blocks for AI chat, prompts, and dynamic layouts that extend the SaykoAI experience in the block editor.', 'saykoai-engine' ),
+				'name'        => __( 'SaykoAI Blocks', 'saykoai-companion' ),
+				'description' => __( 'Gutenberg blocks for AI chat, prompts, and dynamic layouts that extend the SaykoAI experience in the block editor.', 'saykoai-companion' ),
 			),
-			'saykoai-engine' => array(
-				'name'        => __( 'SaykoAI Engine', 'saykoai-engine' ),
-				'description' => __( 'Advanced template engine and chat system with custom post types, AJAX handling, and AI integration for WordPress.', 'saykoai-engine' ),
+			'saykoai-companion' => array(
+				'name'        => __( 'SaykoAI Companion', 'saykoai-companion' ),
+				'description' => __( 'Advanced template engine and chat system with custom post types, AJAX handling, and AI integration for WordPress.', 'saykoai-companion' ),
 			),
 		);
 
@@ -111,9 +111,9 @@ class SaykoAI_Useful_Plugins {
 		}
 
 		$plugins['paid-memberships-pro'] = array(
-			'name'         => __( 'Paid Memberships Pro', 'saykoai-engine' ),
-			'description'  => __( 'Create and manage membership levels, restrict content, and accept recurring payments on your WordPress site.', 'saykoai-engine' ),
-			'download_note' => __( 'Register for free at paidmembershipspro.com, then download your preferred plugin package from their website.', 'saykoai-engine' ),
+			'name'         => __( 'Paid Memberships Pro', 'saykoai-companion' ),
+			'description'  => __( 'Create and manage membership levels, restrict content, and accept recurring payments on your WordPress site.', 'saykoai-companion' ),
+			'download_note' => __( 'Register for free at paidmembershipspro.com, then download your preferred plugin package from their website.', 'saykoai-companion' ),
 			'download_url' => 'https://www.paidmembershipspro.com/documentation/download/#h-1-download-your-preferred-plugin-package',
 			'manageable'   => false,
 			'status'       => 'not_installed',
@@ -137,7 +137,7 @@ class SaykoAI_Useful_Plugins {
 	 */
 	public function ajax_install_plugin() {
 		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to install plugins.', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to install plugins.', 'saykoai-companion' ) ), 403 );
 		}
 
 		check_ajax_referer( self::NONCE_ACTION, 'nonce' );
@@ -145,7 +145,7 @@ class SaykoAI_Useful_Plugins {
 		$slug = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
 
 		if ( ! self::is_allowed_manageable_slug( $slug ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-companion' ) ), 400 );
 		}
 
 		if ( self::get_plugin_file_by_slug( $slug ) ) {
@@ -170,7 +170,7 @@ class SaykoAI_Useful_Plugins {
 	 */
 	public function ajax_activate_plugin() {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to activate plugins.', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to activate plugins.', 'saykoai-companion' ) ), 403 );
 		}
 
 		check_ajax_referer( self::NONCE_ACTION, 'nonce' );
@@ -178,7 +178,7 @@ class SaykoAI_Useful_Plugins {
 		$slug = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
 
 		if ( ! self::is_allowed_manageable_slug( $slug ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-companion' ) ), 400 );
 		}
 
 		$result = $this->activate_plugin( $slug );
@@ -195,7 +195,7 @@ class SaykoAI_Useful_Plugins {
 	 */
 	public function ajax_deactivate_plugin() {
 		if ( ! current_user_can( 'deactivate_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to deactivate plugins.', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to deactivate plugins.', 'saykoai-companion' ) ), 403 );
 		}
 
 		check_ajax_referer( self::NONCE_ACTION, 'nonce' );
@@ -203,13 +203,13 @@ class SaykoAI_Useful_Plugins {
 		$slug = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
 
 		if ( ! self::is_allowed_manageable_slug( $slug ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid plugin.', 'saykoai-companion' ) ), 400 );
 		}
 
 		$plugin_file = self::get_plugin_file_by_slug( $slug );
 
 		if ( ! $plugin_file ) {
-			wp_send_json_error( array( 'message' => __( 'Plugin is not installed.', 'saykoai-engine' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'Plugin is not installed.', 'saykoai-companion' ) ), 404 );
 		}
 
 		if ( ! function_exists( 'deactivate_plugins' ) ) {
@@ -304,11 +304,11 @@ class SaykoAI_Useful_Plugins {
 	public static function get_action_label( $action ) {
 		switch ( $action ) {
 			case 'deactivate':
-				return __( 'Deactivate', 'saykoai-engine' );
+				return __( 'Deactivate', 'saykoai-companion' );
 			case 'activate':
-				return __( 'Activate', 'saykoai-engine' );
+				return __( 'Activate', 'saykoai-companion' );
 			default:
-				return __( 'Install', 'saykoai-engine' );
+				return __( 'Install', 'saykoai-companion' );
 		}
 	}
 
@@ -319,11 +319,11 @@ class SaykoAI_Useful_Plugins {
 	private static function get_success_message( $action ) {
 		switch ( $action ) {
 			case 'deactivate':
-				return __( 'Plugin deactivated successfully.', 'saykoai-engine' );
+				return __( 'Plugin deactivated successfully.', 'saykoai-companion' );
 			case 'activate':
-				return __( 'Plugin activated successfully.', 'saykoai-engine' );
+				return __( 'Plugin activated successfully.', 'saykoai-companion' );
 			default:
-				return __( 'Plugin installed successfully.', 'saykoai-engine' );
+				return __( 'Plugin installed successfully.', 'saykoai-companion' );
 		}
 	}
 
@@ -368,7 +368,7 @@ class SaykoAI_Useful_Plugins {
 				'plugin_not_found',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Plugin "%s" is not available from the WordPress.org repository.', 'saykoai-engine' ),
+					__( 'Plugin "%s" is not available from the WordPress.org repository.', 'saykoai-companion' ),
 					$slug
 				)
 			);
@@ -383,7 +383,7 @@ class SaykoAI_Useful_Plugins {
 		}
 
 		if ( false === $result ) {
-			return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-engine' ) );
+			return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-companion' ) );
 		}
 
 		wp_clean_plugins_cache( false );
@@ -397,7 +397,7 @@ class SaykoAI_Useful_Plugins {
 	 */
 	private function install_from_host( $slug ) {
 		if ( ! class_exists( 'SaykoAI_Starter_API' ) ) {
-			require_once saykoai_engine_admin_path( 'starter-sites/class-starter-api.php' );
+			require_once saykoai_companion_admin_path( 'starter-sites/class-starter-api.php' );
 		}
 
 		$this->require_upgrader();
@@ -407,7 +407,7 @@ class SaykoAI_Useful_Plugins {
 		$url = SaykoAI_Starter_API::get_plugin_download_url( $slug );
 
 		if ( ! $url ) {
-			return new WP_Error( 'plugin_not_found', __( 'Bundled plugin download URL is not available.', 'saykoai-engine' ) );
+			return new WP_Error( 'plugin_not_found', __( 'Bundled plugin download URL is not available.', 'saykoai-companion' ) );
 		}
 
 		$temp_file = $this->download_hosted_plugin_package( $url, $slug );
@@ -442,7 +442,7 @@ class SaykoAI_Useful_Plugins {
 				'install_failed',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-engine' ),
+					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-companion' ),
 					$slug
 				)
 			);
@@ -472,7 +472,7 @@ class SaykoAI_Useful_Plugins {
 				'download_failed',
 				sprintf(
 					/* translators: 1: plugin slug, 2: error message */
-					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-engine' ),
+					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-companion' ),
 					$slug,
 					$response->get_error_message()
 				)
@@ -486,7 +486,7 @@ class SaykoAI_Useful_Plugins {
 				'download_failed',
 				sprintf(
 					/* translators: 1: plugin slug, 2: HTTP status code */
-					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-engine' ),
+					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-companion' ),
 					$slug,
 					(int) $code
 				)
@@ -500,7 +500,7 @@ class SaykoAI_Useful_Plugins {
 				'download_failed',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Demo host returned an empty package for "%s".', 'saykoai-engine' ),
+					__( 'Demo host returned an empty package for "%s".', 'saykoai-companion' ),
 					$slug
 				)
 			);
@@ -513,13 +513,13 @@ class SaykoAI_Useful_Plugins {
 		$temp_file = wp_tempnam( $slug . '.zip' );
 
 		if ( ! $temp_file ) {
-			return new WP_Error( 'download_failed', __( 'Could not create a temporary file for plugin installation.', 'saykoai-engine' ) );
+			return new WP_Error( 'download_failed', __( 'Could not create a temporary file for plugin installation.', 'saykoai-companion' ) );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		if ( false === file_put_contents( $temp_file, $body ) ) {
 			wp_delete_file( $temp_file );
-			return new WP_Error( 'download_failed', __( 'Could not save the downloaded plugin package.', 'saykoai-engine' ) );
+			return new WP_Error( 'download_failed', __( 'Could not save the downloaded plugin package.', 'saykoai-companion' ) );
 		}
 
 		return $temp_file;
@@ -537,7 +537,7 @@ class SaykoAI_Useful_Plugins {
 		$plugin_file = self::get_plugin_file_by_slug( $slug );
 
 		if ( ! $plugin_file ) {
-			return new WP_Error( 'not_installed', __( 'Plugin is not installed.', 'saykoai-engine' ) );
+			return new WP_Error( 'not_installed', __( 'Plugin is not installed.', 'saykoai-companion' ) );
 		}
 
 		if ( is_plugin_active( $plugin_file ) ) {

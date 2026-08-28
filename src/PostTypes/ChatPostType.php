@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\PostTypes;
+namespace SaykoAI\Companion\PostTypes;
 
 /**
  * Chat Post Type
@@ -33,17 +33,17 @@ class ChatPostType
     protected function registerPostType(): void
     {
         $labels = [
-            'name' => __('Chats', 'saykoai-engine'),
-            'singular_name' => __('Chat', 'saykoai-engine'),
-            'add_new' => __('Add New', 'saykoai-engine'),
-            'add_new_item' => __('Add New Chat', 'saykoai-engine'),
-            'edit_item' => __('Edit Chat', 'saykoai-engine'),
-            'new_item' => __('New Chat', 'saykoai-engine'),
-            'view_item' => __('View Chat', 'saykoai-engine'),
-            'search_items' => __('Search Chats', 'saykoai-engine'),
-            'not_found' => __('No chats found', 'saykoai-engine'),
-            'not_found_in_trash' => __('No chats found in Trash', 'saykoai-engine'),
-            'all_items' => __('All Chats', 'saykoai-engine'),
+            'name' => __('Chats', 'saykoai-companion'),
+            'singular_name' => __('Chat', 'saykoai-companion'),
+            'add_new' => __('Add New', 'saykoai-companion'),
+            'add_new_item' => __('Add New Chat', 'saykoai-companion'),
+            'edit_item' => __('Edit Chat', 'saykoai-companion'),
+            'new_item' => __('New Chat', 'saykoai-companion'),
+            'view_item' => __('View Chat', 'saykoai-companion'),
+            'search_items' => __('Search Chats', 'saykoai-companion'),
+            'not_found' => __('No chats found', 'saykoai-companion'),
+            'not_found_in_trash' => __('No chats found in Trash', 'saykoai-companion'),
+            'all_items' => __('All Chats', 'saykoai-companion'),
         ];
 
         $args = [

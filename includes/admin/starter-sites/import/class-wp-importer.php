@@ -201,7 +201,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				throw new \RuntimeException( $import_data->get_error_message() );
 			}
 
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-engine' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-companion' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			$this->footer();
 			die();
@@ -240,8 +240,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function import_start( $file ) {
 			/*
 		if ( ! is_file($file) ) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-engine' ) . '</strong><br />';
-			echo __( 'The file does not exist, please try again.', 'saykoai-engine' ) . '</p>';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-companion' ) . '</strong><br />';
+			echo __( 'The file does not exist, please try again.', 'saykoai-companion' ) . '</p>';
 			$this->footer();
 			die();
 		}
@@ -254,7 +254,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				throw new \RuntimeException( $import_data->get_error_message() );
 			}
 
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-engine' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-companion' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			$this->footer();
 			die();
@@ -290,8 +290,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 		wp_defer_comment_counting( false );
 
 		if ( ! $this->silent_mode ) {
-			echo '<p>' . __( 'All done.', 'saykoai-engine' ) . ' <a href="' . admin_url() . '">' . __( 'Have fun!', 'saykoai-engine' ) . '</a>' . '</p>';
-			echo '<p>' . __( 'Remember to update the passwords and roles of imported users.', 'saykoai-engine' ) . '</p>';
+			echo '<p>' . __( 'All done.', 'saykoai-companion' ) . ' <a href="' . admin_url() . '">' . __( 'Have fun!', 'saykoai-companion' ) . '</a>' . '</p>';
+			echo '<p>' . __( 'Remember to update the passwords and roles of imported users.', 'saykoai-companion' ) . '</p>';
 		}
 
 		do_action( 'import_end' );
@@ -307,17 +307,17 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$file = wp_import_handle_upload();
 
 		if (isset($file['error'])) {
-			echo '<p><strong>' . __('Sorry, there has been an error.', 'saykoai-engine') . '</strong><br />';
+			echo '<p><strong>' . __('Sorry, there has been an error.', 'saykoai-companion') . '</strong><br />';
 			echo esc_html($file['error']) . '</p>';
 			return false;
 		} else if (! file_exists($file['file'])) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-engine' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-companion' ) . '</strong><br />';
 
 			printf(
 				// translators: %s is the path to the WXR file.
 				__(
 					'The export file could not be found at <code>%s</code>. It is likely that this was caused by a permissions problem.',
-					'saykoai-engine'
+					'saykoai-companion'
 				),
 				esc_html($file['file'])
 			);
@@ -328,7 +328,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$this->id = (int) $file['id'];
 		$import_data = $this->parse($file['file']);
 		if (is_wp_error($import_data) ) {
-			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-engine' ) . '</strong><br />';
+			echo '<p><strong>' . __( 'Sorry, there has been an error.', 'saykoai-companion' ) . '</strong><br />';
 			echo esc_html( $import_data->get_error_message() ) . '</p>';
 			return false;
 		}
@@ -341,7 +341,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the WXR version number.
 				__(
 					'This WXR file (version %s) may not be supported by this version of the importer. Please consider updating.',
-					'saykoai-engine'
+					'saykoai-companion'
 				),
 				esc_html($import_data['version'])
 			);
@@ -374,7 +374,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %s is the author's display name.
 						__(
 							'Failed to import author %s. Their posts will be attributed to the current user.',
-							'saykoai-engine'
+							'saykoai-companion'
 						),
 						esc_html($post['post_author'])
 					);
@@ -406,15 +406,15 @@ class SaykoAI_WP_Import extends WP_Importer {
 	<input type="hidden" name="import_id" value="<?php echo $this->id; ?>" />
 
 <?php if ( ! empty( $this->authors ) ) : ?>
-	<h3><?php _e( 'Assign Authors', 'saykoai-engine' ); ?></h3>
-	<p><?php _e( 'To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account.', 'saykoai-engine' ); ?></p>
+	<h3><?php _e( 'Assign Authors', 'saykoai-companion' ); ?></h3>
+	<p><?php _e( 'To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account.', 'saykoai-companion' ); ?></p>
 <?php if ( $this->allow_create_users() ) : ?>
 	<p><?php
 		printf(
 			// translators: %s is the default user role.
 			__(
 				'If a new user is created by WordPress, a new password will be randomly generated and the new user&#8217;s role will be set as %s. Manually changing the new user&#8217;s details will be necessary.',
-				'saykoai-engine'
+				'saykoai-companion'
 			),
 			esc_html(get_option('default_role'))
 		);
@@ -428,14 +428,14 @@ class SaykoAI_WP_Import extends WP_Importer {
 <?php endif; ?>
 
 <?php if ( $this->allow_fetch_attachments() ) : ?>
-	<h3><?php _e( 'Import Attachments', 'saykoai-engine' ); ?></h3>
+	<h3><?php _e( 'Import Attachments', 'saykoai-companion' ); ?></h3>
 	<p>
 		<input type="checkbox" value="1" name="fetch_attachments" id="import-attachments" />
-		<label for="import-attachments"><?php _e( 'Download and import file attachments', 'saykoai-engine' ); ?></label>
+		<label for="import-attachments"><?php _e( 'Download and import file attachments', 'saykoai-companion' ); ?></label>
 	</p>
 <?php endif; ?>
 
-	<p class="submit"><input type="submit" class="button" value="<?php esc_attr_e( 'Submit', 'saykoai-engine' ); ?>" /></p>
+	<p class="submit"><input type="submit" class="button" value="<?php esc_attr_e( 'Submit', 'saykoai-companion' ); ?>" /></p>
 </form>
 <?php
 	}
@@ -448,7 +448,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	 * @param array $author Author information, e.g. login, display name, email
 	 */
 	function author_select( $n, $author ) {
-		_e( 'Import author:', 'saykoai-engine' );
+		_e( 'Import author:', 'saykoai-companion' );
 		echo ' <strong>' . esc_html( $author['author_display_name'] );
 		if ( $this->version != '1.0' ) echo ' (' . esc_html( $author['author_login'] ) . ')';
 		echo '</strong><br />';
@@ -459,10 +459,10 @@ class SaykoAI_WP_Import extends WP_Importer {
 		$create_users = $this->allow_create_users();
 		if ( $create_users ) {
 			if ( $this->version != '1.0' ) {
-				_e( 'or create new user with login name:', 'saykoai-engine' );
+				_e( 'or create new user with login name:', 'saykoai-companion' );
 				$value = '';
 			} else {
-				_e( 'as a new user:', 'saykoai-engine' );
+				_e( 'as a new user:', 'saykoai-companion' );
 				$value = esc_attr( sanitize_user( $author['author_login'], true ) );
 			}
 
@@ -470,15 +470,15 @@ class SaykoAI_WP_Import extends WP_Importer {
 		}
 
 		if ( ! $create_users && $this->version == '1.0' ) {
-			_e( 'assign posts to an existing user:', 'saykoai-engine' );
+			_e( 'assign posts to an existing user:', 'saykoai-companion' );
 		} else {
-			_e( 'or assign posts to an existing user:', 'saykoai-engine' );
+			_e( 'or assign posts to an existing user:', 'saykoai-companion' );
 		}
 
 		wp_dropdown_users( array(
 			'name'            => "user_map[$n]",
 			'multi'           => true,
-			'show_option_all' => __( '- Select -', 'saykoai-engine' ),
+			'show_option_all' => __( '- Select -', 'saykoai-companion' ),
 			'show'            => 'display_name_with_login',
 		) );
 
@@ -535,7 +535,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %s is the author's display name.
 						__(
 							'Failed to create new user for %s. Their posts will be attributed to the current user.',
-							'saykoai-engine'
+							'saykoai-companion'
 						),
 						esc_html($this->authors[$old_login]['author_display_name'])
 					);
@@ -597,7 +597,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			} else {
 				printf(
 					// translators: %s is the category slug.
-					__('Failed to import category %s', 'saykoai-engine'),
+					__('Failed to import category %s', 'saykoai-companion'),
 					esc_html($cat['category_nicename'])
 				);
 
@@ -650,7 +650,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			} else {
 				printf(
 					// translators: %s is the tag name.
-					__('Failed to import post tag %s', 'saykoai-engine'),
+					__('Failed to import post tag %s', 'saykoai-companion'),
 					esc_html($tag['tag_name'])
 				);
 
@@ -723,7 +723,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 					// translators: %1$s is the term taxonomy, %2$s is the term name.
 					__(
 						'Failed to import %1$s %2$s',
-						'saykoai-engine'
+						'saykoai-companion'
 					),
 					esc_html($term['term_taxonomy']),
 					esc_html($term['term_name'])
@@ -824,7 +824,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			/*
 			if ( ! post_type_exists( $post['post_type'] ) ) {
-				printf( __( 'Failed to import &#8220;%s&#8221;: Invalid post type %s', 'saykoai-engine' ),
+				printf( __( 'Failed to import &#8220;%s&#8221;: Invalid post type %s', 'saykoai-companion' ),
 					esc_html($post['post_title']), esc_html($post['post_type']) );
 				echo '<br />';
 				do_action( 'wp_import_post_exists', $post );
@@ -898,7 +898,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 					// translators: %1$s is the post type name, %2$s is the post title.
 					__(
 						'%1$s &#8220;%1$s&#8221; already exists.',
-						'saykoai-engine'
+						'saykoai-companion'
 					),
 					$post_type_object->labels->singular_name,
 					esc_html($post['post_title'])
@@ -990,7 +990,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						// translators: %1$s is the post type name, %2$s is the post title.
 						__(
 							'Failed to import %1$s &#8220;%2$s&#8221;',
-							'saykoai-engine'
+							'saykoai-companion'
 						),
 						$post_type_object->labels->singular_name,
 						esc_html($post['post_title'])
@@ -1032,10 +1032,10 @@ class SaykoAI_WP_Import extends WP_Importer {
 							do_action( 'wp_import_insert_term', $t, $term, $post_id, $post );
 						} else {
 							printf(
-								// translators: %1$s is the taxonomy name, %2$s is the term name.
+								// translators: %1$s is the term taxonomy, %2$s is the term name.
 								__(
 									'Failed to import %1$s %2$s',
-									'saykoai-engine'
+									'saykoai-companion'
 								),
 								esc_html($taxonomy),
 								esc_html($term['name'])
@@ -1183,7 +1183,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		if (! $menu_slug) {
 			_e(
 				'Menu item skipped due to missing menu slug',
-				'saykoai-engine'
+				'saykoai-companion'
 			);
 
 			echo '<br />';
@@ -1197,7 +1197,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the menu slug.
 				__(
 					'Menu item skipped due to invalid menu slug: %s',
-					'saykoai-engine'
+					'saykoai-companion'
 				),
 				esc_html($menu_slug)
 			);
@@ -1288,7 +1288,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function process_attachment( $post, $url ) {
 		if ( ! $this->fetch_attachments )
 			return new WP_Error( 'attachment_processing_error',
-				__( 'Fetching attachments is not enabled', 'saykoai-engine' ) );
+				__( 'Fetching attachments is not enabled', 'saykoai-companion' ) );
 
 		// if the URL is absolute, but does not contain address, then upload it assuming base_site_url
 		if ( preg_match( '|^/[\w\W]+$|', $url ) )
@@ -1304,7 +1304,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		if ( $info = wp_check_filetype( $upload['file'] ) )
 			$post['post_mime_type'] = $info['type'];
 		else
-			return new WP_Error( 'attachment_processing_error', __('Invalid file type', 'saykoai-engine') );
+			return new WP_Error( 'attachment_processing_error', __('Invalid file type', 'saykoai-companion') );
 
 		$post['guid'] = $upload['url'];
 
@@ -1385,18 +1385,18 @@ class SaykoAI_WP_Import extends WP_Importer {
 			@unlink( $upload['file'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 			$this->remove_media_download_filters();
 
-			$error_message = __( 'Remote server did not respond', 'saykoai-engine' );
+			$error_message = __( 'Remote server did not respond', 'saykoai-companion' );
 
 			if ( is_wp_error( $remote_response ) ) {
 				$error_message = $remote_response->get_error_message();
 			} elseif ( $remote_response ) {
 				$error_message = sprintf(
 					/* translators: %d: HTTP status code */
-					__( 'Remote server returned HTTP %d', 'saykoai-engine' ),
+					__( 'Remote server returned HTTP %d', 'saykoai-companion' ),
 					(int) wp_remote_retrieve_response_code( $remote_response )
 				);
 			} elseif ( $local_file ) {
-				$error_message = __( 'Could not copy attachment from local uploads directory', 'saykoai-engine' );
+				$error_message = __( 'Could not copy attachment from local uploads directory', 'saykoai-companion' );
 			}
 
 			return new WP_Error( 'import_file_error', $error_message );
@@ -1416,7 +1416,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			return new WP_Error(
 				'import_file_error',
-				__( 'Remote file is incorrect size', 'saykoai-engine' )
+				__( 'Remote file is incorrect size', 'saykoai-companion' )
 			);
 		}
 
@@ -1425,7 +1425,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 
 			return new WP_Error(
 				'import_file_error',
-				__( 'Zero size file downloaded', 'saykoai-engine' )
+				__( 'Zero size file downloaded', 'saykoai-companion' )
 			);
 		}
 
@@ -1438,7 +1438,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				'import_file_error',
 				sprintf(
 					/* translators: %s: maximum file size */
-					__( 'Remote file is too large, limit is %s', 'saykoai-engine' ),
+					__( 'Remote file is too large, limit is %s', 'saykoai-companion' ),
 					size_format( $max_size )
 				)
 			);
@@ -1640,7 +1640,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 	// Display import page title
 	function header() {
 		echo '<div class="wrap">';
-		echo '<h2>' . __( 'Import WordPress', 'saykoai-engine' ) . '</h2>';
+		echo '<h2>' . __( 'Import WordPress', 'saykoai-companion' ) . '</h2>';
 
 		$updates = get_plugin_updates();
 		$basename = plugin_basename(__FILE__);
@@ -1654,7 +1654,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				// translators: %s is the new version number.
 				__(
 					'A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files.',
-					'saykoai-engine'
+					'saykoai-companion'
 				),
 				$update->update->new_version
 			);
@@ -1673,8 +1673,8 @@ class SaykoAI_WP_Import extends WP_Importer {
 	 */
 	function greet() {
 		echo '<div class="narrow">';
-		echo '<p>'.__( 'Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site.', 'saykoai-engine' ).'</p>';
-		echo '<p>'.__( 'Choose a WXR (.xml) file to upload, then click Upload file and import.', 'saykoai-engine' ).'</p>';
+		echo '<p>'.__( 'Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site.', 'saykoai-companion' ).'</p>';
+		echo '<p>'.__( 'Choose a WXR (.xml) file to upload, then click Upload file and import.', 'saykoai-companion' ).'</p>';
 		wp_import_upload_form( 'admin.php?import=wordpress&amp;step=1' );
 		echo '</div>';
 	}

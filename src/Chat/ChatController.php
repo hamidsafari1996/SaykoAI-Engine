@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Chat;
+namespace SaykoAI\Companion\Chat;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -152,7 +152,7 @@ class ChatController
         $chat = $this->service->getChat($chat_id);
 
         if (!$chat) {
-            return new \WP_Error('not_found', __('Chat not found', 'saykoai-engine'), ['status' => 404]);
+            return new \WP_Error('not_found', __('Chat not found', 'saykoai-companion'), ['status' => 404]);
         }
 
         return new \WP_REST_Response($chat, 200);
@@ -175,7 +175,7 @@ class ChatController
         $postId = $this->service->createChat($userId, $chatId, $title, $blockId, $model);
 
         if (!$postId) {
-            return new \WP_Error('creation_failed', __('Failed to create chat', 'saykoai-engine'), ['status' => 400]);
+            return new \WP_Error('creation_failed', __('Failed to create chat', 'saykoai-companion'), ['status' => 400]);
         }
 
         $chat = $this->service->getChat($postId);
@@ -196,7 +196,7 @@ class ChatController
         $result = $this->service->updateChatTitle($chat_id, $title);
 
         if (!$result) {
-            return new \WP_Error('update_failed', __('Failed to update chat', 'saykoai-engine'), ['status' => 400]);
+            return new \WP_Error('update_failed', __('Failed to update chat', 'saykoai-companion'), ['status' => 400]);
         }
 
         $chat = $this->service->getChat($chat_id);
@@ -215,7 +215,7 @@ class ChatController
         $result = $this->service->deleteChat($chat_id);
 
         if (!$result) {
-            return new \WP_Error('delete_failed', __('Failed to delete chat', 'saykoai-engine'), ['status' => 400]);
+            return new \WP_Error('delete_failed', __('Failed to delete chat', 'saykoai-companion'), ['status' => 400]);
         }
 
         return new \WP_REST_Response(['deleted' => true], 200);

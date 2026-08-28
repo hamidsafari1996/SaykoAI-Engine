@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Chat;
+namespace SaykoAI\Companion\Chat;
 
 /**
  * Chat Service

@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Chat;
+namespace SaykoAI\Companion\Chat;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -49,7 +49,7 @@ class ChatTemplateLoader
         }
 
         // Fallback to plugin template
-        $pluginTemplate = SAYKOAI_ENGINE_PLUGIN_DIR . 'src/templates/single-saykoai_chat.php';
+        $pluginTemplate = SAYKOAI_COMPANION_PLUGIN_DIR . 'src/templates/single-saykoai_chat.php';
         if (file_exists($pluginTemplate)) {
             return $pluginTemplate;
         }

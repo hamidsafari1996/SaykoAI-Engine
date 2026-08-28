@@ -16,7 +16,7 @@ $changelog_theme = array(
 		'date'    => '2026-06-15',
 		'changes' => array(
 			'new' => array(
-				__( 'First release.', 'saykoai-engine' ),
+				__( 'First release.', 'saykoai-companion' ),
 			),
 		),
 	),
@@ -27,7 +27,7 @@ $changelog_engine = array(
 		'date'    => '2026-06-15',
 		'changes' => array(
 			'new' => array(
-				__( 'First release.', 'saykoai-engine' ),
+				__( 'First release.', 'saykoai-companion' ),
 			),
 		),
 	),
@@ -38,7 +38,7 @@ $changelog_blocks = array(
 		'date'    => '2026-06-15',
 		'changes' => array(
 			'new' => array(
-				__( 'First release.', 'saykoai-engine' ),
+				__( 'First release.', 'saykoai-companion' ),
 			),
 		),
 	),
@@ -54,7 +54,7 @@ $current_version = wp_get_theme()->get( 'Version' );
  */
 function saykoai_render_changelog_panel( $changelog ) {
 	if ( empty( $changelog ) ) {
-		echo '<p class="text-gray-500 italic">' . esc_html__( 'No entries yet.', 'saykoai-engine' ) . '</p>';
+		echo '<p class="text-gray-500 italic">' . esc_html__( 'No entries yet.', 'saykoai-companion' ) . '</p>';
 		return;
 	}
 	foreach ( $changelog as $version => $data ) :
@@ -63,11 +63,11 @@ function saykoai_render_changelog_panel( $changelog ) {
 		<div class="flex items-center justify-between mb-6">
 			<h2 class="text-xl font-medium"><?php
 				/* translators: %s: version number */
-				echo esc_html( sprintf( __( 'Version: %s', 'saykoai-engine' ), $version ) );
+				echo esc_html( sprintf( __( 'Version: %s', 'saykoai-companion' ), $version ) );
 			?></h2>
 			<span class="text-gray-500"><?php
 				/* translators: %s: release date */
-				echo esc_html( sprintf( __( 'Released on %s', 'saykoai-engine' ), date_i18n( 'F j, Y', strtotime( $data['date'] ) ) ) );
+				echo esc_html( sprintf( __( 'Released on %s', 'saykoai-companion' ), date_i18n( 'F j, Y', strtotime( $data['date'] ) ) ) );
 			?></span>
 		</div>
 
@@ -106,30 +106,30 @@ function saykoai_render_changelog_panel( $changelog ) {
 <div class="saykoai-tab-content max-w-6xl mx-auto py-8 px-5 border-x-[.5px] border-stone-300 h-full">
 	<div class="flex items-center gap-4 mb-8 border-b pb-4">
 		<div class="flex-grow">
-			<div class="flex gap-1" role="tablist" aria-label="<?php esc_attr_e( 'Changelog categories', 'saykoai-engine' ); ?>">
+			<div class="flex gap-1" role="tablist" aria-label="<?php esc_attr_e( 'Changelog categories', 'saykoai-companion' ); ?>">
 				<button type="button" role="tab" aria-selected="true" aria-controls="changelog-theme-panel" id="changelog-theme-tab" class="saykoai-changelog-tab saykoai-changelog-tab-active pr-2 font-medium text-xs transition-colors cursor-pointer">
-					<?php esc_html_e( 'Theme', 'saykoai-engine' ); ?>
+					<?php esc_html_e( 'Theme', 'saykoai-companion' ); ?>
 				</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="changelog-engine-panel" id="changelog-engine-tab" class="saykoai-changelog-tab pr-2 font-medium text-xs transition-colors cursor-pointer text-gray-600 hover:text-gray-800">
-					<?php esc_html_e( 'Engine', 'saykoai-engine' ); ?>
+					<?php esc_html_e( 'Engine', 'saykoai-companion' ); ?>
 				</button>
 				<button type="button" role="tab" aria-selected="false" aria-controls="changelog-blocks-panel" id="changelog-blocks-tab" class="saykoai-changelog-tab pr-2 font-medium text-xs transition-colors cursor-pointer text-gray-600 hover:text-gray-800">
-					<?php esc_html_e( 'Blocks', 'saykoai-engine' ); ?>
+					<?php esc_html_e( 'Blocks', 'saykoai-companion' ); ?>
 				</button>
 			</div>
 		</div>
 		<div class="flex gap-2">
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
 				<span class="mr-1">N</span>
-				<?php esc_html_e( 'New', 'saykoai-engine' ); ?>
+				<?php esc_html_e( 'New', 'saykoai-companion' ); ?>
 			</span>
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
 				<span class="mr-1">F</span>
-				<?php esc_html_e( 'Fix', 'saykoai-engine' ); ?>
+				<?php esc_html_e( 'Fix', 'saykoai-companion' ); ?>
 			</span>
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
 				<span class="mr-1">I</span>
-				<?php esc_html_e( 'Improvement', 'saykoai-engine' ); ?>
+				<?php esc_html_e( 'Improvement', 'saykoai-companion' ); ?>
 			</span>
 		</div>
 	</div>

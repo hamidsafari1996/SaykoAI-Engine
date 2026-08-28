@@ -1,8 +1,8 @@
 <?php
 
-namespace SaykoAI\Engine\Core;
+namespace SaykoAI\Companion\Core;
 
-use SaykoAI\Engine\Core\Contracts\DriverInterface;
+use SaykoAI\Companion\Core\Contracts\DriverInterface;
 
 /**
  * Template Engine

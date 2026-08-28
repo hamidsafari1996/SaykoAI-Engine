@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Support;
+namespace SaykoAI\Companion\Support;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -14,9 +14,9 @@ if (!defined('ABSPATH')) {
 class I18n
 {
     /**
-     * Plugin text domain. Must match the Text Domain header in saykoai-engine.php.
+     * Plugin text domain. Must match the Text Domain header in saykoai-companion.php.
      */
-    public const TEXT_DOMAIN = 'saykoai-engine';
+    public const TEXT_DOMAIN = 'saykoai-companion';
 
     /**
      * Register hooks.
@@ -38,7 +38,7 @@ class I18n
     public static function setScriptTranslations(string $handle, string $path = ''): bool
     {
         if ($path === '') {
-            $path = SAYKOAI_ENGINE_PLUGIN_DIR . 'languages';
+            $path = SAYKOAI_COMPANION_PLUGIN_DIR . 'languages';
         }
 
         return (bool) wp_set_script_translations($handle, self::TEXT_DOMAIN, $path);

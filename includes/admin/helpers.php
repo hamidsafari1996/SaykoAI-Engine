@@ -1,8 +1,8 @@
 <?php
 /**
- * Admin path/URL helpers for SaykoAI Engine dashboard.
+ * Admin path/URL helpers for SaykoAI Companion dashboard.
  *
- * @package SaykoAI_Engine
+ * @package SAYKOAI_COMPANION
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,8 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $file Optional relative path.
  * @return string
  */
-function saykoai_engine_admin_path( $file = '' ) {
-	$base = SAYKOAI_ENGINE_PLUGIN_DIR . 'includes/admin/';
+function saykoai_companion_admin_path( $file = '' ) {
+	$base = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/admin/';
 
 	if ( '' === $file ) {
 		return $base;
@@ -30,8 +30,8 @@ function saykoai_engine_admin_path( $file = '' ) {
  *
  * @return string
  */
-function saykoai_engine_text_domain() {
-	return defined( 'SAYKOAI_ENGINE_TEXT_DOMAIN' ) ? SAYKOAI_ENGINE_TEXT_DOMAIN : 'saykoai-engine';
+function saykoai_companion_text_domain() {
+	return defined( 'SAYKOAI_COMPANION_TEXT_DOMAIN' ) ? SAYKOAI_COMPANION_TEXT_DOMAIN : 'saykoai-companion';
 }
 
 /**
@@ -40,8 +40,8 @@ function saykoai_engine_text_domain() {
  * @param string $file Optional relative path.
  * @return string
  */
-function saykoai_engine_admin_url( $file = '' ) {
-	$base = SAYKOAI_ENGINE_PLUGIN_URL . 'assets/admin/';
+function saykoai_companion_admin_url( $file = '' ) {
+	$base = SAYKOAI_COMPANION_PLUGIN_URL . 'assets/admin/';
 
 	if ( '' === $file ) {
 		return $base;

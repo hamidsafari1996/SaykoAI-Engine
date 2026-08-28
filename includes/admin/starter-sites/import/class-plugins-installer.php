@@ -17,14 +17,14 @@ class SaykoAI_Starter_Plugins_Installer {
 
 	public static function handle_activate() {
 		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Sorry, you do not have permission to install plugins.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Sorry, you do not have permission to install plugins.', 'saykoai-companion' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
 		$plugins = isset( $_POST['plugins'] ) ? sanitize_text_field( wp_unslash( $_POST['plugins'] ) ) : '';
 
 		if ( '' === $plugins ) {
-			wp_send_json_error( array( 'message' => __( 'No plugins to install.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No plugins to install.', 'saykoai-companion' ) ) );
 		}
 
 		$installer = new self();
@@ -39,7 +39,7 @@ class SaykoAI_Starter_Plugins_Installer {
 
 	public function install_plugins( $plugins ) {
 		if ( empty( $plugins ) ) {
-			return new WP_Error( 'no_plugins', __( 'No plugins to install.', 'saykoai-engine' ) );
+			return new WP_Error( 'no_plugins', __( 'No plugins to install.', 'saykoai-companion' ) );
 		}
 
 		$this->require_upgrader();
@@ -101,7 +101,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'required_plugins_failed',
 				sprintf(
 					/* translators: %s: comma-separated plugin slugs */
-					__( 'Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins).', 'saykoai-engine' ),
+					__( 'Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins).', 'saykoai-companion' ),
 					implode( ', ', $failed_required )
 				)
 			);
@@ -171,7 +171,7 @@ class SaykoAI_Starter_Plugins_Installer {
 			}
 
 			if ( false === $result ) {
-				return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-engine' ) );
+				return new WP_Error( 'install_failed', __( 'Plugin installation failed.', 'saykoai-companion' ) );
 			}
 
 			return true;
@@ -187,7 +187,7 @@ class SaykoAI_Starter_Plugins_Installer {
 			'plugin_not_found',
 			sprintf(
 				/* translators: %s: plugin slug */
-				__( 'Could not find plugin "%s" on WordPress.org or the demo host.', 'saykoai-engine' ),
+				__( 'Could not find plugin "%s" on WordPress.org or the demo host.', 'saykoai-companion' ),
 				$slug
 			)
 		);
@@ -203,7 +203,7 @@ class SaykoAI_Starter_Plugins_Installer {
 		$priority = array(
 			'paid-memberships-pro'   => 10,
 			'pmpro-update-manager'   => 20,
-			'saykoai-engine'         => 30,
+			'saykoai-companion'         => 30,
 			'saykoai-blocks'         => 40,
 		);
 
@@ -230,7 +230,7 @@ class SaykoAI_Starter_Plugins_Installer {
 		$url = SaykoAI_Starter_API::get_plugin_download_url( $slug );
 
 		if ( ! $url ) {
-			return new WP_Error( 'plugin_skipped', __( 'Bundled plugin download URL is not available.', 'saykoai-engine' ) );
+			return new WP_Error( 'plugin_skipped', __( 'Bundled plugin download URL is not available.', 'saykoai-companion' ) );
 		}
 
 		$temp_file = $this->download_bundled_plugin_package( $url, $slug );
@@ -266,7 +266,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'plugin_skipped',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-engine' ),
+					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-companion' ),
 					$slug
 				)
 			);
@@ -291,7 +291,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'plugin_skipped',
 				sprintf(
 					/* translators: 1: plugin slug, 2: error message */
-					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-engine' ),
+					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-companion' ),
 					$slug,
 					$response->get_error_message()
 				)
@@ -305,7 +305,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'plugin_skipped',
 				sprintf(
 					/* translators: 1: plugin slug, 2: HTTP status code */
-					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-engine' ),
+					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-companion' ),
 					$slug,
 					(int) $code
 				)
@@ -319,7 +319,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'plugin_skipped',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Demo host returned an empty package for "%s".', 'saykoai-engine' ),
+					__( 'Demo host returned an empty package for "%s".', 'saykoai-companion' ),
 					$slug
 				)
 			);
@@ -332,13 +332,13 @@ class SaykoAI_Starter_Plugins_Installer {
 		$temp_file = wp_tempnam( $slug . '.zip' );
 
 		if ( ! $temp_file ) {
-			return new WP_Error( 'plugin_skipped', __( 'Could not create a temporary file for plugin installation.', 'saykoai-engine' ) );
+			return new WP_Error( 'plugin_skipped', __( 'Could not create a temporary file for plugin installation.', 'saykoai-companion' ) );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		if ( false === file_put_contents( $temp_file, $body ) ) {
 			wp_delete_file( $temp_file );
-			return new WP_Error( 'plugin_skipped', __( 'Could not save the downloaded plugin package.', 'saykoai-engine' ) );
+			return new WP_Error( 'plugin_skipped', __( 'Could not save the downloaded plugin package.', 'saykoai-companion' ) );
 		}
 
 		return $temp_file;
@@ -352,7 +352,7 @@ class SaykoAI_Starter_Plugins_Installer {
 				'not_installed',
 				sprintf(
 					/* translators: %s: plugin slug */
-					__( 'Plugin "%s" is not installed.', 'saykoai-engine' ),
+					__( 'Plugin "%s" is not installed.', 'saykoai-companion' ),
 					$slug
 				)
 			);

@@ -1,6 +1,6 @@
 <?php
 
-namespace SaykoAI\Engine\Services;
+namespace SaykoAI\Companion\Services;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

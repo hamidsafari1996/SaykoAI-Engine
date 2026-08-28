@@ -40,7 +40,7 @@ class SaykoAI_Starter_Import {
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'saykoai-companion' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -50,14 +50,14 @@ class SaykoAI_Starter_Import {
 			if ( 'saykoai_starter_import_content' === $action ) {
 				header( 'Content-Type: text/event-stream' );
 				echo 'event: error' . "\n";
-				echo 'data: ' . wp_json_encode( array( 'message' => __( 'Invalid security token.', 'saykoai-engine' ) ) ) . "\n\n";
+				echo 'data: ' . wp_json_encode( array( 'message' => __( 'Invalid security token.', 'saykoai-companion' ) ) ) . "\n\n";
 				exit;
 			}
-			wp_send_json_error( array( 'message' => __( 'Invalid security token.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid security token.', 'saykoai-companion' ) ) );
 		}
 
 		if ( empty( $this->ajax_callbacks[ $action ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unknown action.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unknown action.', 'saykoai-companion' ) ) );
 		}
 
 		$this->maybe_load_import_dependencies();
@@ -79,14 +79,14 @@ class SaykoAI_Starter_Import {
 			return;
 		}
 
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-demo-session.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-plugins-installer.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-content-eraser.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-options-installer.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-widgets-installer.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-content-installer.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-fluentforms-installer.php' );
-		require_once saykoai_engine_admin_path( 'starter-sites/import/class-finish-actions.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-demo-session.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-plugins-installer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-content-eraser.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-options-installer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-widgets-installer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-content-installer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-fluentforms-installer.php' );
+		require_once saykoai_companion_admin_path( 'starter-sites/import/class-finish-actions.php' );
 
 		$loaded = true;
 	}
@@ -117,7 +117,7 @@ class SaykoAI_Starter_Import {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( ! $slug ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid demo slug.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid demo slug.', 'saykoai-companion' ) ) );
 		}
 
 		$package = SaykoAI_Starter_API::get_demo_package( $slug );
@@ -142,7 +142,7 @@ class SaykoAI_Starter_Import {
 		// ====================================================================
 
 		if ( ! SaykoAI_Starter_Demo_Session::store_installing_demo( $package ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not store the demo package on the server.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not store the demo package on the server.', 'saykoai-companion' ) ) );
 		}
 
 		$stored = SaykoAI_Starter_Demo_Session::get_installing_demo();
@@ -150,7 +150,7 @@ class SaykoAI_Starter_Import {
 		if ( empty( $stored['demo']['content'] ) && empty( $stored['content_file'] ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Demo content could not be saved. The package may be too large for this server.', 'saykoai-engine' ),
+					'message' => __( 'Demo content could not be saved. The package may be too large for this server.', 'saykoai-companion' ),
 				)
 			);
 		}

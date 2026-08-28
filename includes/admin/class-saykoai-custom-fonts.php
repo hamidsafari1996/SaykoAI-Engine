@@ -199,13 +199,13 @@ class SaykoAI_Custom_Fonts {
 		switch ( (int) $error ) {
 			case UPLOAD_ERR_INI_SIZE:
 			case UPLOAD_ERR_FORM_SIZE:
-				return __( 'The font file exceeds the server upload size limit.', 'saykoai-engine' );
+				return __( 'The font file exceeds the server upload size limit.', 'saykoai-companion' );
 			case UPLOAD_ERR_PARTIAL:
-				return __( 'The font file was only partially uploaded. Please try again.', 'saykoai-engine' );
+				return __( 'The font file was only partially uploaded. Please try again.', 'saykoai-companion' );
 			case UPLOAD_ERR_NO_FILE:
-				return __( 'Please select a .woff2 font file.', 'saykoai-engine' );
+				return __( 'Please select a .woff2 font file.', 'saykoai-companion' );
 			default:
-				return __( 'The font file could not be uploaded.', 'saykoai-engine' );
+				return __( 'The font file could not be uploaded.', 'saykoai-companion' );
 		}
 	}
 
@@ -219,13 +219,13 @@ class SaykoAI_Custom_Fonts {
 	private function normalize_uploaded_file( $file, $required = false ) {
 		if ( ! is_array( $file ) ) {
 			return $required
-				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-engine' ) )
+				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-companion' ) )
 				: null;
 		}
 
 		if ( ! isset( $file['error'] ) ) {
 			return $required
-				? new WP_Error( 'invalid_file', __( 'The font file could not be uploaded.', 'saykoai-engine' ) )
+				? new WP_Error( 'invalid_file', __( 'The font file could not be uploaded.', 'saykoai-companion' ) )
 				: null;
 		}
 
@@ -233,7 +233,7 @@ class SaykoAI_Custom_Fonts {
 
 		if ( UPLOAD_ERR_NO_FILE === $error ) {
 			return $required
-				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-engine' ) )
+				? new WP_Error( 'no_file', __( 'Please select a .woff2 font file.', 'saykoai-companion' ) )
 				: null;
 		}
 
@@ -246,7 +246,7 @@ class SaykoAI_Custom_Fonts {
 		$tmp_name = isset( $file['tmp_name'] ) ? $file['tmp_name'] : '';
 		if ( ! $this->is_valid_upload_tmp_file( $tmp_name ) ) {
 			return $required
-				? new WP_Error( 'invalid_tmp_file', __( 'The font file could not be read after upload.', 'saykoai-engine' ) )
+				? new WP_Error( 'invalid_tmp_file', __( 'The font file could not be read after upload.', 'saykoai-companion' ) )
 				: null;
 		}
 
@@ -280,7 +280,7 @@ class SaykoAI_Custom_Fonts {
 		if ( ! wp_mkdir_p( $target_dir ) ) {
 			return new WP_Error(
 				'mkdir_failed',
-				__( 'Could not create the font upload directory.', 'saykoai-engine' )
+				__( 'Could not create the font upload directory.', 'saykoai-companion' )
 			);
 		}
 
@@ -296,7 +296,7 @@ class SaykoAI_Custom_Fonts {
 		if ( ! $this->init_wp_filesystem() ) {
 			return new WP_Error(
 				'filesystem_unavailable',
-				__( 'WordPress filesystem is not available.', 'saykoai-engine' )
+				__( 'WordPress filesystem is not available.', 'saykoai-companion' )
 			);
 		}
 
@@ -305,7 +305,7 @@ class SaykoAI_Custom_Fonts {
 		if ( ! $wp_filesystem->copy( $file['tmp_name'], $filepath, true ) ) {
 			return new WP_Error(
 				'copy_failed',
-				__( 'Failed to save the uploaded file.', 'saykoai-engine' )
+				__( 'Failed to save the uploaded file.', 'saykoai-companion' )
 			);
 		}
 
@@ -343,7 +343,7 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_upload_font() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-companion' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
@@ -353,7 +353,7 @@ class SaykoAI_Custom_Fonts {
 			: false;
 
 		if ( empty( $family ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font family name is required.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Font family name is required.', 'saykoai-companion' ) ), 400 );
 		}
 
 		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_FILES array is validated and sanitized field-by-field inside normalize_uploaded_file().
@@ -371,12 +371,12 @@ class SaykoAI_Custom_Fonts {
 		}
 
 		if ( ! is_array( $woff2 ) ) {
-			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file.', 'saykoai-engine' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Please select a .woff2 font file.', 'saykoai-companion' ) ) );
 		}
 
 		$ext = strtolower( pathinfo( $woff2['name'], PATHINFO_EXTENSION ) );
 		if ( 'woff2' !== $ext ) {
-			wp_send_json_error( array( 'message' => __( 'The required file must be .woff2. WOFF and TTF are optional.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'The required file must be .woff2. WOFF and TTF are optional.', 'saykoai-companion' ) ), 400 );
 		}
 
 		$id     = wp_generate_uuid4();
@@ -438,18 +438,18 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_delete_font() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-companion' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
 		$id = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
 		if ( empty( $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-companion' ) ), 400 );
 		}
 
 		$fonts = self::get_fonts();
 		if ( ! isset( $fonts[ $id ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-engine' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-companion' ) ), 404 );
 		}
 
 		$entry      = $fonts[ $id ];
@@ -484,7 +484,7 @@ class SaykoAI_Custom_Fonts {
 	 */
 	public function ajax_toggle_preload() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-engine' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'saykoai-companion' ) ), 403 );
 		}
 		check_ajax_referer( 'saykoai_custom_fonts', 'nonce' );
 
@@ -494,12 +494,12 @@ class SaykoAI_Custom_Fonts {
 			: false;
 
 		if ( empty( $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-engine' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid font ID.', 'saykoai-companion' ) ), 400 );
 		}
 
 		$fonts = self::get_fonts();
 		if ( ! isset( $fonts[ $id ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-engine' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'Font not found.', 'saykoai-companion' ) ), 404 );
 		}
 
 		$fonts[ $id ]['preload'] = $preload;

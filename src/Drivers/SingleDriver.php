@@ -1,8 +1,8 @@
 <?php
 
-namespace SaykoAI\Engine\Drivers;
+namespace SaykoAI\Companion\Drivers;
 
-use SaykoAI\Engine\Core\Contracts\DriverInterface;
+use SaykoAI\Companion\Core\Contracts\DriverInterface;
 
 /**
  * Single Driver
