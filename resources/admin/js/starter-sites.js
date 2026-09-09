@@ -25,7 +25,7 @@
 		contentDuration: 600
 	};
 
-	var $modal, $back, $next, $footer, $indicators, $modalBusyTargets, $successModal;
+	var $modal, $back, $next, $footer, $indicators, $modalBusyTargets, $successModal, $purchaseModal;
 
 	$(document).ready(init);
 
@@ -35,6 +35,23 @@
 
 	function closeModal($el) {
 		$el.addClass('hidden').removeClass('flex').attr('aria-hidden', 'true');
+	}
+
+	function isProDemo($card) {
+		var value = $card.data('pro');
+		return value === 1 || value === '1' || value === true;
+	}
+
+	function openPurchaseModal() {
+		if ($purchaseModal && $purchaseModal.length) {
+			openModal($purchaseModal);
+		}
+	}
+
+	function closePurchaseModal() {
+		if ($purchaseModal && $purchaseModal.length) {
+			closeModal($purchaseModal);
+		}
 	}
 
 	function setModalBusy(isBusy) {
@@ -47,6 +64,7 @@
 
 		$modal = $('#saykoai-starter-modal');
 		$successModal = $('#saykoai-starter-success-modal');
+		$purchaseModal = $('#saykoai-starter-purchase-modal');
 		$back = $('#saykoai-starter-back');
 		$next = $('#saykoai-starter-next');
 		$footer = $('.saykoai-starter-modal-footer');
@@ -55,11 +73,15 @@
 
 		$(document).on('click', '.saykoai-starter-open-import', openImport);
 		$modal.find('.saykoai-starter-modal-backdrop, .saykoai-starter-modal-close').on('click', tryCloseModal);
+		$(document).on('click', '#saykoai-starter-purchase-modal .saykoai-starter-purchase-backdrop, #saykoai-starter-purchase-modal .saykoai-starter-purchase-close', function (e) {
+			e.preventDefault();
+			closePurchaseModal();
+		});
 		$back.on('click', goBack);
 		$next.on('click', goNext);
 		$('#saykoai-starter-retry').on('click', retryImport);
 		$('#saykoai-starter-refresh').on('click', refreshCatalog);
-		$('#saykoai-starter-success-modal').find('.saykoai-starter-modal-backdrop, .saykoai-starter-modal-close').on('click', closeSuccessModal);
+		$successModal.find('.saykoai-starter-modal-backdrop, .saykoai-starter-modal-close').on('click', closeSuccessModal);
 
 		maybeShowImportSuccessModal();
 
@@ -92,13 +114,13 @@
 	function openImport(e) {
 		e.preventDefault();
 
-		// Check if SaykoAI Blocks is licensed. If not, show purchase modal instead.
-		if ( ! window.saykoaiBlocksLicensed ) {
-			document.getElementById('saykoai-starter-purchase-modal').style.display = 'flex';
+		var $card = $(this).closest('.saykoai-starter-card');
+
+		if (isProDemo($card) && !cfg.blocksLicensed) {
+			openPurchaseModal();
 			return;
 		}
 
-		var $card = $(this).closest('.saykoai-starter-card');
 		state.demo = {
 			slug: $card.data('slug'),
 			name: $card.data('name'),

@@ -337,4 +337,3 @@ class SaykoAI_Plugin_Installer {
 
 // Initialize the plugin installer
 new SaykoAI_Plugin_Installer();
-

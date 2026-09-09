@@ -3,7 +3,7 @@
  * Plugin Name: SaykoAI Companion
  * Plugin URI: https://saykoai.site
  * Description: This plugin is the companion for the SaykoAI theme, it runs and adds its enhacements only if the SaykoAI theme is installed and active.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Hamid Safari
  * Author URI: https://saykoai.site
  * License: GPL v2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('SAYKOAI_COMPANION_VERSION', '1.0.0');
+define('SAYKOAI_COMPANION_VERSION', '1.0.1');
 define('SAYKOAI_COMPANION_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SAYKOAI_COMPANION_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SAYKOAI_COMPANION_PLUGIN_FILE', __FILE__);

@@ -141,6 +141,7 @@ class SaykoAI_Admin {
 		}
 
 		if ( 'starter-sites' === $current_tab ) {
+			require_once saykoai_companion_admin_path( 'starter-sites/class-starter-license.php' );
 
 			wp_enqueue_script(
 				'saykoai-starter-sites',
@@ -161,6 +162,8 @@ class SaykoAI_Admin {
 					'ajax_url'  => admin_url( 'admin-ajax.php' ),
 					'nonce'     => wp_create_nonce( 'saykoai_starter_sites' ),
 					'home_url'  => home_url( '/' ),
+					'blocksLicensed'   => SaykoAI_Starter_License::has_valid_license(),
+					'pricing_url'      => 'https://saykoai.site/#Pricing',
 					'pluginMap'        => SaykoAI_Admin::get_starter_plugin_names(),
 					'requiredPlugins'  => SaykoAI_Admin::get_starter_required_plugins(),
 					'bundledPlugins'   => SaykoAI_Admin::get_starter_bundled_plugins(),
@@ -197,6 +200,10 @@ class SaykoAI_Admin {
 						'content_step'         => __( 'Importing content…', 'saykoai-companion' ),
 						'fluentforms_step'     => __( 'Importing Fluent Forms…', 'saykoai-companion' ),
 						'finish_step'          => __( 'Finishing import…', 'saykoai-companion' ),
+						'pro_purchase_title'   => __( 'This is a Pro starter site', 'saykoai-companion' ),
+						'pro_purchase_desc'    => __( 'Purchase SaykoAI Blocks to unlock this starter site and get instant access to premium demos and AI Gutenberg blocks.', 'saykoai-companion' ),
+						'pro_purchase_cta'     => __( 'Get SaykoAI Blocks', 'saykoai-companion' ),
+						'cancel'               => __( 'Cancel', 'saykoai-companion' ),
 					),
 				)
 			);

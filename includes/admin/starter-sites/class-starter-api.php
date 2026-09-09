@@ -49,15 +49,17 @@ class SaykoAI_Starter_API {
 		return $base . '/wp-json/demo-transfer/v1/' . $path;
 	}
 
-	public static function request( $url ) {
+	public static function request( $url, $extra_headers = array() ) {
+		$headers = array_merge(
+			array( 'Accept' => 'application/json' ),
+			$extra_headers
+		);
 		$response = wp_remote_get(
 			$url,
 			array(
 				'timeout'   => self::TIMEOUT,
 				'sslverify' => false,
-				'headers'   => array(
-					'Accept' => 'application/json',
-				),
+				'headers'   => $headers,
 			)
 		);
 
@@ -69,12 +71,22 @@ class SaykoAI_Starter_API {
 		$body = wp_remote_retrieve_body( $response );
 
 		if ( 200 !== (int) $code ) {
+			$error_data = json_decode( $body, true );
+			$message    = sprintf(
+				/* translators: %d: HTTP status code */
+				__( 'Remote API returned HTTP %d.', 'saykoai-companion' ),
+				$code
+			);
+
+			if ( is_array( $error_data ) && ! empty( $error_data['message'] ) && is_string( $error_data['message'] ) ) {
+				$message = $error_data['message'];
+			}
+
 			return new WP_Error(
 				'remote_api_error',
-				sprintf(
-					/* translators: %d: HTTP status code */
-					__( 'Remote API returned HTTP %d.', 'saykoai-companion' ),
-					$code
+				$message,
+				array(
+					'status' => (int) $code,
 				)
 			);
 		}
@@ -116,15 +128,58 @@ class SaykoAI_Starter_API {
 		return $catalog;
 	}
 
-	public static function get_demo_package( $slug, $base_url = null ) {
+	/**
+	 * Find a demo entry in the cached catalog by slug.
+	 *
+	 * @param string      $slug     Demo slug.
+	 * @param string|null $base_url Optional API base URL.
+	 * @return array<string, mixed>|null
+	 */
+	public static function get_catalog_demo( $slug, $base_url = null ) {
 		$slug = sanitize_title( $slug );
 
 		if ( ! $slug ) {
-			return new WP_Error( 'invalid_slug', __( 'Invalid demo slug.', 'saykoai-companion' ) );
+			return null;
 		}
 
-		$url  = self::get_rest_url( $base_url ? $base_url : self::get_api_url(), 'demos/' . $slug );
-		$data = self::request( $url );
+		$catalog = self::get_catalog( $base_url );
+
+		if ( is_wp_error( $catalog ) || ! is_array( $catalog ) ) {
+			return null;
+		}
+
+		foreach ( $catalog as $demo ) {
+			if ( ! is_array( $demo ) ) {
+				continue;
+			}
+
+			$demo_slug = isset( $demo['slug'] ) ? sanitize_title( $demo['slug'] ) : '';
+
+			if ( $demo_slug === $slug ) {
+				return $demo;
+			}
+		}
+
+		return null;
+	}
+
+	public static function get_demo_package( $slug, $base_url = null ) {
+		$slug = sanitize_title( $slug );
+	
+		if ( ! $slug ) {
+			return new WP_Error( 'invalid_slug', __( 'Invalid demo slug.', 'saykoai-companion' ) );
+		}
+	
+		$url = self::get_rest_url( $base_url ? $base_url : self::get_api_url(), 'demos/' . $slug );
+	
+		$license_key = SaykoAI_Starter_License::get_request_license_key();
+		$headers      = array();
+	
+		if ( '' !== $license_key ) {
+			$headers['X-SaykoAI-License-Key'] = $license_key;
+		}
+	
+		$data = self::request( $url, $headers );
 
 		if ( is_wp_error( $data ) ) {
 			return $data;
@@ -241,6 +296,7 @@ class SaykoAI_Starter_API {
 			'screenshot'  => isset( $demo['screenshot'] ) ? esc_url_raw( $demo['screenshot'] ) : '',
 			'preview_url' => isset( $demo['preview_url'] ) ? esc_url_raw( $demo['preview_url'] ) : '',
 			'site_url'    => isset( $demo['site_url'] ) ? esc_url_raw( $demo['site_url'] ) : '',
+			'pro'         => ! empty( $demo['pro'] ),
 		);
 	}
 }
