@@ -49,3 +49,23 @@ function saykoai_companion_admin_url( $file = '' ) {
 
 	return $base . ltrim( $file, '/' );
 }
+
+/**
+ * SaykoAI theme stylesheet slug.
+ *
+ * @return string
+ */
+function saykoai_companion_theme_slug() {
+	return apply_filters( 'saykoai_companion_theme_slug', 'saykoai' );
+}
+
+/**
+ * Whether the SaykoAI theme is installed (present in wp-content/themes).
+ *
+ * @return bool
+ */
+function saykoai_companion_is_theme_installed() {
+	$theme = wp_get_theme( saykoai_companion_theme_slug() );
+
+	return $theme->exists();
+}

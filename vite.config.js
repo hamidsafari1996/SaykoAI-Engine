@@ -10,6 +10,7 @@ const outputDir = resolve(rootDir, 'assets/admin');
 const adminScripts = [
 	'admin-dashboard.js',
 	'admin-plugin-installer.js',
+	'admin-theme-installer.js',
 	'starter-sites.js',
 	'useful-plugins.js',
 ];

@@ -161,3 +161,8 @@ input[type="checkbox"]:checked {
 .saykoai-companion-notice .button-spinner .spinner {
   margin: 0 0 0 8px !important;
 }
+
+/* Dashboard install card */
+.saykoai-companion-installer.saykoai-admin-card {
+  margin: 0;
+}

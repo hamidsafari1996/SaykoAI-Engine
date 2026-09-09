@@ -21,6 +21,8 @@ class TemplatePostType
      */
     public function register(): void
     {
+        $show_ui = saykoai_companion_is_theme_installed();
+
         register_post_type(
             self::POST_TYPE,
             [
@@ -37,8 +39,8 @@ class TemplatePostType
                     'not_found_in_trash' => __('No templates found in trash', 'saykoai-companion'),
                 ],
                 'public' => false,
-                'show_ui' => true,
-                'show_in_menu' => 'saykoai-dashboard',
+                'show_ui' => $show_ui,
+                'show_in_menu' => $show_ui ? 'saykoai-dashboard' : false,
                 'menu_icon' => 'dashicons-layout',
                 'supports' => ['title', 'editor'],
                 'has_archive' => false,

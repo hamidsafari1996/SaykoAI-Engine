@@ -47,6 +47,12 @@ class Bootstrap
      */
     public static function init(): void
     {
+        $helpers = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/admin/helpers.php';
+
+        if (file_exists($helpers)) {
+            require_once $helpers;
+        }
+
         // Load translations.
         self::init_i18n();
 

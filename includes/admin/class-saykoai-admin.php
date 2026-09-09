@@ -22,6 +22,7 @@ class SaykoAI_Admin {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 0 );
 		add_action( 'admin_head', array( $this, 'admin_menu_icon_styles' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_theme_installer_scripts' ) );
 		add_action( 'wp_ajax_saykoai_toggle_option', array( $this, 'ajax_toggle_option' ) );
 	}
 
@@ -90,6 +91,12 @@ class SaykoAI_Admin {
 	public function admin_enqueue_scripts( $hook ) {
 		// Only load styles and scripts on the SaykoAI dashboard page
 		if ( 'toplevel_page_saykoai-dashboard' !== $hook && 'saykoai-dashboard_page_saykoai-dashboard' !== $hook ) {
+			return;
+		}
+
+		if ( ! SaykoAI_Theme_Installer::should_show_companion_features() ) {
+			wp_enqueue_style( 'common' );
+			wp_enqueue_style( 'saykoai-admin', saykoai_companion_admin_url( 'css/admin-min.css' ), array( 'common' ), SAYKOAI_COMPANION_VERSION );
 			return;
 		}
 
@@ -230,6 +237,19 @@ class SaykoAI_Admin {
 	}
 
 	/**
+	 * Enqueue theme installer assets when the SaykoAI theme is missing.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_theme_installer_scripts( $hook ) {
+		if ( ! class_exists( 'SaykoAI_Theme_Installer' ) ) {
+			return;
+		}
+
+		SaykoAI_Theme_Installer::enqueue_scripts( $hook );
+	}
+
+	/**
 	 * Plugins always shown in the starter sites import wizard.
 	 *
 	 * @return string[]
@@ -355,8 +375,9 @@ class SaykoAI_Admin {
 	 * Render admin page
 	 */
 	public function admin_page() {
-		$current_tab = $this->get_current_tab();
-		$tabs = $this->get_tabs();
+		$theme_installed = SaykoAI_Theme_Installer::should_show_companion_features();
+		$current_tab     = $this->get_current_tab();
+		$tabs            = $this->get_tabs();
 		?>
 		<div class="wrap">
 			<!-- Header Section with Logo and Description - Above all tabs -->
@@ -400,11 +421,12 @@ class SaykoAI_Admin {
 				</div>
 			</div>
 
+			<?php if ( $theme_installed ) : ?>
 			<!-- Clean Blocksy-style Navigation -->
 			<div class="bg-gray-100 border-y-[.5px] border-stone-300 -mx-5">
 				<div class="max-w-6xl mx-auto px-6 border-x-[.5px] border-stone-300">
 					<nav class="flex justify-center" aria-label="Tabs">
-						<?php foreach ( $tabs as $tab_key => $tab_name ) : 
+						<?php foreach ( $tabs as $tab_key => $tab_name ) :
 							$active_class = $current_tab === $tab_key ? 'border-blue-500 text-black' : 'text-gray-500 hover:text-gray-700 hover:border-gray-300';
 						?>
 							<a href="<?php echo esc_url( $this->get_tab_url( $tab_key ) ); ?>"
@@ -416,10 +438,17 @@ class SaykoAI_Admin {
 					</nav>
 				</div>
 			</div>
+			<?php endif; ?>
 
 			<!-- Tab Content -->
 			<div class="tab-content bg-gray-100 -mx-5 px-5 h-full">
-				<?php $this->render_tab_content( $current_tab ); ?>
+				<?php
+				if ( $theme_installed ) {
+					$this->render_tab_content( $current_tab );
+				} else {
+					SaykoAI_Theme_Installer::render_install_box();
+				}
+				?>
 			</div>
 		</div>
 		<?php

@@ -16,6 +16,7 @@ new SaykoAI_Custom_Fonts();
 
 if ( is_admin() ) {
 	require_once saykoai_companion_admin_path( 'class-saykoai-useful-plugins.php' );
+	require_once saykoai_companion_admin_path( 'class-saykoai-theme-installer.php' );
 	require_once saykoai_companion_admin_path( 'class-saykoai-admin.php' );
 	require_once saykoai_companion_admin_path( 'class-saykoai-plugin-installer.php' );
 	require_once saykoai_companion_admin_path( 'starter-sites/class-starter-sites.php' );
