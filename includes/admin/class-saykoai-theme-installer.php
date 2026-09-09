@@ -32,16 +32,7 @@ class SaykoAI_Theme_Installer {
 	 * @return bool
 	 */
 	public static function should_show_companion_features() {
-		return saykoai_companion_is_theme_installed();
-	}
-
-	/**
-	 * Whether the SaykoAI theme is active.
-	 *
-	 * @return bool
-	 */
-	public function is_theme_active() {
-		return saykoai_companion_theme_slug() === get_template();
+		return saykoai_companion_is_theme_ready();
 	}
 
 	/**
@@ -118,10 +109,14 @@ class SaykoAI_Theme_Installer {
 	 */
 	public static function render_install_box() {
 		$is_installed = saykoai_companion_is_theme_installed();
-		$action_text  = $is_installed
+		$needs_activation = $is_installed && ! saykoai_companion_is_theme_active();
+		$box_title = $needs_activation
+			? __( 'Action Required — Activate SaykoAI Theme', 'saykoai-companion' )
+			: __( 'Action Required — Install SaykoAI Theme', 'saykoai-companion' );
+		$action_text  = $needs_activation
 			? __( 'Activate SaykoAI Theme', 'saykoai-companion' )
 			: __( 'Install SaykoAI Theme', 'saykoai-companion' );
-		$action_class = $is_installed ? 'saykoai-activate-theme' : 'saykoai-install-theme';
+		$action_class = $needs_activation ? 'saykoai-activate-theme' : 'saykoai-install-theme';
 		$logo_url     = saykoai_companion_admin_url( 'images/saykologo.svg' );
 		?>
 		<div class="max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300">
@@ -131,20 +126,34 @@ class SaykoAI_Theme_Installer {
 						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'SaykoAI', 'saykoai-companion' ); ?>" />
 					</div>
 					<div class="saykoai-notice-text">
-						<h3 class="saykoai-notice-title"><?php esc_html_e( 'Action Required — Install SaykoAI Theme', 'saykoai-companion' ); ?></h3>
+						<h3 class="saykoai-notice-title"><?php echo esc_html( $box_title ); ?></h3>
 						<p class="saykoai-notice-description">
 							<?php esc_html_e( 'SaykoAI Companion is the companion plugin for the SaykoAI theme.', 'saykoai-companion' ); ?>
 							<br>
 							<?php esc_html_e( 'This plugin adds features such as demo import, a page builder system, and customization for all parts of the website to the theme.', 'saykoai-companion' ); ?>
 						</p>
+						<?php if ( $needs_activation ) : ?>
+							<p class="saykoai-notice-description">
+								<?php esc_html_e( 'The SaykoAI theme is installed but not active. Activate the SaykoAI theme to use the companion dashboard and template settings.', 'saykoai-companion' ); ?>
+							</p>
+						<?php endif; ?>
 						<?php if ( current_user_can( 'install_themes' ) || current_user_can( 'switch_themes' ) ) : ?>
 							<div class="saykoai-notice-actions">
-								<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
-									<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-									<span class="button-spinner">
-										<span class="spinner is-active saykoai-notice-spinner"></span>
-									</span>
-								</button>
+								<?php if ( $needs_activation ) : ?>
+									<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="activate">
+										<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+										<span class="button-spinner">
+											<span class="spinner is-active saykoai-notice-spinner"></span>
+										</span>
+									</button>
+								<?php elseif ( ! $is_installed && current_user_can( 'install_themes' ) ) : ?>
+									<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
+										<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+										<span class="button-spinner">
+											<span class="spinner is-active saykoai-notice-spinner"></span>
+										</span>
+									</button>
+								<?php endif; ?>
 							</div>
 						<?php endif; ?>
 					</div>
@@ -207,7 +216,7 @@ class SaykoAI_Theme_Installer {
 			wp_send_json_error( array( 'message' => __( 'Theme is not installed.', 'saykoai-companion' ) ), 404 );
 		}
 
-		if ( $this->is_theme_active() ) {
+		if ( saykoai_companion_is_theme_active() ) {
 			wp_send_json_success(
 				array(
 					'message'  => __( 'Theme is already active.', 'saykoai-companion' ),
@@ -218,7 +227,7 @@ class SaykoAI_Theme_Installer {
 
 		switch_theme( saykoai_companion_theme_slug() );
 
-		if ( ! $this->is_theme_active() ) {
+		if ( ! saykoai_companion_is_theme_active() ) {
 			wp_send_json_error( array( 'message' => __( 'Failed to activate the theme. Please try again.', 'saykoai-companion' ) ), 500 );
 		}
 

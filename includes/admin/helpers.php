@@ -69,3 +69,21 @@ function saykoai_companion_is_theme_installed() {
 
 	return $theme->exists();
 }
+
+/**
+ * Whether the SaykoAI theme is the active parent theme.
+ *
+ * @return bool
+ */
+function saykoai_companion_is_theme_active() {
+	return saykoai_companion_theme_slug() === get_template();
+}
+
+/**
+ * Whether SaykoAI Companion theme-dependent features should be available.
+ *
+ * @return bool
+ */
+function saykoai_companion_is_theme_ready() {
+	return saykoai_companion_is_theme_installed() && saykoai_companion_is_theme_active();
+}

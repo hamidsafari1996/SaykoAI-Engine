@@ -21,7 +21,7 @@ class TemplatePostType
      */
     public function register(): void
     {
-        $show_ui = saykoai_companion_is_theme_installed();
+        $show_ui = saykoai_companion_is_theme_ready();
 
         register_post_type(
             self::POST_TYPE,
