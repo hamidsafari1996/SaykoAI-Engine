@@ -138,10 +138,11 @@ class SaykoAI_Admin {
 					'ajax_url' => admin_url( 'admin-ajax.php' ),
 					'nonce'    => wp_create_nonce( SaykoAI_Useful_Plugins::NONCE_ACTION ),
 					'i18n'     => array(
-						'installing'   => __( 'Installing…', 'saykoai-companion' ),
-						'activating'   => __( 'Activating…', 'saykoai-companion' ),
-						'deactivating' => __( 'Deactivating…', 'saykoai-companion' ),
+						'installing'    => __( 'Installing…', 'saykoai-companion' ),
+						'activating'    => __( 'Activating…', 'saykoai-companion' ),
+						'deactivating'  => __( 'Deactivating…', 'saykoai-companion' ),
 						'generic_error' => __( 'Something went wrong. Please try again.', 'saykoai-companion' ),
+						'coming_soon'   => __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai-companion' ),
 					),
 				)
 			);

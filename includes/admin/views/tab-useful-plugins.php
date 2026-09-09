@@ -49,6 +49,10 @@ $blocks_upgrade_url = $blocks_available ? 'https://saykoai.site/#Pricing' : '';
 					>
 						<?php esc_html_e( 'Unlock', 'saykoai-companion' ); ?>
 					</button>
+				<?php elseif ( 'coming_soon' === $plugin['action'] ) : ?>
+					<p class="saykoai-notice-coming-soon text-sm text-gray-600 m-0">
+						<?php echo esc_html( ! empty( $plugin['coming_soon_message'] ) ? $plugin['coming_soon_message'] : SaykoAI_Useful_Plugins::get_org_unavailable_message() ); ?>
+					</p>
 				<?php elseif ( ! empty( $plugin['manageable'] ) ) : ?>
 					<button
 						type="button"

@@ -24,7 +24,6 @@ class SaykoAI_Useful_Plugins {
 	public static function get_hosted_plugin_slugs() {
 		return array(
 			'saykoai-blocks',
-			'saykoai-companion',
 		);
 	}
 
@@ -47,7 +46,52 @@ class SaykoAI_Useful_Plugins {
 			'stackable-ultimate-gutenberg-blocks',
 			'greenshift-animation-and-page-builder-blocks',
 			'fluentform',
+			'saykoai-companion',
 		);
+	}
+
+	/**
+	 * Friendly message when a plugin is not yet on WordPress.org.
+	 *
+	 * @return string
+	 */
+	public static function get_org_unavailable_message() {
+		return __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai-companion' );
+	}
+
+	/**
+	 * Whether a plugin slug is listed on WordPress.org with a download link.
+	 *
+	 * @param string $slug Plugin slug.
+	 * @return bool
+	 */
+	public static function is_wordpress_org_available( $slug ) {
+		if ( ! function_exists( 'plugins_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		}
+
+		$api = plugins_api(
+			'plugin_information',
+			array(
+				'slug'   => $slug,
+				'fields' => array(
+					'short_description' => false,
+					'sections'          => false,
+					'requires'            => false,
+					'rating'            => false,
+					'ratings'           => false,
+					'downloaded'        => false,
+					'last_updated'      => false,
+					'added'             => false,
+					'tags'              => false,
+					'compatibility'     => false,
+					'homepage'          => false,
+					'donate_link'       => false,
+				),
+			)
+		);
+
+		return ! is_wp_error( $api ) && ! empty( $api->download_link );
 	}
 
 	/**
@@ -69,19 +113,29 @@ class SaykoAI_Useful_Plugins {
 				'name'        => __( 'Fluent Forms', 'saykoai-companion' ),
 				'description' => __( 'Build powerful contact and lead capture forms with a drag-and-drop builder, conditional logic, and integrations.', 'saykoai-companion' ),
 			),
+			'saykoai-companion' => array(
+				'name'        => __( 'SaykoAI Companion', 'saykoai-companion' ),
+				'description' => __( 'Advanced template engine and chat system with custom post types, AJAX handling, and AI integration for WordPress.', 'saykoai-companion' ),
+			),
 		);
 
 		$plugins = array();
 
 		foreach ( $repo_plugins as $slug => $plugin ) {
-			$status = self::get_plugin_status( $slug );
+			$status        = self::get_plugin_status( $slug );
+			$org_available = ( 'not_installed' !== $status ) || self::is_wordpress_org_available( $slug );
+			$action        = ( 'not_installed' === $status && ! $org_available )
+				? 'coming_soon'
+				: self::get_action_for_status( $status );
 
 			$plugins[ $slug ] = array_merge(
 				$plugin,
 				array(
-					'manageable' => true,
-					'status'     => $status,
-					'action'     => self::get_action_for_status( $status ),
+					'manageable'          => true,
+					'status'              => $status,
+					'action'              => $action,
+					'org_available'       => $org_available,
+					'coming_soon_message' => self::get_org_unavailable_message(),
 				)
 			);
 		}
@@ -90,10 +144,6 @@ class SaykoAI_Useful_Plugins {
 			'saykoai-blocks' => array(
 				'name'        => __( 'SaykoAI Blocks', 'saykoai-companion' ),
 				'description' => __( 'Gutenberg blocks for AI chat, prompts, and dynamic layouts that extend the SaykoAI experience in the block editor.', 'saykoai-companion' ),
-			),
-			'saykoai-companion' => array(
-				'name'        => __( 'SaykoAI Companion', 'saykoai-companion' ),
-				'description' => __( 'Advanced template engine and chat system with custom post types, AJAX handling, and AI integration for WordPress.', 'saykoai-companion' ),
 			),
 		);
 
@@ -159,7 +209,13 @@ class SaykoAI_Useful_Plugins {
 		}
 
 		if ( is_wp_error( $result ) ) {
-			wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );
+			$error_data = array( 'message' => $result->get_error_message() );
+
+			if ( 'plugin_not_found' === $result->get_error_code() ) {
+				$error_data['coming_soon'] = true;
+			}
+
+			wp_send_json_error( $error_data, 500 );
 		}
 
 		wp_send_json_success( self::build_plugin_state_response( $slug ) );
@@ -366,11 +422,7 @@ class SaykoAI_Useful_Plugins {
 		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
 			return new WP_Error(
 				'plugin_not_found',
-				sprintf(
-					/* translators: %s: plugin slug */
-					__( 'Plugin "%s" is not available from the WordPress.org repository.', 'saykoai-companion' ),
-					$slug
-				)
+				self::get_org_unavailable_message()
 			);
 		}
 

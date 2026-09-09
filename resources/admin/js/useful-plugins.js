@@ -94,12 +94,12 @@
 		requestPluginAction(slug, action)
 			.done(function (response) {
 				if (!response.success || !response.data) {
-					showError(
-						$card,
-						response.data && response.data.message
+					var message = response.data && response.data.coming_soon
+						? getI18n('coming_soon', 'This feature will soon be available through the official WordPress.org repository.')
+						: (response.data && response.data.message
 							? response.data.message
-							: getI18n('generic_error', 'Something went wrong. Please try again.')
-					);
+							: getI18n('generic_error', 'Something went wrong. Please try again.'));
+					showError($card, message);
 					updateButton($button, action, originalLabel);
 					return;
 				}
