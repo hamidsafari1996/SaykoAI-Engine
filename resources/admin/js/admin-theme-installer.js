@@ -53,15 +53,12 @@
 						showSuccess($button, $buttonText, $buttonSpinner, saykoaiThemeInstaller.i18n.success);
 						reloadDashboard();
 					} else {
-						showError(
-							$button,
-							$buttonText,
-							$buttonSpinner,
-							originalText,
-							response.data && response.data.message
+						var message = response.data && response.data.coming_soon
+							? saykoaiThemeInstaller.i18n.coming_soon
+							: (response.data && response.data.message
 								? response.data.message
-								: saykoaiThemeInstaller.i18n.error_install
-						);
+								: saykoaiThemeInstaller.i18n.error_install);
+						showError($button, $buttonText, $buttonSpinner, originalText, message);
 					}
 				},
 				error: function() {

@@ -19,7 +19,8 @@ class SaykoAI_Plugin_Installer {
 	/**
 	 * Plugin slug
 	 */
-	const PLUGIN_SLUG = 'saykoai-companion/saykoai-companion.php';
+	const PLUGIN_SLUG     = 'saykoai-companion/saykoai-companion.php';
+	const ORG_PLUGIN_SLUG = 'saykoai-companion';
 
 	/**
 	 * Option name to track if notice was dismissed
@@ -57,6 +58,58 @@ class SaykoAI_Plugin_Installer {
 		update_option( self::THEME_ACTIVATED_OPTION, true );
 		// Reset dismissed notice when theme is activated
 		delete_option( self::NOTICE_DISMISSED_OPTION );
+	}
+
+	/**
+	 * Friendly message when the package is not yet on WordPress.org.
+	 *
+	 * @return string
+	 */
+	public function get_org_unavailable_message() {
+		return __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai-companion' );
+	}
+
+	/**
+	 * Fetch plugin metadata from the WordPress.org plugin directory.
+	 *
+	 * @return object|WP_Error
+	 */
+	private function get_org_plugin_api_info() {
+		if ( ! function_exists( 'plugins_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		}
+
+		return plugins_api(
+			'plugin_information',
+			array(
+				'slug'   => self::ORG_PLUGIN_SLUG,
+				'fields' => array(
+					'short_description' => false,
+					'sections'          => false,
+					'requires'          => false,
+					'rating'            => false,
+					'ratings'           => false,
+					'downloaded'        => false,
+					'last_updated'      => false,
+					'added'             => false,
+					'tags'              => false,
+					'compatibility'     => false,
+					'homepage'          => false,
+					'donate_link'       => false,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Whether SaykoAI Companion is listed on WordPress.org with a download link.
+	 *
+	 * @return bool
+	 */
+	public function is_wordpress_org_available() {
+		$api = $this->get_org_plugin_api_info();
+
+		return ! is_wp_error( $api ) && ! empty( $api->download_link );
 	}
 
 	/**
@@ -108,9 +161,10 @@ class SaykoAI_Plugin_Installer {
 			return;
 		}
 
-		$is_installed = $this->is_plugin_installed();
-		$action_text = $is_installed ? __( 'Activate SaykoAI Companion', 'saykoai-companion' ) : __( 'Install & Activate SaykoAI Companion', 'saykoai-companion' );
-		$action_class = $is_installed ? 'saykoai-activate-engine' : 'saykoai-install-engine';
+		$is_installed  = $this->is_plugin_installed();
+		$org_available = $this->is_wordpress_org_available();
+		$action_text   = $is_installed ? __( 'Activate SaykoAI Companion', 'saykoai-companion' ) : __( 'Install & Activate SaykoAI Companion', 'saykoai-companion' );
+		$action_class  = $is_installed ? 'saykoai-activate-engine' : 'saykoai-install-engine';
 		$logo_url = saykoai_companion_admin_url( 'images/saykologo.svg' );
 		?>
 		<div class="notice notice-info is-dismissible saykoai-companion-notice" id="saykoai-companion-notice">
@@ -125,12 +179,23 @@ class SaykoAI_Plugin_Installer {
 						<?php esc_html_e( 'This way you will have access to custom extensions, demo templates and many other awesome features.', 'saykoai-companion' ); ?>
 					</p>
 					<div class="saykoai-notice-actions">
-						<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="<?php echo esc_attr( $is_installed ? 'activate' : 'install' ); ?>">
-							<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
-							<span class="button-spinner">
-								<span class="spinner is-active saykoai-notice-spinner"></span>
-							</span>
-						</button>
+						<?php if ( $is_installed ) : ?>
+							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="activate">
+								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+								<span class="button-spinner">
+									<span class="spinner is-active saykoai-notice-spinner"></span>
+								</span>
+							</button>
+						<?php elseif ( $org_available && current_user_can( 'install_plugins' ) ) : ?>
+							<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
+								<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
+								<span class="button-spinner">
+									<span class="spinner is-active saykoai-notice-spinner"></span>
+								</span>
+							</button>
+						<?php else : ?>
+							<p class="saykoai-notice-coming-soon"><?php echo esc_html( $this->get_org_unavailable_message() ); ?></p>
+						<?php endif; ?>
 						<a href="#" class="saykoai-notice-link"><?php esc_html_e( 'Why you need SaykoAI Companion?', 'saykoai-companion' ); ?></a>
 					</div>
 				</div>
@@ -187,6 +252,7 @@ class SaykoAI_Plugin_Installer {
 					'error'        => __( 'An error occurred. Please try again.', 'saykoai-companion' ),
 					'error_install' => __( 'Failed to install plugin. Please try again.', 'saykoai-companion' ),
 					'error_activate' => __( 'Failed to activate plugin. Please try again.', 'saykoai-companion' ),
+					'coming_soon'    => $this->get_org_unavailable_message(),
 				),
 			)
 		);
@@ -220,42 +286,23 @@ class SaykoAI_Plugin_Installer {
 			wp_send_json_success( array( 'message' => __( 'Plugin found locally.', 'saykoai-companion' ), 'installed' => true ) );
 		}
 
-		// If plugin doesn't exist locally, try to get it from WordPress.org
 		if ( ! function_exists( 'request_filesystem_credentials' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
-		if ( ! function_exists( 'install_plugin' ) ) {
+		if ( ! class_exists( 'Plugin_Upgrader' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 		}
 
-		// Get plugin information from WordPress.org
-		$api = plugins_api(
-			'plugin_information',
-			array(
-				'slug'   => 'saykoai-companion',
-				'fields' => array(
-					'short_description' => false,
-					'sections'          => false,
-					'requires'          => false,
-					'rating'            => false,
-					'ratings'           => false,
-					'downloaded'        => false,
-					'last_updated'      => false,
-					'added'             => false,
-					'tags'              => false,
-					'compatibility'     => false,
-					'homepage'          => false,
-					'donate_link'       => false,
-				),
-			)
-		);
+		$api = $this->get_org_plugin_api_info();
 
-		if ( is_wp_error( $api ) || ! isset( $api->download_link ) ) {
-			// Plugin is not available in WordPress.org
-			wp_send_json_error( array( 
-				'message' => __( 'The SaykoAI Companion plugin is not available for automatic installation. Please install it manually from the plugins directory.', 'saykoai-companion' ) 
-			), 404 );
+		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
+			wp_send_json_error(
+				array(
+					'message'     => $this->get_org_unavailable_message(),
+					'coming_soon' => true,
+				),
+				404
+			);
 		}
 
 		// Install plugin from WordPress.org

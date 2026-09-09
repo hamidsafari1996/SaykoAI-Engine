@@ -36,27 +36,52 @@ class SaykoAI_Theme_Installer {
 	}
 
 	/**
-	 * Resolve a download URL for the SaykoAI theme package.
+	 * Friendly message when the theme is not yet on WordPress.org.
 	 *
 	 * @return string
 	 */
-	public function get_download_url() {
-		$slug = saykoai_companion_theme_slug();
-		$url  = '';
+	public function get_org_unavailable_message() {
+		return __( 'This feature will soon be available through the official WordPress.org repository.', 'saykoai-companion' );
+	}
 
-		if ( class_exists( 'SaykoAI_Starter_API' ) ) {
-			$url = SaykoAI_Starter_API::get_rest_url( SaykoAI_Starter_API::get_api_url(), 'themes/' . $slug );
-		} else {
-			$url = 'https://saykoai.site/demo/wp-json/demo-transfer/v1/themes/' . $slug;
+	/**
+	 * Fetch theme metadata from the WordPress.org theme directory.
+	 *
+	 * @return object|WP_Error
+	 */
+	private function get_org_theme_api_info() {
+		if ( ! function_exists( 'themes_api' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/theme-install.php';
 		}
 
-		/**
-		 * Filter the SaykoAI theme download URL.
-		 *
-		 * @param string $url  Resolved download URL.
-		 * @param string $slug Theme stylesheet slug.
-		 */
-		return apply_filters( 'saykoai_theme_download_url', $url, $slug );
+		return themes_api(
+			'theme_information',
+			array(
+				'slug'   => saykoai_companion_theme_slug(),
+				'fields' => array(
+					'description'  => false,
+					'sections'     => false,
+					'rating'       => false,
+					'ratings'      => false,
+					'downloaded'   => false,
+					'downloadlink' => true,
+					'last_updated' => false,
+					'tags'         => false,
+					'homepage'     => false,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Whether the SaykoAI theme is listed on WordPress.org with a download link.
+	 *
+	 * @return bool
+	 */
+	public function is_wordpress_org_available() {
+		$api = $this->get_org_theme_api_info();
+
+		return ! is_wp_error( $api ) && ! empty( $api->download_link );
 	}
 
 	/**
@@ -85,6 +110,8 @@ class SaykoAI_Theme_Installer {
 			\SaykoAI\Companion\Support\I18n::setScriptTranslations( 'saykoai-theme-installer' );
 		}
 
+		$installer = new self();
+
 		wp_localize_script(
 			'saykoai-theme-installer',
 			'saykoaiThemeInstaller',
@@ -92,12 +119,13 @@ class SaykoAI_Theme_Installer {
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( self::NONCE_ACTION ),
 				'i18n'     => array(
-					'installing'      => __( 'Installing…', 'saykoai-companion' ),
-					'activating'      => __( 'Activating…', 'saykoai-companion' ),
-					'success'         => __( 'SaykoAI theme is ready!', 'saykoai-companion' ),
-					'error'           => __( 'Something went wrong. Please try again.', 'saykoai-companion' ),
-					'error_install'   => __( 'Failed to install the theme. Please try again.', 'saykoai-companion' ),
-					'error_activate'  => __( 'Failed to activate the theme. Please try again.', 'saykoai-companion' ),
+					'installing'     => __( 'Installing…', 'saykoai-companion' ),
+					'activating'     => __( 'Activating…', 'saykoai-companion' ),
+					'success'        => __( 'SaykoAI theme is ready!', 'saykoai-companion' ),
+					'error'          => __( 'Something went wrong. Please try again.', 'saykoai-companion' ),
+					'error_install'  => __( 'Failed to install the theme. Please try again.', 'saykoai-companion' ),
+					'error_activate' => __( 'Failed to activate the theme. Please try again.', 'saykoai-companion' ),
+					'coming_soon'    => $installer->get_org_unavailable_message(),
 				),
 				'redirect_url' => admin_url( 'admin.php?page=saykoai-dashboard' ),
 			)
@@ -108,16 +136,18 @@ class SaykoAI_Theme_Installer {
 	 * Render the install prompt on the dashboard.
 	 */
 	public static function render_install_box() {
-		$is_installed = saykoai_companion_is_theme_installed();
+		$installer        = new self();
+		$is_installed     = saykoai_companion_is_theme_installed();
 		$needs_activation = $is_installed && ! saykoai_companion_is_theme_active();
-		$box_title = $needs_activation
+		$org_available    = $installer->is_wordpress_org_available();
+		$box_title        = $needs_activation
 			? __( 'Action Required — Activate SaykoAI Theme', 'saykoai-companion' )
 			: __( 'Action Required — Install SaykoAI Theme', 'saykoai-companion' );
-		$action_text  = $needs_activation
+		$action_text      = $needs_activation
 			? __( 'Activate SaykoAI Theme', 'saykoai-companion' )
 			: __( 'Install SaykoAI Theme', 'saykoai-companion' );
-		$action_class = $needs_activation ? 'saykoai-activate-theme' : 'saykoai-install-theme';
-		$logo_url     = saykoai_companion_admin_url( 'images/saykologo.svg' );
+		$action_class     = $needs_activation ? 'saykoai-activate-theme' : 'saykoai-install-theme';
+		$logo_url         = saykoai_companion_admin_url( 'images/saykologo.svg' );
 		?>
 		<div class="max-w-6xl mx-auto py-8 px-6 border-x-[.5px] border-stone-300">
 			<div class="saykoai-companion-notice saykoai-companion-installer saykoai-admin-card" id="saykoai-theme-installer">
@@ -146,13 +176,15 @@ class SaykoAI_Theme_Installer {
 											<span class="spinner is-active saykoai-notice-spinner"></span>
 										</span>
 									</button>
-								<?php elseif ( ! $is_installed && current_user_can( 'install_themes' ) ) : ?>
+								<?php elseif ( ! $is_installed && $org_available && current_user_can( 'install_themes' ) ) : ?>
 									<button type="button" class="button button-primary saykoai-notice-button <?php echo esc_attr( $action_class ); ?>" data-action="install">
 										<span class="button-text"><?php echo esc_html( $action_text ); ?></span>
 										<span class="button-spinner">
 											<span class="spinner is-active saykoai-notice-spinner"></span>
 										</span>
 									</button>
+								<?php elseif ( ! $is_installed ) : ?>
+									<p class="saykoai-notice-coming-soon"><?php echo esc_html( $installer->get_org_unavailable_message() ); ?></p>
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
@@ -219,7 +251,7 @@ class SaykoAI_Theme_Installer {
 		if ( saykoai_companion_is_theme_active() ) {
 			wp_send_json_success(
 				array(
-					'message'  => __( 'Theme is already active.', 'saykoai-companion' ),
+					'message'   => __( 'Theme is already active.', 'saykoai-companion' ),
 					'activated' => true,
 				)
 			);
@@ -240,7 +272,7 @@ class SaykoAI_Theme_Installer {
 	}
 
 	/**
-	 * Install the SaykoAI theme from the hosted package.
+	 * Install the SaykoAI theme from the WordPress.org directory.
 	 *
 	 * @return true|WP_Error
 	 */
@@ -253,18 +285,18 @@ class SaykoAI_Theme_Installer {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		}
 
-		$download_url = $this->get_download_url();
+		$api = $this->get_org_theme_api_info();
 
-		if ( ! $download_url ) {
+		if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
 			return new WP_Error(
-				'theme_download_unavailable',
-				__( 'The SaykoAI theme download is not available. Please upload the theme manually from Appearance → Themes.', 'saykoai-companion' )
+				'theme_org_unavailable',
+				$this->get_org_unavailable_message()
 			);
 		}
 
 		$skin     = new WP_Ajax_Upgrader_Skin();
 		$upgrader = new Theme_Upgrader( $skin );
-		$result   = $upgrader->install( $download_url );
+		$result   = $upgrader->install( $api->download_link );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -279,7 +311,7 @@ class SaykoAI_Theme_Installer {
 
 			return new WP_Error(
 				'theme_install_failed',
-				__( 'Theme installation failed. Please upload the theme manually from Appearance → Themes.', 'saykoai-companion' )
+				__( 'Theme installation failed. Please try again later.', 'saykoai-companion' )
 			);
 		}
 
