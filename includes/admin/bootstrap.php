@@ -17,9 +17,9 @@ require_once saykoai_companion_admin_path( 'class-saykoai-custom-fonts.php' );
 
 new SaykoAI_Custom_Fonts();
 
-$load_admin_modules = is_admin() || ( defined( 'WP_PHPUNIT' ) && WP_PHPUNIT );
+$saykoai_companion_load_admin_modules = is_admin() || ( defined( 'WP_PHPUNIT' ) && WP_PHPUNIT );
 
-if ( $load_admin_modules ) {
+if ( $saykoai_companion_load_admin_modules ) {
 	require_once saykoai_companion_admin_path( 'class-saykoai-useful-plugins.php' );
 	require_once saykoai_companion_admin_path( 'class-saykoai-theme-installer.php' );
 	require_once saykoai_companion_admin_path( 'class-saykoai-admin.php' );

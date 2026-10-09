@@ -226,7 +226,8 @@ class SaykoAI_Starter_Content_Eraser {
 					'post_status'      => 'any',
 					'posts_per_page'   => -1,
 					'fields'           => 'ids',
-					'suppress_filters' => true,
+					// Bulk delete must not be altered by front-end query filters.
+					'suppress_filters' => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 				)
 			);
 
@@ -241,7 +242,8 @@ class SaykoAI_Starter_Content_Eraser {
 				'post_status'      => 'inherit',
 				'posts_per_page'   => -1,
 				'fields'           => 'ids',
-				'suppress_filters' => true,
+				// Include all revisions regardless of third-party query filters.
+				'suppress_filters' => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 			)
 		);
 
@@ -263,12 +265,12 @@ class SaykoAI_Starter_Content_Eraser {
 		}
 
 		$first_post_content = "<!-- wp:paragraph -->\n<p>"
-			. __( 'Welcome to WordPress. This is your first post. Edit or delete it, then start writing!' )
+			. __( 'Welcome to WordPress. This is your first post. Edit or delete it, then start writing!', 'saykoai-companion' )
 			. "</p>\n<!-- /wp:paragraph -->";
 
 		$hello_post_id = wp_insert_post(
 			array(
-				'post_title'     => __( 'Hello world!' ),
+				'post_title'     => __( 'Hello world!', 'saykoai-companion' ),
 				'post_name'      => sanitize_title( _x( 'hello-world', 'Default post slug', 'default' ) ),
 				'post_content'   => $first_post_content,
 				'post_status'    => 'publish',
@@ -283,17 +285,18 @@ class SaykoAI_Starter_Content_Eraser {
 			wp_insert_comment(
 				array(
 					'comment_post_ID'      => $hello_post_id,
-					'comment_author'       => __( 'A WordPress Commenter' ),
+					'comment_author'       => __( 'A WordPress Commenter', 'saykoai-companion' ),
 					'comment_author_email' => 'wapuu@wordpress.example',
-					'comment_author_url'   => esc_url( __( 'https://wordpress.org/' ) ),
+					'comment_author_url'   => esc_url( __( 'https://wordpress.org/', 'saykoai-companion' ) ),
 					'comment_content'      => sprintf(
 						/* translators: %s: Gravatar URL. */
 						__(
 							'Hi, this is a comment.
 To get started with moderating, editing, and deleting comments, please visit the Comments screen in the dashboard.
-Commenter avatars come from <a href="%s">Gravatar</a>.'
+Commenter avatars come from <a href="%s">Gravatar</a>.',
+							'saykoai-companion'
 						),
-						esc_url( __( 'https://gravatar.com/' ) )
+						esc_url( __( 'https://gravatar.com/', 'saykoai-companion' ) )
 					),
 					'comment_type'         => 'comment',
 					'comment_approved'     => 1,
@@ -302,29 +305,29 @@ Commenter avatars come from <a href="%s">Gravatar</a>.'
 		}
 
 		$first_page = "<!-- wp:paragraph -->\n<p>";
-		$first_page .= __( "This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:" );
+		$first_page .= __( "This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:", 'saykoai-companion' );
 		$first_page .= "</p>\n<!-- /wp:paragraph -->\n\n";
 		$first_page .= "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\">\n<!-- wp:paragraph -->\n<p>";
-		$first_page .= __( "Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin' caught in the rain.)" );
+		$first_page .= __( "Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin' caught in the rain.)", 'saykoai-companion' );
 		$first_page .= "</p>\n<!-- /wp:paragraph -->\n</blockquote>\n<!-- /wp:quote -->\n\n";
 		$first_page .= "<!-- wp:paragraph -->\n<p>";
-		$first_page .= __( '...or something like this:' );
+		$first_page .= __( '...or something like this:', 'saykoai-companion' );
 		$first_page .= "</p>\n<!-- /wp:paragraph -->\n\n";
 		$first_page .= "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\">\n<!-- wp:paragraph -->\n<p>";
-		$first_page .= __( 'The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.' );
+		$first_page .= __( 'The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.', 'saykoai-companion' );
 		$first_page .= "</p>\n<!-- /wp:paragraph -->\n</blockquote>\n<!-- /wp:quote -->\n\n";
 		$first_page .= "<!-- wp:paragraph -->\n<p>";
 		$first_page .= sprintf(
 			/* translators: %s: Site admin URL. */
-			__( 'As a new WordPress user, you should go to <a href="%s">your dashboard</a> to delete this page and create new pages for your content. Have fun!' ),
+			__( 'As a new WordPress user, you should go to <a href="%s">your dashboard</a> to delete this page and create new pages for your content. Have fun!', 'saykoai-companion' ),
 			admin_url()
 		);
 		$first_page .= "</p>\n<!-- /wp:paragraph -->";
 
 		$sample_page_id = wp_insert_post(
 			array(
-				'post_title'     => __( 'Sample Page' ),
-				'post_name'      => __( 'sample-page' ),
+				'post_title'     => __( 'Sample Page', 'saykoai-companion' ),
+				'post_name'      => __( 'sample-page', 'saykoai-companion' ),
 				'post_content'   => $first_page,
 				'post_status'    => 'publish',
 				'post_type'      => 'page',
@@ -349,8 +352,8 @@ Commenter avatars come from <a href="%s">Gravatar</a>.'
 
 			$privacy_page_id = wp_insert_post(
 				array(
-					'post_title'     => __( 'Privacy Policy' ),
-					'post_name'      => __( 'privacy-policy' ),
+					'post_title'     => __( 'Privacy Policy', 'saykoai-companion' ),
+					'post_name'      => __( 'privacy-policy', 'saykoai-companion' ),
 					'post_content'   => $privacy_policy_content,
 					'post_status'    => 'draft',
 					'post_type'      => 'page',
