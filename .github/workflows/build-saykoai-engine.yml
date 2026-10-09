@@ -4,7 +4,8 @@
 # (page=saykoai-dashboard), including starter sites, custom fonts, and admin assets.
 # Admin CSS/JS are built from resources/ with Vite before packaging (npm ci && npm run build).
 #
-# Output: saykoai-companion-{version}.zip with folder saykoai-companion/ at the root.
+# Output: dist/saykoai-companion-{version}.zip via bin/build-zip.sh (.distignore exclusions:
+# no bin/, .gitignore, .distignore, dotfiles, tests, or *.sh; includes composer.json + vendor/).
 
 name: Build SaykoAI Companion
 
@@ -88,10 +89,6 @@ jobs:
             exit 1
           fi
 
-      - name: Install Composer dependencies (production)
-        if: hashFiles('composer.json') != ''
-        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader --prefer-dist
-
       - name: Generate translation template
         run: |
           curl -sL -o wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
@@ -141,53 +138,20 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Build version: $VERSION"
 
-      - name: Assemble ThemeForest-ready package
+      - name: Build release ZIP
+        id: zip
+        env:
+          SAYKOAI_BUILD_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          STAGING="dist/${PLUGIN_SLUG}"
-          rm -rf dist
-          mkdir -p "$STAGING"
-
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='.cursor' \
-            --exclude='.vscode' \
-            --exclude='.idea' \
-            --exclude='.DS_Store' \
-            --exclude='Thumbs.db' \
-            --exclude='node_modules' \
-            --exclude='tests' \
-            --exclude='__tests__' \
-            --exclude='*.test.php' \
-            --exclude='phpunit.xml' \
-            --exclude='phpunit.xml.dist' \
-            --exclude='composer.json' \
-            --exclude='composer.lock' \
-            --exclude='package.json' \
-            --exclude='package-lock.json' \
-            --exclude='vite.config.js' \
-            --exclude='postcss.config.cjs' \
-            --exclude='tailwind.config.cjs' \
-            --exclude='resources' \
-            --exclude='.env' \
-            --exclude='.env.*' \
-            --exclude='*.log' \
-            --exclude='dist' \
-            --exclude='*.zip' \
-            --exclude='*.tar.gz' \
-            ./ "$STAGING/"
-
-          if [ ! -f "$STAGING/saykoai-companion.php" ]; then
-            echo "::error::Main plugin file saykoai-companion.php not found in package."
+          bash bin/build-zip.sh
+          ZIP_PATH="dist/${PLUGIN_SLUG}-${SAYKOAI_BUILD_VERSION}.zip"
+          if [ ! -f "$ZIP_PATH" ]; then
+            echo "::error::Release zip was not created at $ZIP_PATH"
             exit 1
           fi
-
-          if [ ! -f "$STAGING/readme.txt" ]; then
-            echo "::warning::readme.txt is missing (recommended for ThemeForest / WordPress.org)."
-          fi
-
-          echo "Package contents:"
-          find "$STAGING" -maxdepth 3 -type f | head -40
+          echo "zip_name=${PLUGIN_SLUG}-${SAYKOAI_BUILD_VERSION}.zip" >> "$GITHUB_OUTPUT"
+          echo "zip_path=$ZIP_PATH" >> "$GITHUB_OUTPUT"
+          ls -lh "$ZIP_PATH"
 
       - name: Verify plugin structure
         run: |
@@ -225,22 +189,11 @@ jobs:
 
           exit $missing
 
-      - name: Create ZIP archive
-        id: zip
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          ZIP_NAME="${PLUGIN_SLUG}-${VERSION}.zip"
-          cd dist
-          zip -r "../$ZIP_NAME" "${PLUGIN_SLUG}" -x "*.DS_Store" -x "*__MACOSX*"
-          cd ..
-          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
-          ls -lh "$ZIP_NAME"
-
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.PLUGIN_SLUG }}-${{ steps.version.outputs.version }}
-          path: ${{ steps.zip.outputs.zip_name }}
+          path: ${{ steps.zip.outputs.zip_path }}
           if-no-files-found: error
           retention-days: 90
 
@@ -250,7 +203,7 @@ jobs:
           tag_name: v${{ steps.version.outputs.version }}
           target_commitish: ${{ github.sha }}
           name: SaykoAI Companion v${{ steps.version.outputs.version }}
-          files: ${{ steps.zip.outputs.zip_name }}
+          files: ${{ steps.zip.outputs.zip_path }}
           generate_release_notes: true
           make_latest: true
           overwrite_files: true

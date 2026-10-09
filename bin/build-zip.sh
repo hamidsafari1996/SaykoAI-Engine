@@ -13,9 +13,12 @@ DISTIGNORE="$PLUGIN_ROOT/.distignore"
 
 cd "$PLUGIN_ROOT"
 
-VERSION="$(grep -i '^[[:space:]]*\*[[:space:]]*Version:' saykoai-companion.php | head -1 | sed -E 's/^[^:]*:[[:space:]]*//;s/[[:space:]]*$//')"
+VERSION="${SAYKOAI_BUILD_VERSION:-}"
 if [ -z "$VERSION" ]; then
-	echo "Could not read Version from saykoai-companion.php" >&2
+	VERSION="$(grep -i '^[[:space:]]*\*[[:space:]]*Version:' saykoai-companion.php | head -1 | sed -E 's/^[^:]*:[[:space:]]*//;s/[[:space:]]*$//')"
+fi
+if [ -z "$VERSION" ]; then
+	echo "Could not read Version from saykoai-companion.php (or set SAYKOAI_BUILD_VERSION)." >&2
 	exit 1
 fi
 
