@@ -271,7 +271,7 @@ class SaykoAI_Starter_Content_Eraser {
 		$hello_post_id = wp_insert_post(
 			array(
 				'post_title'     => __( 'Hello world!', 'saykoai-companion' ),
-				'post_name'      => sanitize_title( _x( 'hello-world', 'Default post slug', 'default' ) ),
+				'post_name'      => sanitize_title( _x( 'hello-world', 'Default post slug', 'default' ) ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- core string
 				'post_content'   => $first_post_content,
 				'post_status'    => 'publish',
 				'post_type'      => 'post',
