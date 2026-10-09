@@ -24,6 +24,29 @@ define('SAYKOAI_COMPANION_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('SAYKOAI_COMPANION_PLUGIN_FILE', __FILE__);
 define('SAYKOAI_COMPANION_TEXT_DOMAIN', 'saykoai-companion');
 
+if (!function_exists('saykoai_companion_load_admin_helpers')) {
+    /**
+     * Load admin helper functions once (canonical path for require_once on Windows).
+     */
+    function saykoai_companion_load_admin_helpers() {
+        static $loaded = false;
+
+        if ($loaded) {
+            return;
+        }
+
+        $helpers = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/admin/helpers.php';
+
+        if (!file_exists($helpers)) {
+            return;
+        }
+
+        $resolved = realpath($helpers);
+        require_once $resolved ? $resolved : $helpers;
+        $loaded = true;
+    }
+}
+
 // Autoloader
 if (file_exists(SAYKOAI_COMPANION_PLUGIN_DIR . 'vendor/autoload.php')) {
     require_once SAYKOAI_COMPANION_PLUGIN_DIR . 'vendor/autoload.php';

@@ -23,6 +23,7 @@ $placeholder      = file_exists( $placeholder_file )
 
 $starter_btn_primary   = 'inline-flex items-center justify-center rounded-sm px-4 py-2 text-sm font-medium bg-saykoai-green text-white hover:text-white hover:bg-saykoai-dark-green transition-colors cursor-pointer border-0';
 $starter_btn_secondary = 'inline-flex items-center justify-center rounded-sm px-4 py-2 text-sm font-medium bg-white text-saykoai-dark-gray-2 border border-gray-200 hover:bg-gray-50 transition-colors cursor-pointer';
+$starter_btn_danger    = 'inline-flex items-center justify-center rounded-sm px-4 py-2 text-sm font-medium bg-red-700 text-white hover:bg-red-600 transition-colors cursor-pointer';
 $starter_checkbox      = 'flex items-start gap-2.5 p-3 border border-gray-200 rounded-md cursor-pointer';
 $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 ?>
@@ -106,6 +107,19 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 		<button type="button" class="saykoai-starter-modal-close absolute top-3 right-3 z-[2] w-8 h-8 border-0 bg-transparent text-2xl leading-none text-gray-400 hover:text-gray-700 cursor-pointer" aria-label="<?php esc_attr_e( 'Close', 'saykoai-companion' ); ?>">&times;</button>
 
 		<div class="px-8 pt-10 pb-6 overflow-y-auto text-center">
+			<div class="saykoai-starter-step hidden" data-step="modify-choice">
+				<div class="flex items-center justify-center">
+					<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="14" width="35" height="3" rx="1.5" fill="#0c7ab3"/><rect x="5" y="7" width="30" height="3" rx="1.5" fill="#3497d3"/><rect x="7.5" width="25" height="3" rx="1.5" fill="#44acdf"/><path d="M25,22.67a5,5,0,0,1-10,0H0V36a3.33,3.33,0,0,0,3.33,3.33H36.67A3.33,3.33,0,0,0,40,36V22.67Z" fill="#bdc8d7"/></svg>
+				</div>
+				<h2 class="text-[22px] font-semibold my-4 mb-2 text-gray-900"><?php esc_html_e( 'Modify Starter Site', 'saykoai-companion' ); ?></h2>
+				<p class="text-gray-500 text-sm leading-relaxed mb-6"><?php esc_html_e( 'This demo has already been imported. Remove it to restore default WordPress content and Customizer settings, or reinstall the demo with the same import options as before.', 'saykoai-companion' ); ?></p>
+				<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+					<button type="button" class="<?php echo esc_attr( $starter_btn_danger ); ?>" id="saykoai-starter-modify-delete"><?php esc_html_e( 'Remove', 'saykoai-companion' ); ?></button>
+					<button type="button" class="<?php echo esc_attr( $starter_btn_primary ); ?>" id="saykoai-starter-modify-reinstall"><?php esc_html_e( 'Reinstall', 'saykoai-companion' ); ?></button>
+				</div>
+				<p class="text-xs text-gray-400 mt-4 max-w-md mx-auto"><?php esc_html_e( 'Remove deletes all posts and pages, restores the default WordPress content, and resets Customizer settings to their defaults. Installed plugins are not changed.', 'saykoai-companion' ); ?></p>
+			</div>
+
 			<div class="saykoai-starter-step" data-step="content">
 				<div class="flex items-center justify-center">
 					<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="14" width="35" height="3" rx="1.5" fill="#0c7ab3"/><rect x="5" y="7" width="30" height="3" rx="1.5" fill="#3497d3"/><rect x="7.5" width="25" height="3" rx="1.5" fill="#44acdf"/><path d="M25,22.67a5,5,0,0,1-10,0H0V36a3.33,3.33,0,0,0,3.33,3.33H36.67A3.33,3.33,0,0,0,40,36V22.67Z" fill="#bdc8d7"/></svg>

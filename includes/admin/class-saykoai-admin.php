@@ -173,7 +173,7 @@ class SaykoAI_Admin {
 					'blocksLicensed'   => SaykoAI_Starter_License::has_valid_license(),
 					'pricing_url'      => 'https://saykoai.site/#Pricing',
 					'pluginMap'        => SaykoAI_Admin::get_starter_plugin_names(),
-					'requiredPlugins'  => SaykoAI_Admin::get_starter_required_plugins(),
+					'excludedPlugins'  => SaykoAI_Admin::get_starter_wizard_excluded_plugins(),
 					'bundledPlugins'   => SaykoAI_Admin::get_starter_bundled_plugins(),
 					'i18n'      => array(
 						'import_content'       => __( 'Import Content', 'saykoai-companion' ),
@@ -211,6 +211,8 @@ class SaykoAI_Admin {
 						'pro_purchase_title'   => __( 'This is a Pro starter site', 'saykoai-companion' ),
 						'pro_purchase_desc'    => __( 'Purchase SaykoAI Blocks to unlock this starter site and get instant access to premium demos and AI Gutenberg blocks.', 'saykoai-companion' ),
 						'pro_purchase_cta'     => __( 'Get SaykoAI Blocks', 'saykoai-companion' ),
+						'modify_delete_confirm' => __( 'This will permanently delete all posts and pages, restore the default WordPress content (Hello world!, Sample Page, etc.), and reset Customizer settings to their defaults. Plugins will not be changed. Continue?', 'saykoai-companion' ),
+						'modify_deleting'       => __( 'Resetting content and Customizer settings…', 'saykoai-companion' ),
 						'cancel'               => __( 'Cancel', 'saykoai-companion' ),
 					),
 				)
@@ -251,16 +253,49 @@ class SaykoAI_Admin {
 	}
 
 	/**
-	 * Plugins always shown in the starter sites import wizard.
+	 * Plugins that must install successfully during demo import (bundled / critical).
+	 *
+	 * SaykoAI Blocks and Companion are excluded from the wizard; users install those separately.
 	 *
 	 * @return string[]
 	 */
 	public static function get_starter_required_plugins() {
+		return apply_filters( 'saykoai_starter_required_plugins', array() );
+	}
+
+	/**
+	 * Plugins omitted from the starter sites import wizard and install step.
+	 *
+	 * @return string[]
+	 */
+	public static function get_starter_wizard_excluded_plugins() {
 		return apply_filters(
-			'saykoai_starter_required_plugins',
+			'saykoai_starter_wizard_excluded_plugins',
 			array(
 				'saykoai-blocks',
 				'saykoai-companion',
+				'saykoai-engine',
+			)
+		);
+	}
+
+	/**
+	 * Remove wizard-excluded plugins from a slug list.
+	 *
+	 * @param string[] $plugins Plugin slugs.
+	 * @return string[]
+	 */
+	public static function filter_starter_wizard_plugins( array $plugins ) {
+		$excluded = array_flip( self::get_starter_wizard_excluded_plugins() );
+
+		return array_values(
+			array_unique(
+				array_filter(
+					array_map( 'sanitize_key', $plugins ),
+					static function ( $slug ) use ( $excluded ) {
+						return $slug && ! isset( $excluded[ $slug ] );
+					}
+				)
 			)
 		);
 	}

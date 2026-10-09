@@ -197,6 +197,13 @@ class SaykoAI_Starter_Demo_Session {
 	}
 
 	/**
+	 * Clear the record of which starter demo is installed.
+	 */
+	public static function clear_current_demo() {
+		delete_option( self::OPTION_CURRENT );
+	}
+
+	/**
 	 * Get the slug of the demo that was last installed successfully.
 	 *
 	 * @return array{slug: string, name: string}

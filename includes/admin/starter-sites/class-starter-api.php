@@ -287,6 +287,7 @@ class SaykoAI_Starter_API {
 				)
 			)
 		);
+		$plugins = SaykoAI_Admin::filter_starter_wizard_plugins( $plugins );
 
 		return array(
 			'slug'        => $slug,

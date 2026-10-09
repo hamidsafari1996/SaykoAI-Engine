@@ -21,6 +21,7 @@ class SaykoAI_Starter_Import {
 			'saykoai_starter_get_plugins_status'  => array( $this, 'ajax_get_plugins_status' ),
 			'saykoai_starter_activate_plugins'    => array( 'SaykoAI_Starter_Plugins_Installer', 'handle_activate' ),
 			'saykoai_starter_erase_content'       => array( 'SaykoAI_Starter_Content_Eraser', 'handle_erase' ),
+			'saykoai_starter_reset_posts_pages'   => array( 'SaykoAI_Starter_Content_Eraser', 'handle_reset_posts_pages' ),
 			'saykoai_starter_import_options'      => array( 'SaykoAI_Starter_Options_Installer', 'handle_import' ),
 			'saykoai_starter_import_widgets'      => array( 'SaykoAI_Starter_Widgets_Installer', 'handle_import' ),
 			'saykoai_starter_import_content'      => array( 'SaykoAI_Starter_Content_Installer', 'handle_import' ),

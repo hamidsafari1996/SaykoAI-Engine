@@ -82,6 +82,8 @@
 		$('#saykoai-starter-retry').on('click', retryImport);
 		$('#saykoai-starter-refresh').on('click', refreshCatalog);
 		$successModal.find('.saykoai-starter-modal-backdrop, .saykoai-starter-modal-close').on('click', closeSuccessModal);
+		$('#saykoai-starter-modify-delete').on('click', onModifyDelete);
+		$('#saykoai-starter-modify-reinstall').on('click', onModifyReinstall);
 
 		maybeShowImportSuccessModal();
 
@@ -99,12 +101,17 @@
 		return slug.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
 	}
 
+	function getWizardExcludedPlugins() {
+		return cfg.excludedPlugins || [];
+	}
+
 	function getEffectivePlugins() {
-		var required = cfg.requiredPlugins || [];
+		var excluded = getWizardExcludedPlugins();
 		var demo = state.demo && state.demo.plugins ? state.demo.plugins : [];
-		var merged = required.slice();
+		var merged = [];
+
 		demo.forEach(function(slug) {
-			if (merged.indexOf(slug) === -1) {
+			if (merged.indexOf(slug) === -1 && excluded.indexOf(slug) === -1) {
 				merged.push(slug);
 			}
 		});
@@ -125,7 +132,8 @@
 			slug: $card.data('slug'),
 			name: $card.data('name'),
 			plugins: parsePlugins($card.data('plugins')),
-			preview: $card.data('preview')
+			preview: $card.data('preview'),
+			installed: isDemoInstalled($card)
 		};
 		resetWizard();
 		buildPluginsList();
@@ -140,7 +148,37 @@
 		return [];
 	}
 
+	function isDemoInstalled($card) {
+		var value = $card.data('installed');
+		return value === 1 || value === '1' || value === true;
+	}
+
+	function buildWizardSteps() {
+		if (state.demo && state.demo.installed) {
+			return ['modify-choice', 'content', 'plugins', 'progress'];
+		}
+		return ['content', 'plugins', 'progress'];
+	}
+
+	function getIndicatorSteps() {
+		return state.wizardSteps.filter(function(step) {
+			return step !== 'progress';
+		});
+	}
+
+	function rebuildStepIndicators() {
+		var steps = getIndicatorSteps();
+		var $container = $('.saykoai-starter-steps-indicator');
+
+		$container.empty();
+		steps.forEach(function() {
+			$container.append('<span class="w-2 h-2 rounded-full bg-gray-300"></span>');
+		});
+		$indicators = $container.find('span');
+	}
+
 	function resetWizard() {
+		state.wizardSteps = buildWizardSteps();
 		state.stepIndex = 0;
 		state.installing = false;
 		state.importerData = null;
@@ -156,8 +194,43 @@
 		$('input[name="import_content"]').prop('checked', true);
 		$('input[name="import_settings"]').prop('checked', true);
 		$('input[name="cleanup"]').prop('checked', true);
+		rebuildStepIndicators();
+		showWizardStep(state.wizardSteps[0]);
+	}
+
+	function onModifyReinstall(e) {
+		e.preventDefault();
 		showWizardStep('content');
-		updateFooter();
+	}
+
+	function onModifyDelete(e) {
+		e.preventDefault();
+
+		if (!window.confirm(i18n.modify_delete_confirm || 'Delete all posts, pages, and Customizer settings?')) {
+			return;
+		}
+
+		setModalBusy(true);
+		$('#saykoai-starter-modify-delete').prop('disabled', true);
+		$('#saykoai-starter-modify-reinstall').prop('disabled', true);
+
+		ajaxPost('saykoai_starter_reset_posts_pages', { slug: state.demo.slug })
+			.done(function(res) {
+				if (res.success) {
+					window.location.reload();
+					return;
+				}
+				alert((res.data && res.data.message) || i18n.generic_error);
+				setModalBusy(false);
+				$('#saykoai-starter-modify-delete').prop('disabled', false);
+				$('#saykoai-starter-modify-reinstall').prop('disabled', false);
+			})
+			.fail(function() {
+				alert(i18n.generic_error || 'Request failed.');
+				setModalBusy(false);
+				$('#saykoai-starter-modify-delete').prop('disabled', false);
+				$('#saykoai-starter-modify-reinstall').prop('disabled', false);
+			});
 	}
 
 	function buildPluginsList() {
@@ -234,7 +307,11 @@
 		var idx = state.wizardSteps.indexOf(step);
 		if (idx >= 0) {
 			state.stepIndex = idx;
-			$indicators.removeClass('bg-saykoai-green').addClass('bg-gray-300').eq(idx).removeClass('bg-gray-300').addClass('bg-saykoai-green');
+		}
+
+		var indicatorIdx = getIndicatorSteps().indexOf(step);
+		if (indicatorIdx >= 0 && $indicators && $indicators.length) {
+			$indicators.removeClass('bg-saykoai-green').addClass('bg-gray-300').eq(indicatorIdx).removeClass('bg-gray-300').addClass('bg-saykoai-green');
 		}
 		updateFooter();
 	}
@@ -242,11 +319,15 @@
 	function updateFooter() {
 		var step = state.wizardSteps[state.stepIndex];
 		var isProgress = step === 'progress';
+		var isModifyChoice = step === 'modify-choice';
+		var indicatorSteps = getIndicatorSteps();
+		var lastInteractiveStep = indicatorSteps[indicatorSteps.length - 1];
+		var isLastBeforeProgress = step === lastInteractiveStep;
 
 		$footer.toggle(!isProgress && step !== 'complete' && step !== 'error');
-		$back.toggle(state.stepIndex > 0 && !isProgress);
-		$next.text(state.stepIndex === state.wizardSteps.length - 2 ? (i18n.install || 'Install') : (i18n.next || 'Next'));
-		$next.toggle(!isProgress);
+		$back.toggle(state.stepIndex > 0 && !isProgress && !isModifyChoice);
+		$next.text(isLastBeforeProgress ? (i18n.install || 'Install') : (i18n.next || 'Next'));
+		$next.toggle(!isProgress && !isModifyChoice);
 	}
 
 	function goBack() {
@@ -257,7 +338,9 @@
 	function goNext() {
 		readConfigFromForm();
 
-		if (state.stepIndex === 0) {
+		var step = state.wizardSteps[state.stepIndex];
+
+		if (step === 'content') {
 			var plugins = getEffectivePlugins();
 			var needsPluginsStep = plugins.some(function(slug) {
 				return !state.pluginsStatus[slug];
@@ -270,7 +353,7 @@
 			return;
 		}
 
-		if (state.stepIndex === 1) {
+		if (step === 'plugins') {
 			startInstall();
 		}
 	}

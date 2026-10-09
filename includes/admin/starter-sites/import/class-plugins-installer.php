@@ -38,8 +38,11 @@ class SaykoAI_Starter_Plugins_Installer {
 	}
 
 	public function install_plugins( $plugins ) {
+		$plugins = SaykoAI_Admin::filter_starter_wizard_plugins( (array) $plugins );
+		$plugins = array_values( array_filter( $plugins ) );
+
 		if ( empty( $plugins ) ) {
-			return new WP_Error( 'no_plugins', __( 'No plugins to install.', 'saykoai-companion' ) );
+			return true;
 		}
 
 		$this->require_upgrader();

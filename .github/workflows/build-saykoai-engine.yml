@@ -29,6 +29,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -59,6 +73,10 @@ jobs:
       - name: Install Composer dependencies (with dev, for tests)
         if: steps.detect-tests.outputs.has_tests == 'true'
         run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Install WordPress test suite
+        if: steps.detect-tests.outputs.has_tests == 'true'
+        run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest true
 
       - name: Run PHPUnit
         if: steps.detect-tests.outputs.has_tests == 'true'

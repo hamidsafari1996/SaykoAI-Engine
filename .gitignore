@@ -27,3 +27,10 @@ wp-cli.phar
 /dist/
 *.zip
 *.tar.gz
+
+# WordPress PHPUnit fixtures (installed by composer test:setup)
+/.wp-tests/
+/tests
+/bin
+.phpunit.result.cache
+phpunit.xml.dist

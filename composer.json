@@ -26,12 +26,19 @@
         "make-pot": [
             "@php -r \"if (!file_exists('wp-cli.phar')) { copy('https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar', 'wp-cli.phar'); }\"",
             "@php wp-cli.phar i18n make-pot . languages/saykoai-companion.pot --domain=saykoai-companion --exclude=vendor,node_modules,dist,tests"
-        ]
+        ],
+        "test": "phpunit",
+        "test:setup": "bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest"
     },
     "config": {
-        "optimize-autoloader": true
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     },
     "require-dev": {
-        "wp-coding-standards/wpcs": "*"
+        "wp-coding-standards/wpcs": "*",
+        "phpunit/phpunit": "9.6",
+        "yoast/phpunit-polyfills": "2.0"
     }
 }
