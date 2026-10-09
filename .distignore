@@ -1,10 +1,12 @@
-# Release packaging exclusions (see bin/build-zip.sh).
+# Release packaging exclusions (used by bin/build-zip.sh via rsync --exclude-from).
 
+# Version control and metadata dotfiles
 /.git
 /.github
 /.gitignore
 /.distignore
 /.gitattributes
+/.editorconfig
 /.wp-tests
 /.phpunit.result.cache
 /.cursor
@@ -12,10 +14,13 @@
 /.idea
 /.env
 /.env.*
+
+# Dev, test, and build tooling
 /tests
+/bin
 /node_modules
 /dist
-/bin
+/vendor
 /phpunit.xml
 /phpunit.xml.dist
 /phpcs.xml
@@ -27,8 +32,15 @@
 /vite.config.js
 /postcss.config.cjs
 /tailwind.config.cjs
+
+# Shell scripts must not ship in the plugin zip
+*.sh
+
+# Archives and logs
 *.zip
 *.tar.gz
 *.log
+
+# OS junk
 .DS_Store
 Thumbs.db

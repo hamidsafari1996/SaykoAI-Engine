@@ -31,6 +31,6 @@ wp-cli.phar
 # WordPress PHPUnit fixtures (installed by composer test:setup)
 /.wp-tests/
 /tests
-/bin
+/bin/*.sh
 .phpunit.result.cache
 phpunit.xml.dist
