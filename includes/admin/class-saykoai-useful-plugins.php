@@ -22,9 +22,7 @@ class SaykoAI_Useful_Plugins {
 	 * @return string[]
 	 */
 	public static function get_hosted_plugin_slugs() {
-		return array(
-			'saykoai-blocks',
-		);
+		return array();
 	}
 
 	/**
@@ -136,26 +134,6 @@ class SaykoAI_Useful_Plugins {
 					'action'              => $action,
 					'org_available'       => $org_available,
 					'coming_soon_message' => self::get_org_unavailable_message(),
-				)
-			);
-		}
-
-		$hosted_plugins = array(
-			'saykoai-blocks' => array(
-				'name'        => __( 'SaykoAI Blocks', 'saykoai-companion' ),
-				'description' => __( 'Gutenberg blocks for AI chat, prompts, and dynamic layouts that extend the SaykoAI experience in the block editor.', 'saykoai-companion' ),
-			),
-		);
-
-		foreach ( $hosted_plugins as $slug => $plugin ) {
-			$status = self::get_plugin_status( $slug );
-
-			$plugins[ $slug ] = array_merge(
-				$plugin,
-				array(
-					'manageable' => true,
-					'status'     => $status,
-					'action'     => self::get_action_for_status( $status ),
 				)
 			);
 		}
