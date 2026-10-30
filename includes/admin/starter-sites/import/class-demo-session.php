@@ -95,17 +95,6 @@ class SaykoAI_Starter_Demo_Session {
 
 		$dir = self::get_storage_dir();
 
-		// ====================================================================
-		// SAYKOAI-DIAGNOSTIC (temporary - remove once fluentforms issue fixed)
-		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-		error_log( sprintf(
-			'SAYKOAI-DIAGNOSTIC demo session: storage dir=%s, fluentforms in $demo=%s (count=%d)',
-			$dir ? $dir : '(false/unavailable)',
-			isset( $demo['fluentforms'] ) && is_array( $demo['fluentforms'] ) ? 'yes' : 'no',
-			isset( $demo['fluentforms'] ) && is_array( $demo['fluentforms'] ) ? count( $demo['fluentforms'] ) : -1
-		) );
-		// ====================================================================
-
 		if ( $dir && '' !== $content ) {
 			$content_file = trailingslashit( $dir ) . 'import-' . get_current_user_id() . '.xml';
 

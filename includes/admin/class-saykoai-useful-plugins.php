@@ -138,16 +138,6 @@ class SaykoAI_Useful_Plugins {
 			);
 		}
 
-		$plugins['paid-memberships-pro'] = array(
-			'name'         => __( 'Paid Memberships Pro', 'saykoai-companion' ),
-			'description'  => __( 'Create and manage membership levels, restrict content, and accept recurring payments on your WordPress site.', 'saykoai-companion' ),
-			'download_note' => __( 'Register for free at paidmembershipspro.com, then download your preferred plugin package from their website.', 'saykoai-companion' ),
-			'download_url' => 'https://www.paidmembershipspro.com/documentation/download/#h-1-download-your-preferred-plugin-package',
-			'manageable'   => false,
-			'status'       => 'not_installed',
-			'action'       => 'external_download',
-		);
-
 		return $plugins;
 	}
 
@@ -493,7 +483,7 @@ class SaykoAI_Useful_Plugins {
 			$url,
 			array(
 				'timeout'   => 300,
-				'sslverify' => false,
+				'sslverify' => true,
 			)
 		);
 

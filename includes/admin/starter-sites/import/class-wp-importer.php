@@ -1372,7 +1372,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 					'timeout'   => 300,
 					'stream'    => true,
 					'filename'  => $upload['file'],
-					'sslverify' => false,
+					'sslverify' => true,
 				]
 			);
 

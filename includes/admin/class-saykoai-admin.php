@@ -275,6 +275,8 @@ class SaykoAI_Admin {
 				'saykoai-blocks',
 				'saykoai-companion',
 				'saykoai-engine',
+				'paid-memberships-pro',
+				'pmpro-update-manager',
 			)
 		);
 	}
@@ -311,8 +313,6 @@ class SaykoAI_Admin {
 			array(
 				'saykoai-blocks',
 				'saykoai-companion',
-				'paid-memberships-pro',
-				'pmpro-update-manager',
 			)
 		);
 	}

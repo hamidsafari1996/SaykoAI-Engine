@@ -25,7 +25,7 @@ $saykoai_active_layout_id = is_numeric( $saykoai_active_layout_id ) ? intval( $s
 ?>
 
 <div class="single-chat-wrapper layout-<?php echo esc_attr( $saykoai_layout_selected ); ?>">
-    <main id="sa-primary" class="site-main sa-site-main content-area">
+    <main id="sa-main-content" class="site-main sa-site-main content-area" tabindex="-1">
         <div class="sa-container">
             <?php while ( have_posts() ) : the_post(); ?>
 

@@ -58,7 +58,7 @@ class SaykoAI_Starter_API {
 			$url,
 			array(
 				'timeout'   => self::TIMEOUT,
-				'sslverify' => false,
+				'sslverify' => true,
 				'headers'   => $headers,
 			)
 		);

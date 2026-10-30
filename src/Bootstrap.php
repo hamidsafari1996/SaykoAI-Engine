@@ -69,6 +69,8 @@ class Bootstrap
         // Initialize chat
         self::init_chat();
 
+        self::init_customizer();
+
         // Initialize support
         self::init_support();
 
@@ -163,6 +165,20 @@ class Bootstrap
         
         // Initialize template loader
         $templateLoader->init();
+    }
+
+    /**
+     * Load Customizer settings that belong in the companion plugin.
+     *
+     * @return void
+     */
+    protected static function init_customizer(): void
+    {
+        $customizer = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/customizer/class-saykoai-companion-customizer.php';
+
+        if (file_exists($customizer)) {
+            require_once $customizer;
+        }
     }
 
     /**

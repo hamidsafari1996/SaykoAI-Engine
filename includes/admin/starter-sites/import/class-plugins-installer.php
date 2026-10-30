@@ -204,10 +204,8 @@ class SaykoAI_Starter_Plugins_Installer {
 	 */
 	private function sort_plugins_for_install( $plugins ) {
 		$priority = array(
-			'paid-memberships-pro'   => 10,
-			'pmpro-update-manager'   => 20,
-			'saykoai-companion'         => 30,
-			'saykoai-blocks'         => 40,
+			'saykoai-companion' => 30,
+			'saykoai-blocks'    => 40,
 		);
 
 		usort(
@@ -285,7 +283,7 @@ class SaykoAI_Starter_Plugins_Installer {
 			$url,
 			array(
 				'timeout'   => 300,
-				'sslverify' => false,
+				'sslverify' => true,
 			)
 		);
 

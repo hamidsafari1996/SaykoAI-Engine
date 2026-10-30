@@ -67,8 +67,7 @@ class TemplateLoaderService
                 $messages = $decoded;
             } else if ($messagesJson !== '' && $messagesJson !== '[]' && $messagesJson !== 'null') {
                 // JSON decode failed but we have data - try to recover
-                // error_log("SaykoAI: Failed to decode messages JSON in TemplateLoaderService for post {$postId}. JSON length: " . strlen($messagesJson));
-                
+
                 // Try to fix common JSON corruption issues
                 $fixedJson = $messagesJson;
                 $fixedJson = preg_replace('/,\s*$/', '', $fixedJson); // Remove trailing comma
@@ -78,10 +77,8 @@ class TemplateLoaderService
                 $decoded = json_decode($fixedJson, true);
                 if (is_array($decoded)) {
                     $messages = $decoded;
-                    // error_log("SaykoAI: Successfully recovered messages JSON in TemplateLoaderService for post {$postId}.");
                 } else {
                     $messages = [];
-                    // error_log("SaykoAI: JSON recovery failed in TemplateLoaderService for post {$postId}.");
                 }
             } else {
                 $messages = [];
