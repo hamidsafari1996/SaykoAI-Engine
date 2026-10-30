@@ -16,7 +16,7 @@ class SaykoAI_LLM_Custom_API_Customizer {
 
 	private function register_controls( $wp_customize ) {
 		$wp_customize->add_section( 'saykoai_llm_custom_api_section', array(
-            'title'    => __( 'Custom AI API', 'saykoai' ),
+            'title'    => __( 'Custom AI API', 'saykoai-companion' ),
             // placed under LLM title
             'priority' => 12,
         ) );
@@ -30,8 +30,8 @@ class SaykoAI_LLM_Custom_API_Customizer {
 
 		// Control: Model Name
 		$wp_customize->add_control( 'llm_custom_api_model', array(
-			'label'       => __( 'Model Name', 'saykoai' ),
-			'description' => __( 'Enter the model name to use with your Custom AI API.', 'saykoai' ),
+			'label'       => __( 'Model Name', 'saykoai-companion' ),
+			'description' => __( 'Enter the model name to use with your Custom AI API.', 'saykoai-companion' ),
 			'section'     => 'saykoai_llm_custom_api_section',
 			'settings'    => 'llm_custom_api_model',
 			'type'        => 'text',
@@ -47,8 +47,8 @@ class SaykoAI_LLM_Custom_API_Customizer {
 
 		// Control: API Base URL
 		$wp_customize->add_control( 'llm_custom_api_base', array(
-			'label'       => __( 'Custom AI API Base URL', 'saykoai' ),
-			'description' => __( 'Enter the base URL of your custom AI API.', 'saykoai' ),
+			'label'       => __( 'Custom AI API Base URL', 'saykoai-companion' ),
+			'description' => __( 'Enter the base URL of your custom AI API.', 'saykoai-companion' ),
 			'section'     => 'saykoai_llm_custom_api_section',
 			'settings'    => 'llm_custom_api_base',
 			'type'        => 'url',
@@ -64,8 +64,8 @@ class SaykoAI_LLM_Custom_API_Customizer {
 
 		// Control: API Key (password-style input)
 		$wp_customize->add_control( 'llm_custom_api_key', array(
-			'label'       => __( 'Custom AI API Key', 'saykoai' ),
-			'description' => __( 'Enter your API key for the custom AI endpoint.', 'saykoai' ),
+			'label'       => __( 'Custom AI API Key', 'saykoai-companion' ),
+			'description' => __( 'Enter your API key for the custom AI endpoint.', 'saykoai-companion' ),
 			'section'     => 'saykoai_llm_custom_api_section',
 			'settings'    => 'llm_custom_api_key',
 			'type'        => 'text',

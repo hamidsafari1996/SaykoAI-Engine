@@ -99,13 +99,13 @@ class SaykoAI_LLM_OpenAI_Customizer {
 
 	private function register_controls( $wp_customize ) {
         $wp_customize->add_section( 'saykoai_llm_openai_section', array(
-            'title'       => __( 'OpenAI', 'saykoai' ),
+            'title'       => __( 'OpenAI', 'saykoai-companion' ),
             // placed under LLM title
             'priority'    => 11,
             'description' => sprintf(
 				/* translators: %s: link to the Settings > Connectors screen */
-				__( 'The OpenAI API key is configured under Settings > Connectors (introduced in WordPress 7.0), not here. The settings below (models, personality) still apply on top of that connection. %s', 'saykoai' ),
-				'<br><a href="' . esc_url( admin_url('options-connectors.php') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Settings > Connectors', 'saykoai') . '</a>'
+				__( 'The OpenAI API key is configured under Settings > Connectors (introduced in WordPress 7.0), not here. The settings below (models, personality) still apply on top of that connection. %s', 'saykoai-companion' ),
+				'<br><a href="' . esc_url( admin_url('options-connectors.php') ) . '" class="flex justify-center items-center bg-saykoai-green hover:bg-saykoai-green text-gray-50 dark:text-saykoai-dark-gray-2 font-medium px-4 py-2 w-full !not-italic mt-3" target="_top">' . esc_html__('Open Settings > Connectors', 'saykoai-companion') . '</a>'
 			),
         ) );
 		// NOTE: The OpenAI API key is no longer configured here.
@@ -130,14 +130,14 @@ class SaykoAI_LLM_OpenAI_Customizer {
 		) );
 
 		$wp_customize->add_control( 'llm_chat_personality', array(
-			'label'       => __( 'Chat Personality', 'saykoai' ),
-			'description' => __( 'Describe who the AI is or what character it plays. For example: "You are a helpful pirate assistant who speaks in nautical terms." Leave blank for default behavior.', 'saykoai' ),
+			'label'       => __( 'Chat Personality', 'saykoai-companion' ),
+			'description' => __( 'Describe who the AI is or what character it plays. For example: "You are a helpful pirate assistant who speaks in nautical terms." Leave blank for default behavior.', 'saykoai-companion' ),
 			'section'     => 'saykoai_llm_openai_section',
 			'settings'    => 'llm_chat_personality',
 			'type'        => 'textarea',
 			'input_attrs' => array(
 				'rows'        => 4,
-				'placeholder' => __( 'e.g., You are a friendly coding tutor who explains concepts simply.', 'saykoai' ),
+				'placeholder' => __( 'e.g., You are a friendly coding tutor who explains concepts simply.', 'saykoai-companion' ),
 			),
 		) );
 
@@ -147,11 +147,11 @@ class SaykoAI_LLM_OpenAI_Customizer {
 			$wp_customize,
 			'llm_openai_models',
 			array(
-				'label'       => __( 'Available Models', 'saykoai' ),
+				'label'       => __( 'Available Models', 'saykoai-companion' ),
 				'description' => sprintf(
 					/* translators: %s: link to OpenAI models documentation */
-					__( 'Add custom OpenAI models that should be available in Gutenberg blocks. View available models %s.', 'saykoai' ),
-					'<a href="' . esc_url( 'https://platform.openai.com/docs/models' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'here', 'saykoai' ) . '</a>'
+					__( 'Add custom OpenAI models that should be available in Gutenberg blocks. View available models %s.', 'saykoai-companion' ),
+					'<a href="' . esc_url( 'https://platform.openai.com/docs/models' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'here', 'saykoai-companion' ) . '</a>'
 				),
 				'section'     => 'saykoai_llm_openai_section',
 			)

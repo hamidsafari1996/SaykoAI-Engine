@@ -47,7 +47,7 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
             <!-- Models List -->
             <div class="models-list flex flex-wrap gap-2 mb-3 min-h-[40px] p-2 !rounded-none bg-gray-50 dark:bg-gray-800">
                 <?php if ( empty( $value ) ) : ?>
-                    <span class="text-gray-400 text-sm italic"><?php esc_html_e( 'No models added', 'saykoai' ); ?></span>
+                    <span class="text-gray-400 text-sm italic"><?php esc_html_e( 'No models added', 'saykoai-companion' ); ?></span>
                 <?php else : ?>
                     <?php foreach ( $value as $model ) : ?>
                         <?php
@@ -64,7 +64,7 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
             
             <!-- Predefined Models -->
             <div class="predefined-models mb-3">
-                <span class="text-sm text-gray-600 dark:text-gray-400 mb-2 block"><?php esc_html_e( 'Quick Add:', 'saykoai' ); ?></span>
+                <span class="text-sm text-gray-600 dark:text-gray-400 mb-2 block"><?php esc_html_e( 'Quick Add:', 'saykoai-companion' ); ?></span>
                 <div class="flex flex-wrap gap-2">
                     <?php
                     $predefined_models = array(
@@ -108,7 +108,7 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
             
             <!-- Add New Model Button -->
             <button type="button" class="add-new-model-btn bg-saykoai-green text-white px-4 py-2 rounded hover:bg-saykoai-dark-green transition-colors text-sm font-medium">
-                <?php esc_html_e( 'Add New Model', 'saykoai' ); ?>
+                <?php esc_html_e( 'Add New Model', 'saykoai-companion' ); ?>
             </button>
         </div>
         
@@ -119,29 +119,29 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
                 <div class="flex items-center justify-end px-6 py-4">
                     <button type="button" class="modal-close text-gray-500 hover:text-gray-700 text-lg">&times;</button>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-300 text-center w-full py-4"><?php esc_html_e( 'Add New Model', 'saykoai' ); ?></h3>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-300 text-center w-full py-4"><?php esc_html_e( 'Add New Model', 'saykoai-companion' ); ?></h3>
                 
                 <form id="add-model-form" class="px-6 py-6 space-y-4 overflow-y-auto flex-1">
                     <!-- Model ID -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-id-input">
-                            <?php esc_html_e( 'Model ID', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Model ID', 'saykoai-companion' ); ?>
                         </label>
-                        <input type="text" id="model-id-input" name="model-id" required class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'e.g., gpt-4-custom', 'saykoai' ); ?>">
+                        <input type="text" id="model-id-input" name="model-id" required class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'e.g., gpt-4-custom', 'saykoai-companion' ); ?>">
                     </div>
                     
                     <!-- Title -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-title-input">
-                            <?php esc_html_e( 'Title', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Title', 'saykoai-companion' ); ?>
                         </label>
-                        <input type="text" id="model-title-input" name="model-title" class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'e.g., GPT-4 Custom', 'saykoai' ); ?>">
+                        <input type="text" id="model-title-input" name="model-title" class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'e.g., GPT-4 Custom', 'saykoai-companion' ); ?>">
                     </div>
                     
                     <!-- Input Tokens -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="input-tokens-input">
-                            <?php esc_html_e( 'Input Tokens', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Input Tokens', 'saykoai-companion' ); ?>
                         </label>
                         <input type="number" id="input-tokens-input" name="input-tokens" value="0" min="0" max="100000" step="100" class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300">
                     </div>
@@ -149,7 +149,7 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
                     <!-- Output Tokens -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="output-tokens-input">
-                            <?php esc_html_e( 'Output Tokens', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Output Tokens', 'saykoai-companion' ); ?>
                         </label>
                         <input type="number" id="output-tokens-input" name="output-tokens" value="0" min="0" max="100000" step="100" class="p-2 border border-gray-300 dark:border-gray-600 rounded-none focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300">
                     </div>
@@ -157,43 +157,43 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
                     <!-- Temperature -->
                     <div id="saykoai-modal-temperature-wrap" class="saykoai-modal-temperature-wrap">
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-temperature">
-                            <?php esc_html_e( 'Temperature', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Temperature', 'saykoai-companion' ); ?>
                         </label>
                         <select id="model-temperature" name="model-temperature" class="p-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300">
-                            <option value="default" selected><?php esc_html_e( 'Model Default (Recommended)', 'saykoai' ); ?></option>
-                            <option value="0.0"><?php esc_html_e( '0.0 – Fully Deterministic & Reproducible', 'saykoai' ); ?></option>
-                            <option value="0.3"><?php esc_html_e( '0.3 – Very Precise & Conservative', 'saykoai' ); ?></option>
-                            <option value="0.5"><?php esc_html_e( '0.5 – Precise with Slight Variation', 'saykoai' ); ?></option>
-                            <option value="0.7"><?php esc_html_e( '0.7 – Good Balance (Legacy Default)', 'saykoai' ); ?></option>
-                            <option value="1.0"><?php esc_html_e( '1.0 – Natural & Balanced', 'saykoai' ); ?></option>
-                            <option value="1.3"><?php esc_html_e( '1.3 – More Creative', 'saykoai' ); ?></option>
-                            <option value="1.5+"><?php esc_html_e( '1.5+ – Highly Creative / Sometimes Unpredictable', 'saykoai' ); ?></option>
+                            <option value="default" selected><?php esc_html_e( 'Model Default (Recommended)', 'saykoai-companion' ); ?></option>
+                            <option value="0.0"><?php esc_html_e( '0.0 – Fully Deterministic & Reproducible', 'saykoai-companion' ); ?></option>
+                            <option value="0.3"><?php esc_html_e( '0.3 – Very Precise & Conservative', 'saykoai-companion' ); ?></option>
+                            <option value="0.5"><?php esc_html_e( '0.5 – Precise with Slight Variation', 'saykoai-companion' ); ?></option>
+                            <option value="0.7"><?php esc_html_e( '0.7 – Good Balance (Legacy Default)', 'saykoai-companion' ); ?></option>
+                            <option value="1.0"><?php esc_html_e( '1.0 – Natural & Balanced', 'saykoai-companion' ); ?></option>
+                            <option value="1.3"><?php esc_html_e( '1.3 – More Creative', 'saykoai-companion' ); ?></option>
+                            <option value="1.5+"><?php esc_html_e( '1.5+ – Highly Creative / Sometimes Unpredictable', 'saykoai-companion' ); ?></option>
                         </select>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><?php esc_html_e( 'Note: For newer GPT-5 models (e.g., gpt-5-mini and gpt-5-nano), only the "Model Default" option works. Other values will be ignored or may cause an error.', 'saykoai' ); ?></p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1"><?php esc_html_e( 'Note: For newer GPT-5 models (e.g., gpt-5-mini and gpt-5-nano), only the "Model Default" option works. Other values will be ignored or may cause an error.', 'saykoai-companion' ); ?></p>
                     </div>
 
                     <!-- Reasoning Effort (GPT-5.x) -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-reasoning-effort">
-                            <?php esc_html_e( 'Reasoning Effort', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Reasoning Effort', 'saykoai-companion' ); ?>
                         </label>
                         <select id="model-reasoning-effort" name="model-reasoning-effort" class="p-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300">
-                            <option value="none"><?php esc_html_e( 'None', 'saykoai' ); ?></option>
-                            <option value="low"><?php esc_html_e( 'Low', 'saykoai' ); ?></option>
-                            <option value="medium" selected><?php esc_html_e( 'Medium', 'saykoai' ); ?></option>
-                            <option value="high"><?php esc_html_e( 'High', 'saykoai' ); ?></option>
-                            <option value="xhigh"><?php esc_html_e( 'Extra high', 'saykoai' ); ?></option>
+                            <option value="none"><?php esc_html_e( 'None', 'saykoai-companion' ); ?></option>
+                            <option value="low"><?php esc_html_e( 'Low', 'saykoai-companion' ); ?></option>
+                            <option value="medium" selected><?php esc_html_e( 'Medium', 'saykoai-companion' ); ?></option>
+                            <option value="high"><?php esc_html_e( 'High', 'saykoai-companion' ); ?></option>
+                            <option value="xhigh"><?php esc_html_e( 'Extra high', 'saykoai-companion' ); ?></option>
                         </select>
-                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'For GPT-5.x reasoning models; use None for simpler models.', 'saykoai' ); ?></p>
+                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'For GPT-5.x reasoning models; use None for simpler models.', 'saykoai-companion' ); ?></p>
                     </div>
 
                     <!-- Max Total Tokens (read-only, informational) -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-max-total-tokens">
-                            <?php esc_html_e( 'Max Total Tokens (Context Window)', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Max Total Tokens (Context Window)', 'saykoai-companion' ); ?>
                         </label>
-                        <input type="text" id="model-max-total-tokens" name="model-max-total-tokens" readonly class="p-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'Auto / unknown', 'saykoai' ); ?>">
-                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'Informational only. Input + output should not exceed this.', 'saykoai' ); ?></p>
+                        <input type="text" id="model-max-total-tokens" name="model-max-total-tokens" readonly class="p-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300" placeholder="<?php esc_attr_e( 'Auto / unknown', 'saykoai-companion' ); ?>">
+                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'Informational only. Input + output should not exceed this.', 'saykoai-companion' ); ?></p>
                     </div>
 
                     <!-- Endpoint Type (hidden, auto-detected) -->
@@ -202,22 +202,22 @@ class Saykoai_OpenAI_Models_Checkbox_Control extends WP_Customize_Control {
                     <!-- Fallback Model -->
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="model-fallback">
-                            <?php esc_html_e( 'Fallback Model', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Fallback Model', 'saykoai-companion' ); ?>
                         </label>
                         <select id="model-fallback" name="model-fallback" class="p-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-saykoai-green dark:bg-gray-700 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-300">
-                            <option value=""><?php esc_html_e( '— None —', 'saykoai' ); ?></option>
+                            <option value=""><?php esc_html_e( '— None —', 'saykoai-companion' ); ?></option>
                             <!-- Options populated by JS from existing models -->
                         </select>
-                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'If this model fails (e.g. 404), use this model instead.', 'saykoai' ); ?></p>
+                        <p class="text-xs text-gray-500 mt-1"><?php esc_html_e( 'If this model fails (e.g. 404), use this model instead.', 'saykoai-companion' ); ?></p>
                     </div>
                     
                     <!-- Action Buttons -->
                     <div class="flex items-center justify-between pt-4 border-t">
                         <button type="button" class="modal-cancel bg-gray-100 text-gray-800 px-4 py-2 rounded hover:bg-gray-200">
-                            <?php esc_html_e( 'Cancel', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Cancel', 'saykoai-companion' ); ?>
                         </button>
                         <button type="submit" class="modal-save bg-saykoai-green text-white px-5 py-2 rounded hover:bg-saykoai-dark-green">
-                            <?php esc_html_e( 'Add Model', 'saykoai' ); ?>
+                            <?php esc_html_e( 'Add Model', 'saykoai-companion' ); ?>
                         </button>
                     </div>
                 </form>

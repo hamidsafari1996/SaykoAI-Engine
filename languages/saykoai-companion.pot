@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-27T12:17:46+00:00\n"
+"POT-Creation-Date: 2026-10-30T08:44:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saykoai-companion\n"
 
 #. Plugin Name of the plugin
 #: saykoai-companion.php
-#: includes/admin/class-saykoai-useful-plugins.php:95
+#: includes/admin/class-saykoai-useful-plugins.php:115
 msgid "SaykoAI Companion"
 msgstr ""
 
@@ -36,208 +36,247 @@ msgstr ""
 msgid "Hamid Safari"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:33
+#: includes/admin/class-saykoai-admin.php:34
 msgid "SaykoAI Dashboard"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:34
+#: includes/admin/class-saykoai-admin.php:35
+#: includes/admin/class-saykoai-theme-installer.php:156
 msgid "SaykoAI"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:45
 #: includes/admin/class-saykoai-admin.php:46
+#: includes/admin/class-saykoai-admin.php:47
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:134
-#: includes/admin/views/tab-starter-sites.php:193
+#: includes/admin/class-saykoai-admin.php:141
+#: includes/admin/class-saykoai-theme-installer.php:122
+#: includes/admin/views/tab-starter-sites.php:163
 msgid "Installing…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:135
+#: includes/admin/class-saykoai-admin.php:142
+#: includes/admin/class-saykoai-theme-installer.php:123
 msgid "Activating…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:136
+#: includes/admin/class-saykoai-admin.php:143
 msgid "Deactivating…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:137
+#: includes/admin/class-saykoai-admin.php:144
+#: includes/admin/class-saykoai-theme-installer.php:125
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:168
-#: includes/admin/views/tab-starter-sites.php:157
-msgid "Import Content"
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:169
-msgid "This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts."
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:170
-msgid "Import Settings"
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:171
-msgid "Import theme customizer settings and widgets."
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:172
-#: includes/admin/views/tab-starter-sites.php:171
-msgid "Cleanup previous settings and content"
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:173
-msgid "This option will remove the previous imported content and will perform a fresh and clean install."
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:174
-#: includes/admin/views/tab-starter-sites.php:182
-msgid "Install & Activate Plugins"
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:175
-msgid "The following plugins are required for this starter site in order to work properly."
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:176
-msgid "Installing"
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:177
-msgid "Please be patient and do not refresh this page. The import process may take a while depending on your server."
-msgstr ""
-
-#: includes/admin/class-saykoai-admin.php:178
-#: includes/admin/views/tab-starter-sites.php:226
-msgid "Back"
+#: includes/admin/class-saykoai-admin.php:145
+#: includes/admin/class-saykoai-plugin-installer.php:69
+#: includes/admin/class-saykoai-theme-installer.php:44
+#: includes/admin/class-saykoai-useful-plugins.php:57
+msgid "This feature will soon be available through the official WordPress.org repository."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:179
-#: includes/admin/views/tab-starter-sites.php:227
-msgid "Next"
+#: includes/admin/views/tab-starter-sites.php:127
+msgid "Import Content"
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:180
-#: includes/admin/class-saykoai-useful-plugins.php:311
-#: includes/admin/views/tab-useful-plugins.php:83
-msgid "Install"
+msgid "This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts."
 msgstr ""
 
 #: includes/admin/class-saykoai-admin.php:181
+msgid "Import Settings"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:182
+msgid "Import theme customizer settings and widgets."
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:183
+#: includes/admin/views/tab-starter-sites.php:141
+msgid "Cleanup previous settings and content"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:184
+msgid "This option will remove the previous imported content and will perform a fresh and clean install."
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:185
+#: includes/admin/views/tab-starter-sites.php:152
+msgid "Install & Activate Plugins"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:186
+msgid "The following plugins are required for this starter site in order to work properly."
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:187
+msgid "Installing"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:188
+msgid "Please be patient and do not refresh this page. The import process may take a while depending on your server."
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:189
+#: includes/admin/views/tab-starter-sites.php:196
+msgid "Back"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:190
+#: includes/admin/views/tab-starter-sites.php:197
+msgid "Next"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:191
+#: includes/admin/class-saykoai-useful-plugins.php:335
+#: includes/admin/views/tab-useful-plugins.php:67
+msgid "Install"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:192
 #: includes/admin/views/tab-starter-sites.php:82
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:182
+#: includes/admin/class-saykoai-admin.php:193
 #: includes/admin/views/tab-starter-sites.php:86
 msgid "Import"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:183
+#: includes/admin/class-saykoai-admin.php:194
 #: includes/admin/views/tab-starter-sites.php:86
 msgid "Modify"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:184
-#: includes/admin/views/tab-starter-sites.php:110
-#: includes/admin/views/tab-starter-sites.php:150
-#: includes/admin/views/tab-starter-sites.php:236
-#: includes/admin/views/tab-useful-plugins.php:99
+#: includes/admin/class-saykoai-admin.php:195
+#: includes/admin/views/tab-starter-sites.php:107
+#: includes/admin/views/tab-starter-sites.php:206
+#: includes/admin/views/tab-starter-sites.php:226
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:185
-#: includes/admin/views/tab-starter-sites.php:208
+#: includes/admin/class-saykoai-admin.php:196
+#: includes/admin/views/tab-starter-sites.php:178
 msgid "View Site"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:186
-#: includes/admin/views/tab-starter-sites.php:215
+#: includes/admin/class-saykoai-admin.php:197
+#: includes/admin/views/tab-starter-sites.php:185
 msgid "Try Again"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:187
-#: includes/admin/views/tab-starter-sites.php:206
-#: includes/admin/views/tab-starter-sites.php:239
+#: includes/admin/class-saykoai-admin.php:198
+#: includes/admin/views/tab-starter-sites.php:176
+#: includes/admin/views/tab-starter-sites.php:209
 msgid "Import Complete!"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:188
-#: includes/admin/views/tab-starter-sites.php:207
-#: includes/admin/views/tab-starter-sites.php:240
+#: includes/admin/class-saykoai-admin.php:199
+#: includes/admin/views/tab-starter-sites.php:177
+#: includes/admin/views/tab-starter-sites.php:210
 msgid "Your starter site has been imported successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:189
-#: includes/admin/views/tab-starter-sites.php:213
+#: includes/admin/class-saykoai-admin.php:200
+#: includes/admin/views/tab-starter-sites.php:183
 msgid "Import Failed"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:190
+#: includes/admin/class-saykoai-admin.php:201
 msgid "Something went wrong during the import. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:191
+#: includes/admin/class-saykoai-admin.php:202
 msgid "Fetching demo package…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:192
+#: includes/admin/class-saykoai-admin.php:203
 msgid "Preparing demo…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:193
+#: includes/admin/class-saykoai-admin.php:204
 msgid "Installing plugins…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:194
+#: includes/admin/class-saykoai-admin.php:205
 msgid "Cleaning previous content…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:195
+#: includes/admin/class-saykoai-admin.php:206
 msgid "Importing settings…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:196
+#: includes/admin/class-saykoai-admin.php:207
 msgid "Importing widgets…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:197
+#: includes/admin/class-saykoai-admin.php:208
 msgid "Importing content…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:198
+#: includes/admin/class-saykoai-admin.php:209
 msgid "Importing Fluent Forms…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:199
+#: includes/admin/class-saykoai-admin.php:210
 msgid "Finishing import…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:210
+#: includes/admin/class-saykoai-admin.php:211
+#: includes/admin/views/tab-starter-sites.php:232
+msgid "This is a Pro starter site"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:212
+#: includes/admin/views/tab-starter-sites.php:234
+msgid "Purchase SaykoAI Blocks to unlock this starter site and get instant access to premium demos and AI Gutenberg blocks."
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:213
+#: includes/admin/views/tab-starter-sites.php:243
+msgid "Get SaykoAI Blocks"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:214
+msgid "This will permanently delete all posts and pages, restore the default WordPress content (Hello world!, Sample Page, etc.), and reset Customizer settings to their defaults. Plugins will not be changed. Continue?"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:215
+msgid "Resetting content and Customizer settings…"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:216
+#: includes/admin/views/tab-starter-sites.php:240
+#: includes/customizer/controls/openai-models-checkbox.php:217
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-saykoai-admin.php:227
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:71
 msgid "Preload"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:211
+#: includes/admin/class-saykoai-admin.php:228
 msgid "Delete this font?"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:212
+#: includes/admin/class-saykoai-admin.php:229
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:61
 msgid "No custom fonts yet. Add one above."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:213
+#: includes/admin/class-saykoai-admin.php:230
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:214
+#: includes/admin/class-saykoai-admin.php:231
 msgid "Request failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:215
+#: includes/admin/class-saykoai-admin.php:232
 #: includes/admin/class-saykoai-custom-fonts.php:206
 #: includes/admin/class-saykoai-custom-fonts.php:222
 #: includes/admin/class-saykoai-custom-fonts.php:236
@@ -245,68 +284,68 @@ msgstr ""
 msgid "Please select a .woff2 font file."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:216
+#: includes/admin/class-saykoai-admin.php:233
 msgid "Font added successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:217
+#: includes/admin/class-saykoai-admin.php:234
 msgid "Upload failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:218
+#: includes/admin/class-saykoai-admin.php:235
 msgid "Uploading..."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:219
+#: includes/admin/class-saykoai-admin.php:236
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:21
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:48
 msgid "Add Font"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:220
+#: includes/admin/class-saykoai-admin.php:237
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:73
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:286
+#: includes/admin/class-saykoai-admin.php:349
 #: includes/admin/class-saykoai-custom-fonts.php:346
 #: includes/admin/class-saykoai-custom-fonts.php:441
 #: includes/admin/class-saykoai-custom-fonts.php:487
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:296
+#: includes/admin/class-saykoai-admin.php:359
 msgid "Invalid option"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:307
+#: includes/admin/class-saykoai-admin.php:370
 msgid "Home"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:308
-#: includes/admin/views/tab-starter-sites.php:38
+#: includes/admin/class-saykoai-admin.php:371
+#: includes/admin/views/tab-starter-sites.php:34
 msgid "Starter Sites"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:309
+#: includes/admin/class-saykoai-admin.php:372
 #: includes/admin/views/tab-extensions.php:20
 msgid "Extensions"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:310
+#: includes/admin/class-saykoai-admin.php:373
 msgid "Useful Plugins"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:311
+#: includes/admin/class-saykoai-admin.php:374
 msgid "Changelog"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:390
+#: includes/admin/class-saykoai-admin.php:454
 msgid "Powerful WordPress theme for quickly building AI and SaaS websites with full customization features."
 msgstr ""
 
 #. translators: %s: tab name
-#: includes/admin/class-saykoai-admin.php:432
+#: includes/admin/class-saykoai-admin.php:504
 #, php-format
 msgid "View file for \"%s\" tab not found."
 msgstr ""
@@ -358,282 +397,437 @@ msgstr ""
 msgid "Font not found."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:112
+#: includes/admin/class-saykoai-plugin-installer.php:166
 msgid "Activate SaykoAI Companion"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:112
+#: includes/admin/class-saykoai-plugin-installer.php:166
 msgid "Install & Activate SaykoAI Companion"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:119
+#: includes/admin/class-saykoai-plugin-installer.php:173
 msgid "saykoai-companion"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:122
+#: includes/admin/class-saykoai-plugin-installer.php:176
 msgid "Thanks for installing SaykoAI, you rock!"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:124
+#: includes/admin/class-saykoai-plugin-installer.php:178
 msgid "We strongly recommend you to activate the SaykoAI Companion plugin."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:125
+#: includes/admin/class-saykoai-plugin-installer.php:179
 msgid "This way you will have access to custom extensions, demo templates and many other awesome features."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:134
+#: includes/admin/class-saykoai-plugin-installer.php:199
 msgid "Why you need SaykoAI Companion?"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:139
+#: includes/admin/class-saykoai-plugin-installer.php:204
 msgid "Dismiss this notice."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:184
+#: includes/admin/class-saykoai-plugin-installer.php:249
 msgid "Installing..."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:185
+#: includes/admin/class-saykoai-plugin-installer.php:250
 msgid "Activating..."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:186
+#: includes/admin/class-saykoai-plugin-installer.php:251
 msgid "Plugin installed and activated successfully!"
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:187
+#: includes/admin/class-saykoai-plugin-installer.php:252
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:188
+#: includes/admin/class-saykoai-plugin-installer.php:253
 msgid "Failed to install plugin. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:189
+#: includes/admin/class-saykoai-plugin-installer.php:254
 msgid "Failed to activate plugin. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:201
-#: includes/admin/class-saykoai-useful-plugins.php:140
+#: includes/admin/class-saykoai-plugin-installer.php:267
+#: includes/admin/class-saykoai-useful-plugins.php:158
 msgid "You do not have permission to install plugins."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:206
-#: includes/admin/class-saykoai-plugin-installer.php:290
-#: includes/admin/class-saykoai-plugin-installer.php:330
+#: includes/admin/class-saykoai-plugin-installer.php:272
+#: includes/admin/class-saykoai-plugin-installer.php:337
+#: includes/admin/class-saykoai-plugin-installer.php:377
+#: includes/admin/class-saykoai-theme-installer.php:244
+#: includes/admin/class-saykoai-theme-installer.php:281
 msgid "Security check failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:211
+#: includes/admin/class-saykoai-plugin-installer.php:277
 msgid "Plugin is already installed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:220
+#: includes/admin/class-saykoai-plugin-installer.php:286
 msgid "Plugin found locally."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:257
-msgid "The SaykoAI Companion plugin is not available for automatic installation. Please install it manually from the plugins directory."
-msgstr ""
-
-#: includes/admin/class-saykoai-plugin-installer.php:270
+#: includes/admin/class-saykoai-plugin-installer.php:317
 msgid "Installation failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:276
-#: includes/admin/class-saykoai-useful-plugins.php:326
+#: includes/admin/class-saykoai-plugin-installer.php:323
+#: includes/admin/class-saykoai-useful-plugins.php:350
 msgid "Plugin installed successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:285
-#: includes/admin/class-saykoai-useful-plugins.php:173
+#: includes/admin/class-saykoai-plugin-installer.php:332
+#: includes/admin/class-saykoai-useful-plugins.php:197
 msgid "You do not have permission to activate plugins."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:295
-#: includes/admin/class-saykoai-useful-plugins.php:212
-#: includes/admin/class-saykoai-useful-plugins.php:540
+#: includes/admin/class-saykoai-plugin-installer.php:342
+#: includes/admin/class-saykoai-useful-plugins.php:236
+#: includes/admin/class-saykoai-useful-plugins.php:560
 msgid "Plugin is not installed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:300
+#: includes/admin/class-saykoai-plugin-installer.php:347
 msgid "Plugin is already activated."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:318
-#: includes/admin/class-saykoai-useful-plugins.php:324
+#: includes/admin/class-saykoai-plugin-installer.php:365
+#: includes/admin/class-saykoai-useful-plugins.php:348
 msgid "Plugin activated successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:326
-#: includes/admin/starter-sites/class-starter-import.php:43
+#: includes/admin/class-saykoai-plugin-installer.php:373
+#: includes/admin/starter-sites/class-starter-import.php:44
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:334
+#: includes/admin/class-saykoai-plugin-installer.php:381
 msgid "Notice dismissed."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:61
+#: includes/admin/class-saykoai-theme-installer.php:124
+msgid "SaykoAI theme is ready!"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:126
+msgid "Failed to install the theme. Please try again."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:127
+#: includes/admin/class-saykoai-theme-installer.php:300
+msgid "Failed to activate the theme. Please try again."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:144
+msgid "Action Required — Activate SaykoAI Theme"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:145
+msgid "Action Required — Install SaykoAI Theme"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:147
+msgid "Activate SaykoAI Theme"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:148
+msgid "Install SaykoAI Theme"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:161
+msgid "SaykoAI Companion is the companion plugin for the SaykoAI theme."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:163
+msgid "This plugin adds features such as demo import, a page builder system, and customization for all parts of the website to the theme."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:167
+msgid "The SaykoAI theme is installed but not active. Activate the SaykoAI theme to use the companion dashboard and template settings."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:197
+#: includes/admin/views/tab-home.php:190
+msgid "Need help or advice?"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:203
+#: includes/admin/views/tab-home.php:199
+msgid "Knowledge Base"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:205
+#: includes/admin/views/tab-home.php:201
+msgid "Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:208
+#: includes/admin/views/tab-home.php:204
+msgid "View Documentation"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:218
+#: includes/admin/views/tab-home.php:215
+msgid "Support"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:220
+#: includes/admin/views/tab-home.php:217
+msgid "If your questions that have not been answered by our documentation or video tutorials, just drop us a line."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:223
+#: includes/admin/views/tab-home.php:220
+msgid "Submit a Ticket"
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:240
+msgid "You do not have permission to install themes."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:250
+msgid "Theme is already installed."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:266
+msgid "Theme installed successfully."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:277
+msgid "You do not have permission to activate themes."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:285
+msgid "Theme is not installed."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:291
+msgid "Theme is already active."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:305
+msgid "Theme activated successfully."
+msgstr ""
+
+#: includes/admin/class-saykoai-theme-installer.php:351
+msgid "Theme installation failed. Please try again later."
+msgstr ""
+
+#: includes/admin/class-saykoai-useful-plugins.php:103
 msgid "Stackable – Gutenberg Blocks"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:62
+#: includes/admin/class-saykoai-useful-plugins.php:104
 msgid "A Library of Page Builder Gutenberg Blocks which will reimagine the way you use the WordPress Block Editor."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:65
+#: includes/admin/class-saykoai-useful-plugins.php:107
 msgid "Greenshift"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:66
+#: includes/admin/class-saykoai-useful-plugins.php:108
 msgid "Greenshift helps you create complex pages and animations without code skills and directly inside core editor."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:69
+#: includes/admin/class-saykoai-useful-plugins.php:111
 msgid "Fluent Forms"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:70
+#: includes/admin/class-saykoai-useful-plugins.php:112
 msgid "Build powerful contact and lead capture forms with a drag-and-drop builder, conditional logic, and integrations."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:91
-msgid "SaykoAI Blocks"
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:92
-msgid "Gutenberg blocks for AI chat, prompts, and dynamic layouts that extend the SaykoAI experience in the block editor."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:96
+#: includes/admin/class-saykoai-useful-plugins.php:116
 msgid "Advanced template engine and chat system with custom post types, AJAX handling, and AI integration for WordPress."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:114
-msgid "Paid Memberships Pro"
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:115
-msgid "Create and manage membership levels, restrict content, and accept recurring payments on your WordPress site."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:116
-msgid "Register for free at paidmembershipspro.com, then download your preferred plugin package from their website."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:148
-#: includes/admin/class-saykoai-useful-plugins.php:181
-#: includes/admin/class-saykoai-useful-plugins.php:206
+#: includes/admin/class-saykoai-useful-plugins.php:166
+#: includes/admin/class-saykoai-useful-plugins.php:205
+#: includes/admin/class-saykoai-useful-plugins.php:230
 msgid "Invalid plugin."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:198
+#: includes/admin/class-saykoai-useful-plugins.php:222
 msgid "You do not have permission to deactivate plugins."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:307
-#: includes/admin/views/tab-useful-plugins.php:75
+#: includes/admin/class-saykoai-useful-plugins.php:331
+#: includes/admin/views/tab-useful-plugins.php:59
 msgid "Deactivate"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:309
+#: includes/admin/class-saykoai-useful-plugins.php:333
 msgid "Activate"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:322
+#: includes/admin/class-saykoai-useful-plugins.php:346
 msgid "Plugin deactivated successfully."
 msgstr ""
 
-#. translators: %s: plugin slug
-#: includes/admin/class-saykoai-useful-plugins.php:371
-#, php-format
-msgid "Plugin \"%s\" is not available from the WordPress.org repository."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:386
-#: includes/admin/starter-sites/import/class-plugins-installer.php:174
+#: includes/admin/class-saykoai-useful-plugins.php:406
+#: includes/admin/starter-sites/import/class-plugins-installer.php:177
 msgid "Plugin installation failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:410
-#: includes/admin/starter-sites/import/class-plugins-installer.php:233
+#: includes/admin/class-saykoai-useful-plugins.php:430
+#: includes/admin/starter-sites/import/class-plugins-installer.php:234
 msgid "Bundled plugin download URL is not available."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/class-saykoai-useful-plugins.php:445
-#: includes/admin/starter-sites/import/class-plugins-installer.php:269
+#: includes/admin/class-saykoai-useful-plugins.php:465
+#: includes/admin/starter-sites/import/class-plugins-installer.php:270
 #, php-format
 msgid "Could not install bundled plugin \"%s\" from the demo host."
 msgstr ""
 
 #. translators: 1: plugin slug, 2: error message
-#: includes/admin/class-saykoai-useful-plugins.php:475
-#: includes/admin/starter-sites/import/class-plugins-installer.php:294
+#: includes/admin/class-saykoai-useful-plugins.php:495
+#: includes/admin/starter-sites/import/class-plugins-installer.php:295
 #, php-format
 msgid "Could not download \"%1$s\" from the demo host: %2$s"
 msgstr ""
 
 #. translators: 1: plugin slug, 2: HTTP status code
-#: includes/admin/class-saykoai-useful-plugins.php:489
-#: includes/admin/starter-sites/import/class-plugins-installer.php:308
+#: includes/admin/class-saykoai-useful-plugins.php:509
+#: includes/admin/starter-sites/import/class-plugins-installer.php:309
 #, php-format
 msgid "Demo host returned HTTP %2$d when downloading \"%1$s\"."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/class-saykoai-useful-plugins.php:503
-#: includes/admin/starter-sites/import/class-plugins-installer.php:322
+#: includes/admin/class-saykoai-useful-plugins.php:523
+#: includes/admin/starter-sites/import/class-plugins-installer.php:323
 #, php-format
 msgid "Demo host returned an empty package for \"%s\"."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:516
-#: includes/admin/starter-sites/import/class-plugins-installer.php:335
+#: includes/admin/class-saykoai-useful-plugins.php:536
+#: includes/admin/starter-sites/import/class-plugins-installer.php:336
 msgid "Could not create a temporary file for plugin installation."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:522
-#: includes/admin/starter-sites/import/class-plugins-installer.php:341
+#: includes/admin/class-saykoai-useful-plugins.php:542
+#: includes/admin/starter-sites/import/class-plugins-installer.php:342
 msgid "Could not save the downloaded plugin package."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/admin/starter-sites/class-starter-api.php:76
+#: includes/admin/starter-sites/class-starter-api.php:77
 #, php-format
 msgid "Remote API returned HTTP %d."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:87
+#: includes/admin/starter-sites/class-starter-api.php:99
 msgid "Remote API returned invalid JSON."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:123
-#: includes/admin/starter-sites/class-starter-import.php:120
+#: includes/admin/starter-sites/class-starter-api.php:170
+#: includes/admin/starter-sites/class-starter-import.php:121
 msgid "Invalid demo slug."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:136
+#: includes/admin/starter-sites/class-starter-api.php:191
 msgid "Remote demo package is missing content."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-import.php:53
-#: includes/admin/starter-sites/class-starter-import.php:56
+#: includes/admin/starter-sites/class-starter-import.php:54
+#: includes/admin/starter-sites/class-starter-import.php:57
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-import.php:60
+#: includes/admin/starter-sites/class-starter-import.php:61
 msgid "Unknown action."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-import.php:145
+#: includes/admin/starter-sites/class-starter-import.php:131
 msgid "Could not store the demo package on the server."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-import.php:153
+#: includes/admin/starter-sites/class-starter-import.php:139
 msgid "Demo content could not be saved. The package may be too large for this server."
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:19
+msgid "You do not have permission to delete content."
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:23
+msgid "You do not have permission to reset Customizer settings."
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:268
+msgid "Welcome to WordPress. This is your first post. Edit or delete it, then start writing!"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:273
+msgid "Hello world!"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:288
+msgid "A WordPress Commenter"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:290
+msgid "https://wordpress.org/"
+msgstr ""
+
+#. translators: %s: Gravatar URL.
+#: includes/admin/starter-sites/import/class-content-eraser.php:293
+#, php-format
+msgid ""
+"Hi, this is a comment.\n"
+"To get started with moderating, editing, and deleting comments, please visit the Comments screen in the dashboard.\n"
+"Commenter avatars come from <a href=\"%s\">Gravatar</a>."
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:299
+msgid "https://gravatar.com/"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:308
+msgid "This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:311
+msgid "Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin' caught in the rain.)"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:314
+msgid "...or something like this:"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:317
+msgid "The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community."
+msgstr ""
+
+#. translators: %s: Site admin URL.
+#: includes/admin/starter-sites/import/class-content-eraser.php:322
+#, php-format
+msgid "As a new WordPress user, you should go to <a href=\"%s\">your dashboard</a> to delete this page and create new pages for your content. Have fun!"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:329
+msgid "Sample Page"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:330
+msgid "sample-page"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:355
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:356
+msgid "privacy-policy"
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-content-installer.php:36
@@ -662,31 +856,31 @@ msgstr ""
 msgid "Failed: %1$s (%2$s)"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:36
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:22
 msgid "No Fluent Forms data in this demo."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:44
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:30
 msgid "Fluent Forms must be installed and active to import forms from this demo."
 msgstr ""
 
 #. translators: %d: number of imported forms
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:72
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:48
 #, php-format
 msgid "%d Fluent Form imported."
 msgid_plural "%d Fluent Forms imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:157
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:133
 msgid "A Fluent Forms export entry is missing form fields."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:164
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:140
 msgid "Blank Form"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-fluentforms-installer.php:186
+#: includes/admin/starter-sites/import/class-fluentforms-installer.php:162
 msgid "Could not import a Fluent Form."
 msgstr ""
 
@@ -720,24 +914,23 @@ msgid "Sorry, you do not have permission to install plugins."
 msgstr ""
 
 #: includes/admin/starter-sites/import/class-plugins-installer.php:27
-#: includes/admin/starter-sites/import/class-plugins-installer.php:42
 msgid "No plugins to install."
 msgstr ""
 
 #. translators: %s: comma-separated plugin slugs
-#: includes/admin/starter-sites/import/class-plugins-installer.php:104
+#: includes/admin/starter-sites/import/class-plugins-installer.php:107
 #, php-format
 msgid "Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins)."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/starter-sites/import/class-plugins-installer.php:190
+#: includes/admin/starter-sites/import/class-plugins-installer.php:193
 #, php-format
 msgid "Could not find plugin \"%s\" on WordPress.org or the demo host."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/starter-sites/import/class-plugins-installer.php:355
+#: includes/admin/starter-sites/import/class-plugins-installer.php:356
 #, php-format
 msgid "Plugin \"%s\" is not installed."
 msgstr ""
@@ -1003,7 +1196,7 @@ msgstr ""
 #: includes/admin/views/tab-home.php:144
 #: includes/admin/views/tab-home.php:162
 #: includes/admin/views/tab-home.php:179
-#: includes/admin/views/tab-starter-sites.php:246
+#: includes/admin/views/tab-starter-sites.php:216
 msgid "Customize"
 msgstr ""
 
@@ -1130,142 +1323,628 @@ msgstr ""
 msgid "Change the LLM behaviour and style with a nice set of options that come in handy."
 msgstr ""
 
-#: includes/admin/views/tab-home.php:190
-msgid "Need help or advice?"
-msgstr ""
-
-#: includes/admin/views/tab-home.php:199
-msgid "Knowledge Base"
-msgstr ""
-
-#: includes/admin/views/tab-home.php:201
-msgid "Dive in deeper with our documentation and learn advanced tips and tricks about SaykoAI and its components."
-msgstr ""
-
-#: includes/admin/views/tab-home.php:204
-msgid "View Documentation"
-msgstr ""
-
-#: includes/admin/views/tab-home.php:215
-msgid "Support"
-msgstr ""
-
-#: includes/admin/views/tab-home.php:217
-msgid "If your questions that have not been answered by our documentation or video tutorials, just drop us a line."
-msgstr ""
-
-#: includes/admin/views/tab-home.php:220
-msgid "Submit a Ticket"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:40
+#: includes/admin/views/tab-starter-sites.php:36
 msgid "Import a pre-built demo site in a few clicks."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:44
+#: includes/admin/views/tab-starter-sites.php:40
 msgid "Refresh"
 msgstr ""
 
 #. translators: %s: API base URL
-#: includes/admin/views/tab-starter-sites.php:55
+#: includes/admin/views/tab-starter-sites.php:51
 #, php-format
 msgid "Could not reach the demo catalog at %s. Make sure the reference site is running and demo-transfer-host is active."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:63
+#: includes/admin/views/tab-starter-sites.php:59
 msgid "No starter sites are available yet."
 msgstr ""
 
+#: includes/admin/views/tab-starter-sites.php:76
+msgid "Pro"
+msgstr ""
+
+#: includes/admin/views/tab-starter-sites.php:114
+msgid "Modify Starter Site"
+msgstr ""
+
+#: includes/admin/views/tab-starter-sites.php:115
+msgid "This demo has already been imported. Remove it to restore default WordPress content and Customizer settings, or reinstall the demo with the same import options as before."
+msgstr ""
+
 #: includes/admin/views/tab-starter-sites.php:117
-msgid "Unlock Starter Sites"
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/views/tab-starter-sites.php:118
+msgid "Reinstall"
 msgstr ""
 
 #: includes/admin/views/tab-starter-sites.php:120
-msgid "Import pre-built demo sites and save hours of setup time. SaykoAI Blocks is required to use this feature."
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:124
-#: includes/admin/views/tab-useful-plugins.php:113
-msgid "What you get:"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:126
-#: includes/admin/views/tab-useful-plugins.php:115
-msgid "✓ Pre-designed demo layouts"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:127
-#: includes/admin/views/tab-useful-plugins.php:116
-msgid "✓ Sample content & configurations"
+msgid "Remove deletes all posts and pages, restores the default WordPress content, and resets Customizer settings to their defaults. Installed plugins are not changed."
 msgstr ""
 
 #: includes/admin/views/tab-starter-sites.php:128
-#: includes/admin/views/tab-useful-plugins.php:117
-msgid "✓ One-click import process"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:129
-#: includes/admin/views/tab-useful-plugins.php:118
-msgid "✓ Full access to AI Gutenberg blocks"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:136
-#: includes/admin/views/tab-useful-plugins.php:125
-msgid "Cancel"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:139
-#: includes/admin/views/tab-useful-plugins.php:128
-msgid "Get SaykoAI Blocks"
-msgstr ""
-
-#: includes/admin/views/tab-starter-sites.php:158
 msgid "Choose what to import from this starter site."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:162
+#: includes/admin/views/tab-starter-sites.php:132
 msgid "Import content"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:166
+#: includes/admin/views/tab-starter-sites.php:136
 msgid "Import settings"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:172
+#: includes/admin/views/tab-starter-sites.php:142
 msgid "Remove previously imported content before installing this demo."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:183
+#: includes/admin/views/tab-starter-sites.php:153
 msgid "Select the plugins you want to install for this starter site."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:194
+#: includes/admin/views/tab-starter-sites.php:164
 msgid "Please be patient and do not refresh this page."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:196
+#: includes/admin/views/tab-starter-sites.php:166
 msgid "Preparing…"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:243
+#: includes/admin/views/tab-starter-sites.php:213
 msgid "View Homepage"
 msgstr ""
 
-#: includes/admin/views/tab-useful-plugins.php:50
-msgid "Unlock"
-msgstr ""
-
-#: includes/admin/views/tab-useful-plugins.php:71
-#: includes/admin/views/tab-useful-plugins.php:79
+#: includes/admin/views/tab-useful-plugins.php:55
+#: includes/admin/views/tab-useful-plugins.php:63
 msgid "Download"
 msgstr ""
 
-#: includes/admin/views/tab-useful-plugins.php:106
-msgid "Unlock SaykoAI Blocks"
+#: includes/customizer/controls/openai-models-checkbox.php:50
+msgid "No models added"
 msgstr ""
 
-#: includes/admin/views/tab-useful-plugins.php:109
-msgid "A SaykoAI Blocks license is required to install or activate this plugin."
+#: includes/customizer/controls/openai-models-checkbox.php:67
+msgid "Quick Add:"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:111
+#: includes/customizer/controls/openai-models-checkbox.php:122
+msgid "Add New Model"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:128
+msgid "Model ID"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:130
+msgid "e.g., gpt-4-custom"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:136
+msgid "Title"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:138
+msgid "e.g., GPT-4 Custom"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:144
+msgid "Input Tokens"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:152
+msgid "Output Tokens"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:160
+msgid "Temperature"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:163
+msgid "Model Default (Recommended)"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:164
+msgid "0.0 – Fully Deterministic & Reproducible"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:165
+msgid "0.3 – Very Precise & Conservative"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:166
+msgid "0.5 – Precise with Slight Variation"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:167
+msgid "0.7 – Good Balance (Legacy Default)"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:168
+msgid "1.0 – Natural & Balanced"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:169
+msgid "1.3 – More Creative"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:170
+msgid "1.5+ – Highly Creative / Sometimes Unpredictable"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:172
+msgid "Note: For newer GPT-5 models (e.g., gpt-5-mini and gpt-5-nano), only the \"Model Default\" option works. Other values will be ignored or may cause an error."
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:178
+msgid "Reasoning Effort"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:181
+msgid "None"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:182
+msgid "Low"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:183
+msgid "Medium"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:184
+msgid "High"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:185
+msgid "Extra high"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:187
+msgid "For GPT-5.x reasoning models; use None for simpler models."
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:193
+msgid "Max Total Tokens (Context Window)"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:195
+msgid "Auto / unknown"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:196
+msgid "Informational only. Input + output should not exceed this."
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:205
+msgid "Fallback Model"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:208
+msgid "— None —"
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:211
+msgid "If this model fails (e.g. 404), use this model instead."
+msgstr ""
+
+#: includes/customizer/controls/openai-models-checkbox.php:220
+msgid "Add Model"
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:19
+msgid "Custom AI API"
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:33
+msgid "Model Name"
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:34
+msgid "Enter the model name to use with your Custom AI API."
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:50
+msgid "Custom AI API Base URL"
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:51
+msgid "Enter the base URL of your custom AI API."
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:67
+msgid "Custom AI API Key"
+msgstr ""
+
+#: includes/customizer/options/llm/custom-api.php:68
+msgid "Enter your API key for the custom AI endpoint."
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:102
+msgid "OpenAI"
+msgstr ""
+
+#. translators: %s: link to the Settings > Connectors screen
+#: includes/customizer/options/llm/openai.php:107
+#, php-format
+msgid "The OpenAI API key is configured under Settings > Connectors (introduced in WordPress 7.0), not here. The settings below (models, personality) still apply on top of that connection. %s"
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:108
+msgid "Open Settings > Connectors"
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:133
+msgid "Chat Personality"
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:134
+msgid "Describe who the AI is or what character it plays. For example: \"You are a helpful pirate assistant who speaks in nautical terms.\" Leave blank for default behavior."
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:140
+msgid "e.g., You are a friendly coding tutor who explains concepts simply."
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:150
+msgid "Available Models"
+msgstr ""
+
+#. translators: %s: link to OpenAI models documentation
+#: includes/customizer/options/llm/openai.php:153
+#, php-format
+msgid "Add custom OpenAI models that should be available in Gutenberg blocks. View available models %s."
+msgstr ""
+
+#: includes/customizer/options/llm/openai.php:154
+msgid "here"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:48
+msgid "PMPro General"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:63
+msgid "PMPro General Settings"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:64
+msgid "Customize general Paid Memberships Pro settings."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:68
+msgid "General"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:69
+msgid "General PMPro settings and options."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:72
+msgid "Design"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:73
+msgid "Visual design and styling options."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:92
+msgid "Make Prompt Box Completely Free"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:93
+msgid "When enabled, the prompt box block will be completely free for all users. When disabled, it will function according to the membership levels configured below."
+msgstr ""
+
+#. translators: %d is the numeric ID of the membership level.
+#: includes/customizer/options/PMPro/general.php:112
+#, php-format
+msgid "Level %d"
+msgstr ""
+
+#. translators: %s is the membership level name.
+#: includes/customizer/options/PMPro/general.php:134
+#, php-format
+msgid "Set the allowed number of requests for %s members."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:159
+msgid "No Membership Levels"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:160
+msgid "No membership levels found. Please create membership levels in Paid Memberships Pro settings."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:171
+msgid "Default"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:204
+msgid "Limit Popup Template"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:205
+msgid "Choose a Template Builder layout to use for the limit popup. Select \"Default\" to use the built-in popup with Customizer styles."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:232
+msgid "Popup Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:233
+msgid "Pick a color or gradient for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:286
+msgid "Border Radius"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:287
+msgid "Set the border radius for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:339
+msgid "Padding"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:340
+msgid "Set the padding for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:371
+msgid "Max Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:372
+msgid "Set the maximum width for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:403
+msgid "Popup Icon"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:404
+msgid "Choose an icon to display in the limited popup."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:410
+msgid "Lock"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:418
+msgid "Alert Circle"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:423
+msgid "Info"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:428
+msgid "Shield"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:433
+msgid "Star"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:438
+msgid "sparkles"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:457
+msgid "Text Alignment"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:458
+msgid "Set the text alignment for the popup content."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:464
+msgid "Left"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:472
+msgid "Center"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:477
+msgid "Right"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:485
+msgid "Justify"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:497
+msgid "Message Limit Reached"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:504
+msgid "Title Text"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:505
+msgid "Set the title text for the limit popup."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:512
+msgid "To continue using the AI assistant, please upgrade your membership to a higher tier with more message allowance."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:519
+msgid "Submessage Text"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:520
+msgid "Set the submessage text for the limit popup."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:545
+msgid "Title Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:546
+msgid "Color for h2.saykoai-limit-modal-title"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:564
+msgid "Message Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:565
+msgid "Color for p.saykoai-limit-modal-message"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:583
+msgid "Submessage Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:584
+msgid "Color for p.saykoai-limit-modal-submessage"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:602
+msgid "Strong Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:603
+msgid "Color for strong tags within the popup"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:621
+msgid "Icon Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:622
+msgid "Color for .saykoai-limit-modal-icon"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:640
+msgid "Progress Fill Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:641
+msgid "Background color for .saykoai-limit-modal-progress-fill"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:659
+msgid "Progress Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:660
+msgid "Text color for .saykoai-limit-modal-progress-text"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:679
+msgid "Button Settings"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:680
+msgid "Customize the footer buttons appearance and behavior."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:687
+msgid "Maybe Later"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:694
+msgid "Secondary Button Label"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:695
+msgid "Text for the secondary button (closes the modal)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:702
+msgid "Upgrade Membership"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:709
+msgid "Primary Button Label"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:710
+msgid "Text for the primary button (redirects to membership levels)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:724
+msgid "Primary Button URL"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:725
+msgid "URL for the primary button (redirects to membership levels page)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:768
+msgid "Button Border Radius"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:769
+msgid "Set the border radius for buttons (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:795
+msgid "Primary Button Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:796
+msgid "Background color for the \"Upgrade Membership\" button."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:814
+msgid "Primary Button Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:815
+msgid "Text color for the \"Upgrade Membership\" button."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:833
+msgid "Secondary Button Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:834
+msgid "Background color for the \"Maybe Later\" button."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:852
+msgid "Secondary Button Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:853
+msgid "Text color for the \"Maybe Later\" button."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:897
+msgid "Button Padding"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:898
+msgid "Set the padding for buttons (styles applied via CSS, not inline)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:924
+msgid "Button Layout Mode"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:925
+msgid "Choose how the buttons are sized in the footer."
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:931
+msgid "Equal Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:939
+msgid "Maybe Later Larger"
+msgstr ""
+
+#: includes/customizer/options/PMPro/general.php:947
+msgid "Upgrade Larger"
 msgstr ""
 
 #: src/Chat/ChatAjaxHandler.php:56
@@ -1363,7 +2042,7 @@ msgid "Chat"
 msgstr ""
 
 #: src/PostTypes/ChatPostType.php:38
-#: src/PostTypes/TemplatePostType.php:30
+#: src/PostTypes/TemplatePostType.php:32
 msgid "Add New"
 msgstr ""
 
@@ -1399,39 +2078,39 @@ msgstr ""
 msgid "All Chats"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:28
+#: src/PostTypes/TemplatePostType.php:30
 msgid "Templates"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:29
+#: src/PostTypes/TemplatePostType.php:31
 msgid "Template"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:31
+#: src/PostTypes/TemplatePostType.php:33
 msgid "Add New Template"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:32
+#: src/PostTypes/TemplatePostType.php:34
 msgid "Edit Template"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:33
+#: src/PostTypes/TemplatePostType.php:35
 msgid "New Template"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:34
+#: src/PostTypes/TemplatePostType.php:36
 msgid "View Template"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:35
+#: src/PostTypes/TemplatePostType.php:37
 msgid "Search Templates"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:36
+#: src/PostTypes/TemplatePostType.php:38
 msgid "No templates found"
 msgstr ""
 
-#: src/PostTypes/TemplatePostType.php:37
+#: src/PostTypes/TemplatePostType.php:39
 msgid "No templates found in trash"
 msgstr ""
 
