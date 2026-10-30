@@ -5,7 +5,6 @@
  * Description: This plugin is the companion for the SaykoAI theme, it runs and adds its enhacements only if the SaykoAI theme is installed and active.
  * Version: 1.0.0
  * Author: Hamid Safari
- * Author URI: https://saykoai.site
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: saykoai-companion
