@@ -20,7 +20,7 @@ class SaykoAI_Admin {
 	 */
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 0 );
-		add_action( 'admin_head', array( $this, 'admin_menu_icon_styles' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_menu_icon_styles' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_theme_installer_scripts' ) );
 		add_action( 'wp_ajax_saykoai_toggle_option', array( $this, 'ajax_toggle_option' ) );
@@ -37,7 +37,7 @@ class SaykoAI_Admin {
 			'saykoai-dashboard',
 			array( $this, 'admin_page' ),
 			saykoai_companion_admin_url( 'images/saykologo.svg' ),
-			2
+			80
 		);
 
 		// Dashboard submenu
@@ -57,7 +57,7 @@ class SaykoAI_Admin {
 	 */
 	public function admin_menu_icon_styles() {
 		$icon_url = esc_url( saykoai_companion_admin_url( 'images/saykologo.svg' ) );
-		echo '<style type="text/css">
+		$css      = '
 			#adminmenu li#toplevel_page_saykoai-dashboard .wp-menu-image {
 				position: relative;
 				background: none !important;
@@ -74,7 +74,7 @@ class SaykoAI_Admin {
 				transform: translate(-50%, -50%);
 				width: 20px !important;
 				height: 20px !important;
-				background-image: url(' . wp_json_encode( $icon_url ) . ');
+				background-image: url("' . $icon_url . '");
 				background-size: 20px 20px !important;
 				background-position: center;
 				background-repeat: no-repeat;
@@ -82,7 +82,11 @@ class SaykoAI_Admin {
 			#adminmenu span.fs-submenu-item.fs-sub:before{
 				content: none;
 			}
-		</style>';
+		';
+
+		wp_register_style( 'saykoai-admin-menu', false, array(), SAYKOAI_COMPANION_VERSION );
+		wp_enqueue_style( 'saykoai-admin-menu' );
+		wp_add_inline_style( 'saykoai-admin-menu', $css );
 	}
 
 	/**

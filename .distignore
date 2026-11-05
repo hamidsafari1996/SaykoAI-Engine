@@ -26,7 +26,6 @@
 /phpcs.xml
 /phpcs.xml.dist
 /wp-cli.phar
-/resources
 /package.json
 /package-lock.json
 /vite.config.js

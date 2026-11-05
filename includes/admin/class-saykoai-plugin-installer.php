@@ -121,7 +121,7 @@ class SaykoAI_Plugin_Installer {
 		}
 
 		$all_plugins = get_plugins();
-		return isset( $all_plugins[ self::PLUGIN_SLUG ] );
+		return isset( $all_plugins[ plugin_basename( SAYKOAI_COMPANION_PLUGIN_FILE ) ] );
 	}
 
 	/**
@@ -277,11 +277,7 @@ class SaykoAI_Plugin_Installer {
 			wp_send_json_success( array( 'message' => __( 'Plugin is already installed.', 'saykoai-companion' ), 'installed' => true ) );
 		}
 
-		// First, check if plugin already exists locally
-		$plugin_path = WP_PLUGIN_DIR . '/saykoai-companion/saykoai-companion.php';
-		
-		if ( file_exists( $plugin_path ) ) {
-			// Plugin already exists locally, just activate it
+		if ( file_exists( SAYKOAI_COMPANION_PLUGIN_FILE ) ) {
 			wp_clean_plugins_cache();
 			wp_send_json_success( array( 'message' => __( 'Plugin found locally.', 'saykoai-companion' ), 'installed' => true ) );
 		}
@@ -356,7 +352,7 @@ class SaykoAI_Plugin_Installer {
 		wp_clean_plugins_cache();
 
 		// Activate plugin
-		$result = activate_plugin( self::PLUGIN_SLUG );
+		$result = activate_plugin( plugin_basename( SAYKOAI_COMPANION_PLUGIN_FILE ) );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 500 );

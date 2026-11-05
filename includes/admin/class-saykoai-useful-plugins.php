@@ -170,11 +170,7 @@ class SaykoAI_Useful_Plugins {
 			wp_send_json_success( self::build_plugin_state_response( $slug ) );
 		}
 
-		if ( self::is_hosted_plugin_slug( $slug ) ) {
-			$result = $this->install_from_host( $slug );
-		} else {
-			$result = $this->install_from_repo( $slug );
-		}
+		$result = $this->install_from_repo( $slug );
 
 		if ( is_wp_error( $result ) ) {
 			$error_data = array( 'message' => $result->get_error_message() );
@@ -256,14 +252,6 @@ class SaykoAI_Useful_Plugins {
 	 */
 	private static function is_allowed_manageable_slug( $slug ) {
 		return in_array( $slug, self::get_manageable_plugin_slugs(), true );
-	}
-
-	/**
-	 * @param string $slug Plugin slug.
-	 * @return bool
-	 */
-	private static function is_hosted_plugin_slug( $slug ) {
-		return in_array( $slug, self::get_hosted_plugin_slugs(), true );
 	}
 
 	/**
@@ -409,140 +397,6 @@ class SaykoAI_Useful_Plugins {
 		wp_clean_plugins_cache( false );
 
 		return true;
-	}
-
-	/**
-	 * @param string $slug Plugin slug.
-	 * @return true|WP_Error
-	 */
-	private function install_from_host( $slug ) {
-		if ( ! class_exists( 'SaykoAI_Starter_API' ) ) {
-			require_once saykoai_companion_admin_path( 'starter-sites/class-starter-api.php' );
-		}
-
-		$this->require_upgrader();
-
-		SaykoAI_Starter_API::get_hosted_plugins( true );
-
-		$url = SaykoAI_Starter_API::get_plugin_download_url( $slug );
-
-		if ( ! $url ) {
-			return new WP_Error( 'plugin_not_found', __( 'Bundled plugin download URL is not available.', 'saykoai-companion' ) );
-		}
-
-		$temp_file = $this->download_hosted_plugin_package( $url, $slug );
-
-		if ( is_wp_error( $temp_file ) ) {
-			return $temp_file;
-		}
-
-		$skin     = new WP_Ajax_Upgrader_Skin();
-		$upgrader = new Plugin_Upgrader( $skin );
-		$result   = $upgrader->install(
-			$temp_file,
-			array(
-				'clear_update_cache' => false,
-			)
-		);
-
-		wp_delete_file( $temp_file );
-
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
-
-		if ( false === $result ) {
-			$errors = $skin->get_errors();
-
-			if ( is_wp_error( $errors ) && $errors->has_errors() ) {
-				return $errors;
-			}
-
-			return new WP_Error(
-				'install_failed',
-				sprintf(
-					/* translators: %s: plugin slug */
-					__( 'Could not install bundled plugin "%s" from the demo host.', 'saykoai-companion' ),
-					$slug
-				)
-			);
-		}
-
-		wp_clean_plugins_cache( false );
-
-		return true;
-	}
-
-	/**
-	 * @param string $url  Download URL.
-	 * @param string $slug Plugin slug.
-	 * @return string|WP_Error
-	 */
-	private function download_hosted_plugin_package( $url, $slug ) {
-		$response = wp_remote_get(
-			$url,
-			array(
-				'timeout'   => 300,
-				'sslverify' => true,
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return new WP_Error(
-				'download_failed',
-				sprintf(
-					/* translators: 1: plugin slug, 2: error message */
-					__( 'Could not download "%1$s" from the demo host: %2$s', 'saykoai-companion' ),
-					$slug,
-					$response->get_error_message()
-				)
-			);
-		}
-
-		$code = wp_remote_retrieve_response_code( $response );
-
-		if ( 200 !== (int) $code ) {
-			return new WP_Error(
-				'download_failed',
-				sprintf(
-					/* translators: 1: plugin slug, 2: HTTP status code */
-					__( 'Demo host returned HTTP %2$d when downloading "%1$s".', 'saykoai-companion' ),
-					$slug,
-					(int) $code
-				)
-			);
-		}
-
-		$body = wp_remote_retrieve_body( $response );
-
-		if ( '' === $body ) {
-			return new WP_Error(
-				'download_failed',
-				sprintf(
-					/* translators: %s: plugin slug */
-					__( 'Demo host returned an empty package for "%s".', 'saykoai-companion' ),
-					$slug
-				)
-			);
-		}
-
-		if ( ! function_exists( 'wp_tempnam' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-
-		$temp_file = wp_tempnam( $slug . '.zip' );
-
-		if ( ! $temp_file ) {
-			return new WP_Error( 'download_failed', __( 'Could not create a temporary file for plugin installation.', 'saykoai-companion' ) );
-		}
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		if ( false === file_put_contents( $temp_file, $body ) ) {
-			wp_delete_file( $temp_file );
-			return new WP_Error( 'download_failed', __( 'Could not save the downloaded plugin package.', 'saykoai-companion' ) );
-		}
-
-		return $temp_file;
 	}
 
 	/**

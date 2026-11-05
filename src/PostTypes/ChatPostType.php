@@ -51,9 +51,8 @@ class ChatPostType
             'public' => false,
             'publicly_queryable' => true,
             'exclude_from_search' => true,
-            'show_ui' => true,
-            'show_in_menu' => true,
-            'menu_position' => 25,
+            'show_ui' => false,
+            'show_in_menu' => false,
             'menu_icon' => 'dashicons-format-chat',
             'supports' => ['title', 'editor', 'author'],
             'capability_type' => 'post',
@@ -63,7 +62,7 @@ class ChatPostType
                 'slug' => 'chat',
                 'with_front' => false
             ],
-            'show_in_rest' => true,
+            'show_in_rest' => false,
         ];
 
         register_post_type(self::POST_TYPE, $args);
@@ -81,7 +80,19 @@ class ChatPostType
             'type' => 'string',
             'single' => true,
             'show_in_rest' => true,
-            'auth_callback' => function() { return current_user_can('read'); }
+            'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                unset($allowed, $meta_key);
+
+                if (current_user_can('manage_options')) {
+                    return true;
+                }
+
+                if (!$post_id) {
+                    return is_user_logged_in();
+                }
+
+                return (int) get_post_field('post_author', $post_id) === get_current_user_id();
+            }
         ]);
 
         // block_id used by UI placement
@@ -89,7 +100,19 @@ class ChatPostType
             'type' => 'string',
             'single' => true,
             'show_in_rest' => true,
-            'auth_callback' => function() { return current_user_can('read'); }
+            'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                unset($allowed, $meta_key);
+
+                if (current_user_can('manage_options')) {
+                    return true;
+                }
+
+                if (!$post_id) {
+                    return is_user_logged_in();
+                }
+
+                return (int) get_post_field('post_author', $post_id) === get_current_user_id();
+            }
         ]);
 
         // model selected for this chat
@@ -97,7 +120,19 @@ class ChatPostType
             'type' => 'string',
             'single' => true,
             'show_in_rest' => true,
-            'auth_callback' => function() { return current_user_can('read'); }
+            'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                unset($allowed, $meta_key);
+
+                if (current_user_can('manage_options')) {
+                    return true;
+                }
+
+                if (!$post_id) {
+                    return is_user_logged_in();
+                }
+
+                return (int) get_post_field('post_author', $post_id) === get_current_user_id();
+            }
         ]);
 
         // messages JSON array
@@ -105,7 +140,19 @@ class ChatPostType
             'type' => 'string',
             'single' => true,
             'show_in_rest' => true,
-            'auth_callback' => function() { return current_user_can('read'); }
+            'auth_callback' => function ($allowed, $meta_key, $post_id) {
+                unset($allowed, $meta_key);
+
+                if (current_user_can('manage_options')) {
+                    return true;
+                }
+
+                if (!$post_id) {
+                    return is_user_logged_in();
+                }
+
+                return (int) get_post_field('post_author', $post_id) === get_current_user_id();
+            }
         ]);
     }
 }

@@ -56,8 +56,8 @@ class SaykoAI_WXR_Parser {
 				echo $error[0] . ':' . $error[1] . ' ' . esc_html( $error[2] );
 			}
 			echo '</pre>';
-			echo '<p><strong>' . __( 'There was an error when reading this WXR file', 'saykoai-companion' ) . '</strong><br />';
-			echo __( 'Details are shown above. The importer will now try again with a different parser...', 'saykoai-companion' ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'There was an error when reading this WXR file', 'saykoai-companion' ) . '</strong><br />';
+			echo esc_html__( 'Details are shown above. The importer will now try again with a different parser...', 'saykoai-companion' ) . '</p>';
 		}
 
 		// use regular expressions if nothing else available or this is bad XML

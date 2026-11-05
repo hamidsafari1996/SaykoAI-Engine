@@ -10,11 +10,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file included within a function scope; variables are local, not global.
 
-$demos     = SaykoAI_Starter_API::get_catalog();
-$api_url   = SaykoAI_Starter_API::get_api_url();
-$has_error = is_wp_error( $demos );
-$error_msg = $has_error ? $demos->get_error_message() : '';
-$demos     = $has_error ? array() : $demos;
+if (
+	isset( $_POST['saykoai_starter_sites_consent'] )
+	&& isset( $_POST['_wpnonce'] )
+	&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'saykoai_starter_sites_consent' )
+	&& current_user_can( 'manage_options' )
+) {
+	SaykoAI_Starter_API::grant_remote_consent();
+}
+
+$has_consent = SaykoAI_Starter_API::has_remote_consent();
+$api_url     = SaykoAI_Starter_API::get_api_url();
+$demos       = array();
+$has_error   = false;
+$error_msg   = '';
+
+if ( $has_consent ) {
+	$demos     = SaykoAI_Starter_API::get_catalog();
+	$has_error = is_wp_error( $demos );
+	$error_msg = $has_error ? $demos->get_error_message() : '';
+	$demos     = $has_error ? array() : $demos;
+}
 
 $placeholder_file = SAYKOAI_COMPANION_PLUGIN_DIR . 'assets/admin/images/demo-placeholder.svg';
 $placeholder      = file_exists( $placeholder_file )
@@ -36,12 +52,30 @@ $starter_checkbox_span = 'flex flex-col gap-1 text-sm text-gray-700';
 				<?php esc_html_e( 'Import a pre-built demo site in a few clicks.', 'saykoai-companion' ); ?>
 			</p>
 		</div>
+		<?php if ( $has_consent ) : ?>
 		<button type="button" id="saykoai-starter-refresh" class="<?php echo esc_attr( $starter_btn_secondary ); ?>">
 			<?php esc_html_e( 'Refresh', 'saykoai-companion' ); ?>
 		</button>
+		<?php endif; ?>
 	</div>
 
-	<?php if ( $has_error ) : ?>
+	<?php if ( ! $has_consent ) : ?>
+		<div class="bg-white border border-gray-200 rounded-lg p-6 text-gray-700">
+			<p class="mb-4">
+				<?php esc_html_e( 'Starter site demos are hosted on saykoai.site. Loading this catalog contacts that server to list available demos. Nothing is downloaded until you import a demo, and required plugins are installed only from WordPress.org.', 'saykoai-companion' ); ?>
+			</p>
+			<form method="post">
+				<?php wp_nonce_field( 'saykoai_starter_sites_consent' ); ?>
+				<label class="flex items-start gap-2 mb-4 text-sm">
+					<input type="checkbox" name="saykoai_starter_sites_consent" value="1" required>
+					<span><?php esc_html_e( 'I agree to load the starter sites catalog from saykoai.site.', 'saykoai-companion' ); ?></span>
+				</label>
+				<button type="submit" class="<?php echo esc_attr( $starter_btn_primary ); ?>">
+					<?php esc_html_e( 'Load starter sites', 'saykoai-companion' ); ?>
+				</button>
+			</form>
+		</div>
+	<?php elseif ( $has_error ) : ?>
 		<div class="bg-red-50 border border-red-200 rounded-lg p-6 text-red-800">
 			<p><?php echo esc_html( $error_msg ); ?></p>
 			<p class="text-sm mt-2">

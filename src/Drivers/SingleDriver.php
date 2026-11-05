@@ -2,45 +2,26 @@
 
 namespace SaykoAI\Companion\Drivers;
 
-use SaykoAI\Companion\Core\Contracts\DriverInterface;
-
 /**
- * Single Driver
- * 
- * Handles single post/page template rendering
+ * Single post / page Driver
  */
-class SingleDriver implements DriverInterface
+class SingleDriver extends AbstractTemplateDriver
 {
-    /**
-     * Render single template
-     *
-     * @param array $data Template data
-     * @return string Rendered output
-     */
-    public function render(array $data = []): string
-    {
-        // Implementation will be added
-        return '';
-    }
-
-    /**
-     * Get driver name
-     *
-     * @return string
-     */
     public function getName(): string
     {
-        return 'single';
+        return 'single_post';
+    }
+
+    public function supports(string $context): bool
+    {
+        return in_array($context, ['single', 'single_post', 'page'], true);
     }
 
     /**
-     * Check if driver supports the given context
-     *
-     * @param string $context Context identifier
-     * @return bool
+     * @return string[]
      */
-    public function supports(string $context): bool
+    protected function getMetaTypes(): array
     {
-        return $context === 'single' || $context === 'page';
+        return ['single_post', 'single'];
     }
 }

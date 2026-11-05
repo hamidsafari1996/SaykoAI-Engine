@@ -93,29 +93,37 @@ class SaykoAI_Starter_Content_Installer {
 		$_POST['fetch_attachments'] = $wp_import->fetch_attachments;
 
 		$is_first_import_request = true;
-		$body                  = json_decode( file_get_contents( 'php://input' ), true );
+		$raw_body                = file_get_contents( 'php://input' );
+		$body                    = is_string( $raw_body ) ? json_decode( $raw_body, true ) : null;
 
-		if ( isset( $body['importer_data'] ) ) {
+		if ( ! is_array( $body ) ) {
+			$body = array();
+		}
+
+		if ( isset( $body['importer_data'] ) && is_array( $body['importer_data'] ) ) {
 			$is_first_import_request = false;
 			$importer_data           = $body['importer_data'];
 
-			$wp_import->processed_authors    = $importer_data['processed_authors'];
-			$wp_import->author_mapping       = $importer_data['author_mapping'];
-			$wp_import->processed_terms      = $importer_data['processed_terms'];
-			$wp_import->processed_posts      = $importer_data['processed_posts'];
-			$wp_import->post_orphans         = $importer_data['post_orphans'];
-			$wp_import->processed_menu_items = $importer_data['processed_menu_items'];
-			$wp_import->menu_item_orphans    = $importer_data['menu_item_orphans'];
-			$wp_import->missing_menu_items   = $importer_data['missing_menu_items'];
-			$wp_import->url_remap            = $importer_data['url_remap'];
-			$wp_import->featured_images      = $importer_data['featured_images'];
+			$wp_import->processed_authors    = isset( $importer_data['processed_authors'] ) && is_array( $importer_data['processed_authors'] ) ? $importer_data['processed_authors'] : array();
+			$wp_import->author_mapping       = isset( $importer_data['author_mapping'] ) && is_array( $importer_data['author_mapping'] ) ? $importer_data['author_mapping'] : array();
+			$wp_import->processed_terms      = isset( $importer_data['processed_terms'] ) && is_array( $importer_data['processed_terms'] ) ? $importer_data['processed_terms'] : array();
+			$wp_import->processed_posts      = isset( $importer_data['processed_posts'] ) && is_array( $importer_data['processed_posts'] ) ? $importer_data['processed_posts'] : array();
+			$wp_import->post_orphans         = isset( $importer_data['post_orphans'] ) && is_array( $importer_data['post_orphans'] ) ? $importer_data['post_orphans'] : array();
+			$wp_import->processed_menu_items = isset( $importer_data['processed_menu_items'] ) && is_array( $importer_data['processed_menu_items'] ) ? $importer_data['processed_menu_items'] : array();
+			$wp_import->menu_item_orphans    = isset( $importer_data['menu_item_orphans'] ) && is_array( $importer_data['menu_item_orphans'] ) ? $importer_data['menu_item_orphans'] : array();
+			$wp_import->missing_menu_items   = isset( $importer_data['missing_menu_items'] ) && is_array( $importer_data['missing_menu_items'] ) ? $importer_data['missing_menu_items'] : array();
+			$wp_import->url_remap            = isset( $importer_data['url_remap'] ) && is_array( $importer_data['url_remap'] ) ? $importer_data['url_remap'] : array();
+			$wp_import->featured_images      = isset( $importer_data['featured_images'] ) && is_array( $importer_data['featured_images'] ) ? $importer_data['featured_images'] : array();
 		}
 
 		$this->content_started_at = microtime( true );
 		$content_import_timeout   = 600;
 
-		if ( isset( $body['duration'] ) && intval( $body['duration'] ) !== 0 ) {
-			$content_import_timeout = intval( $body['duration'] );
+		if ( isset( $body['duration'] ) ) {
+			$content_import_timeout = absint( $body['duration'] );
+			if ( 0 === $content_import_timeout ) {
+				$content_import_timeout = 600;
+			}
 		}
 
 		add_filter(

@@ -17,8 +17,26 @@ class SaykoAI_Starter_API {
 	const DEFAULT_API_URL = 'https://saykoai.site/demo';
 	const TIMEOUT         = 120;
 	const CACHE_KEY               = 'saykoai_starter_catalog';
-	const CACHE_KEY_HOSTED_PLUGINS = 'saykoai_starter_hosted_plugins';
 	const CACHE_TTL               = 900;
+	const CONSENT_OPTION          = 'saykoai_allow_remote_starter_sites';
+
+	/**
+	 * Whether the site admin opted in to loading starter sites from saykoai.site.
+	 *
+	 * @return bool
+	 */
+	public static function has_remote_consent() {
+		return (bool) get_option( self::CONSENT_OPTION, false );
+	}
+
+	/**
+	 * Record explicit admin consent to contact the remote demo catalog.
+	 *
+	 * @return void
+	 */
+	public static function grant_remote_consent() {
+		update_option( self::CONSENT_OPTION, 1, false );
+	}
 
 	public static function get_api_url() {
 		$url = get_option( 'saykoai_starter_sites_api_url', self::DEFAULT_API_URL );
@@ -104,6 +122,13 @@ class SaykoAI_Starter_API {
 	}
 
 	public static function get_catalog( $base_url = null, $force = false ) {
+		if ( ! self::has_remote_consent() ) {
+			return new WP_Error(
+				'consent_required',
+				__( 'Remote starter sites are not loaded until you agree to download the catalog from saykoai.site.', 'saykoai-companion' )
+			);
+		}
+
 		if ( ! $force ) {
 			$cached = get_transient( self::CACHE_KEY );
 			if ( is_array( $cached ) ) {
@@ -164,6 +189,13 @@ class SaykoAI_Starter_API {
 	}
 
 	public static function get_demo_package( $slug, $base_url = null ) {
+		if ( ! self::has_remote_consent() ) {
+			return new WP_Error(
+				'consent_required',
+				__( 'Remote starter sites are not loaded until you agree to download the catalog from saykoai.site.', 'saykoai-companion' )
+			);
+		}
+
 		$slug = sanitize_title( $slug );
 	
 		if ( ! $slug ) {
@@ -193,82 +225,6 @@ class SaykoAI_Starter_API {
 		}
 
 		return $data;
-	}
-
-	/**
-	 * Fetch the demo host's bundled plugin catalog.
-	 *
-	 * @param bool $force Bypass transient cache.
-	 * @return array<string, string> Map of plugin slug => download URL.
-	 */
-	public static function get_hosted_plugins( $force = false ) {
-		if ( ! $force ) {
-			$cached = get_transient( self::CACHE_KEY_HOSTED_PLUGINS );
-			if ( is_array( $cached ) ) {
-				return $cached;
-			}
-		}
-
-		$url  = self::get_rest_url( self::get_api_url(), 'plugins' );
-		$data = self::request( $url );
-
-		if ( is_wp_error( $data ) ) {
-			return array();
-		}
-
-		$plugins = array();
-
-		foreach ( $data as $plugin ) {
-			if ( ! is_array( $plugin ) || empty( $plugin['slug'] ) ) {
-				continue;
-			}
-
-			$slug = sanitize_key( $plugin['slug'] );
-
-			if ( ! $slug ) {
-				continue;
-			}
-
-			$plugins[ $slug ] = ! empty( $plugin['download_url'] )
-				? esc_url_raw( $plugin['download_url'] )
-				: self::get_rest_url( self::get_api_url(), 'plugins/' . $slug );
-		}
-
-		set_transient( self::CACHE_KEY_HOSTED_PLUGINS, $plugins, self::CACHE_TTL );
-
-		return $plugins;
-	}
-
-	public static function is_hosted_plugin( $slug ) {
-		$slug = sanitize_key( $slug );
-
-		if ( ! $slug ) {
-			return false;
-		}
-
-		if ( in_array( $slug, SaykoAI_Admin::get_starter_bundled_plugins(), true ) ) {
-			return true;
-		}
-
-		$hosted = self::get_hosted_plugins();
-
-		return isset( $hosted[ $slug ] );
-	}
-
-	public static function get_plugin_download_url( $slug ) {
-		$slug = sanitize_key( $slug );
-
-		if ( ! $slug ) {
-			return '';
-		}
-
-		$hosted = self::get_hosted_plugins();
-
-		if ( isset( $hosted[ $slug ] ) && $hosted[ $slug ] ) {
-			return $hosted[ $slug ];
-		}
-
-		return self::get_rest_url( self::get_api_url(), 'plugins/' . $slug );
 	}
 
 	public static function normalize_demo_for_display( $demo ) {

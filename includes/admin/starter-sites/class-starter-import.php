@@ -161,6 +161,17 @@ class SaykoAI_Starter_Import {
 			$plugins = array();
 		}
 
+		$plugins = array_values(
+			array_filter(
+				array_map(
+					static function ( $slug ) {
+						return is_string( $slug ) ? sanitize_key( $slug ) : '';
+					},
+					$plugins
+				)
+			)
+		);
+
 		wp_send_json_success(
 			array(
 				'status' => SaykoAI_Starter_Demo_Session::get_plugins_status( $plugins ),

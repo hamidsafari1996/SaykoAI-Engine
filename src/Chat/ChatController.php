@@ -125,7 +125,28 @@ class ChatController
      */
     public function check_permissions(): bool
     {
-        return current_user_can('edit_posts');
+        return is_user_logged_in();
+    }
+
+    /**
+     * Whether the current user may access a chat post.
+     *
+     * @param int $chat_id Chat post ID.
+     * @return bool
+     */
+    private function user_can_access_chat(int $chat_id): bool
+    {
+        $post = get_post($chat_id);
+
+        if (!$post || $post->post_type !== 'saykoai_chat') {
+            return false;
+        }
+
+        if (current_user_can('manage_options')) {
+            return true;
+        }
+
+        return (int) $post->post_author === get_current_user_id();
     }
 
     /**
@@ -136,7 +157,12 @@ class ChatController
      */
     public function get_chats(\WP_REST_Request $request): \WP_REST_Response
     {
-        $chats = $this->service->getAllChats();
+        if (current_user_can('manage_options')) {
+            $chats = $this->service->getAllChats();
+        } else {
+            $chats = $this->service->getUserChats(get_current_user_id());
+        }
+
         return new \WP_REST_Response($chats, 200);
     }
 
@@ -149,6 +175,11 @@ class ChatController
     public function get_chat(\WP_REST_Request $request)
     {
         $chat_id = (int) $request->get_param('id');
+
+        if (!$this->user_can_access_chat($chat_id)) {
+            return new \WP_Error('forbidden', __('You cannot access this chat.', 'saykoai-companion'), ['status' => 403]);
+        }
+
         $chat = $this->service->getChat($chat_id);
 
         if (!$chat) {
@@ -193,6 +224,10 @@ class ChatController
         $chat_id = (int) $request->get_param('id');
         $title = (string) $request->get_param('title');
 
+        if (!$this->user_can_access_chat($chat_id)) {
+            return new \WP_Error('forbidden', __('You cannot access this chat.', 'saykoai-companion'), ['status' => 403]);
+        }
+
         $result = $this->service->updateChatTitle($chat_id, $title);
 
         if (!$result) {
@@ -212,6 +247,11 @@ class ChatController
     public function delete_chat(\WP_REST_Request $request)
     {
         $chat_id = (int) $request->get_param('id');
+
+        if (!$this->user_can_access_chat($chat_id)) {
+            return new \WP_Error('forbidden', __('You cannot access this chat.', 'saykoai-companion'), ['status' => 403]);
+        }
+
         $result = $this->service->deleteChat($chat_id);
 
         if (!$result) {

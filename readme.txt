@@ -17,16 +17,18 @@ SaykoAI Companion is a WordPress plugin that provides an advanced template syste
 Key features:
 - Custom post types for chats and templates
 - Secure AJAX handlers for chat creation, messaging, and management
-- Template loading and driver system for headers, footers, sidebars, and singles
+- Template post type and drivers that load header, footer, sidebar, layout, and single templates stored as Gutenberg content
+- The SaykoAI theme places those templates in the matching theme locations
 - Meta fields and Customizer integration for layout customization
 - Private per-user chat visibility and history persistence
+- Optional starter sites catalog from saykoai.site, loaded only after admin consent. Demo plugins are installed from WordPress.org.
 
 == Installation ==
 
 1. Upload the `saykoai-companion` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' screen in WordPress
 3. Configure settings in SaykoAI Companion → Settings in your WordPress dashboard (API keys, layouts, etc.)
-4. Open SaykoAI Companion in the dashboard to manage templates, chats, and starter sites
+4. Open SaykoAI Companion in the dashboard to manage templates and starter sites
 
 == Frequently Asked Questions ==
 
@@ -41,6 +43,14 @@ Yes, chats are tied to the logged-in user and only visible to the owner (admins 
 = Does it work with any theme? =
 
 No. SaykoAI Companion is built for the SaykoAI theme and adds its enhancements only when that theme is installed and active.
+
+= Where is the source code? =
+
+Unminified admin JavaScript and CSS live in `resources/admin/`. The compiled files in `assets/admin/` are built with Vite (`npm run build`). Source and build tools are also at https://github.com/hamidsafari1996/saykoai-companion
+
+= How do starter sites work? =
+
+Opening Starter Sites does not contact a remote server until you agree to load the catalog from saykoai.site. Importing a demo downloads content from that service. Required plugins are installed from WordPress.org only.
 
 == Changelog ==
 
