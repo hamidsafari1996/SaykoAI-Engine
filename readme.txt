@@ -27,14 +27,14 @@ Key features:
 
 1. Upload the `saykoai-companion` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure settings in SaykoAI Companion → Settings in your WordPress dashboard (API keys, layouts, etc.)
-4. Open SaykoAI Companion in the dashboard to manage templates and starter sites
+3. Add your OpenAI API key under Settings → Connectors
+4. Open SaykoAI Companion in the dashboard to manage templates and starter sites. Model and layout options are in Appearance → Customize.
 
 == Frequently Asked Questions ==
 
 = How do I configure AI API keys? =
 
-Go to SaykoAI Companion → Settings in your WordPress dashboard and enter your API details.
+Add your OpenAI API key under Settings → Connectors. Model and personality options stay in Appearance → Customize. If you use a custom AI endpoint, its key is set in Appearance → Customize → Custom AI API.
 
 = Are chats private? =
 
@@ -46,7 +46,7 @@ No. SaykoAI Companion is built for the SaykoAI theme and adds its enhancements o
 
 = Where is the source code? =
 
-Unminified admin JavaScript and CSS live in `resources/admin/`. The compiled files in `assets/admin/` are built with Vite (`npm run build`). Source and build tools are also at https://github.com/hamidsafari1996/saykoai-companion
+Unminified admin JavaScript and CSS live in `resources/admin/` inside this plugin. The compiled files in `assets/admin/` are built with Vite (`npm run build`).
 
 = How do starter sites work? =
 
