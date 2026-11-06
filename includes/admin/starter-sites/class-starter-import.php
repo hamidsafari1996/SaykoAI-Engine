@@ -152,30 +152,51 @@ class SaykoAI_Starter_Import {
 	}
 
 	public function ajax_get_plugins_status() {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in dispatch_ajax(). plugins is a JSON string decoded and sanitized per-item in get_plugins_status().
-		$plugins_raw = isset( $_POST['plugins'] ) ? wp_unslash( $_POST['plugins'] ) : '[]';
-		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$plugins     = json_decode( $plugins_raw, true );
+		check_ajax_referer( 'saykoai_starter_sites', 'nonce' );
 
-		if ( ! is_array( $plugins ) ) {
-			$plugins = array();
-		}
-
-		$plugins = array_values(
-			array_filter(
-				array_map(
-					static function ( $slug ) {
-						return is_string( $slug ) ? sanitize_key( $slug ) : '';
-					},
-					$plugins
-				)
-			)
-		);
+		$plugins_raw = isset( $_POST['plugins'] ) ? sanitize_text_field( wp_unslash( $_POST['plugins'] ) ) : '[]';
+		$plugins     = $this->sanitize_plugin_slug_list( $plugins_raw );
 
 		wp_send_json_success(
 			array(
 				'status' => SaykoAI_Starter_Demo_Session::get_plugins_status( $plugins ),
 			)
 		);
+	}
+
+	/**
+	 * Decode a JSON or colon-separated plugin list and keep only sanitized slugs.
+	 *
+	 * @param mixed $raw Raw request value.
+	 * @return string[]
+	 */
+	private function sanitize_plugin_slug_list( $raw ) {
+		$slugs = array();
+
+		if ( is_string( $raw ) ) {
+			$raw = trim( $raw );
+
+			if ( '' === $raw ) {
+				return array();
+			}
+
+			if ( '[' === substr( $raw, 0, 1 ) ) {
+				$decoded = json_decode( $raw, true );
+				$slugs   = is_array( $decoded ) ? $decoded : array();
+			} else {
+				$slugs = explode( ':', $raw );
+			}
+		} elseif ( is_array( $raw ) ) {
+			$slugs = $raw;
+		}
+
+		$slugs = array_map(
+			static function ( $slug ) {
+				return is_string( $slug ) ? sanitize_key( $slug ) : '';
+			},
+			$slugs
+		);
+
+		return array_values( array_filter( $slugs ) );
 	}
 }

@@ -290,7 +290,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 		wp_defer_comment_counting( false );
 
 		if ( ! $this->silent_mode ) {
-			echo '<p>' . esc_html__( 'All done.', 'saykoai-companion' ) . ' <a href="' . admin_url() . '">' . esc_html__( 'Have fun!', 'saykoai-companion' ) . '</a>' . '</p>';
+			echo '<p>' . esc_html__( 'All done.', 'saykoai-companion' ) . ' <a href="' . esc_url( admin_url() ) . '">' . esc_html__( 'Have fun!', 'saykoai-companion' ) . '</a>' . '</p>';
 			echo '<p>' . esc_html__( 'Remember to update the passwords and roles of imported users.', 'saykoai-companion' ) . '</p>';
 		}
 
@@ -401,9 +401,9 @@ class SaykoAI_WP_Import extends WP_Importer {
 	function import_options() {
 		$j = 0;
 ?>
-<form action="<?php echo admin_url( 'admin.php?import=wordpress&amp;step=2' ); ?>" method="post">
+<form action="<?php echo esc_url( admin_url( 'admin.php?import=wordpress&step=2' ) ); ?>" method="post">
 	<?php wp_nonce_field( 'import-wordpress' ); ?>
-	<input type="hidden" name="import_id" value="<?php echo $this->id; ?>" />
+	<input type="hidden" name="import_id" value="<?php echo esc_attr( (string) $this->id ); ?>" />
 
 <?php if ( ! empty( $this->authors ) ) : ?>
 	<h3><?php esc_html_e( 'Assign Authors', 'saykoai-companion' ); ?></h3>
@@ -513,15 +513,15 @@ class SaykoAI_WP_Import extends WP_Importer {
 				}
 			} else if ( $create_users ) {
 				if ( ! empty($_POST['user_new'][$i]) ) {
-					$user_id = wp_create_user( $_POST['user_new'][$i], wp_generate_password() );
+					$user_id = wp_create_user( sanitize_user( wp_unslash( $_POST['user_new'][ $i ] ), true ), wp_generate_password() );
 				} else if ( $this->version != '1.0' ) {
 					$user_data = array(
-						'user_login' => $old_login,
-						'user_pass' => wp_generate_password(),
-						'user_email' => isset( $this->authors[$old_login]['author_email'] ) ? $this->authors[$old_login]['author_email'] : '',
-						'display_name' => $this->authors[$old_login]['author_display_name'],
-						'first_name' => isset( $this->authors[$old_login]['author_first_name'] ) ? $this->authors[$old_login]['author_first_name'] : '',
-						'last_name' => isset( $this->authors[$old_login]['author_last_name'] ) ? $this->authors[$old_login]['author_last_name'] : '',
+						'user_login'   => sanitize_user( $old_login, true ),
+						'user_pass'    => wp_generate_password(),
+						'user_email'   => isset( $this->authors[ $old_login ]['author_email'] ) ? sanitize_email( $this->authors[ $old_login ]['author_email'] ) : '',
+						'display_name' => isset( $this->authors[ $old_login ]['author_display_name'] ) ? sanitize_text_field( $this->authors[ $old_login ]['author_display_name'] ) : '',
+						'first_name'   => isset( $this->authors[ $old_login ]['author_first_name'] ) ? sanitize_text_field( $this->authors[ $old_login ]['author_first_name'] ) : '',
+						'last_name'    => isset( $this->authors[ $old_login ]['author_last_name'] ) ? sanitize_text_field( $this->authors[ $old_login ]['author_last_name'] ) : '',
 					);
 					$user_id = wp_insert_user( $user_data );
 				}
@@ -540,7 +540,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 						esc_html( sanitize_text_field( $this->authors[ $old_login ]['author_display_name'] ) )
 					);
 					if ( defined('IMPORT_DEBUG') && IMPORT_DEBUG )
-						echo ' ' . $user_id->get_error_message();
+						echo ' ' . esc_html( $user_id->get_error_message() );
 					echo '<br />';
 				}
 			}
@@ -602,7 +602,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				);
 
 				if (defined('IMPORT_DEBUG') && IMPORT_DEBUG) {
-					echo ': ' . $id->get_error_message();
+					echo ': ' . esc_html( $id->get_error_message() );
 				}
 				echo '<br />';
 				continue;
@@ -655,7 +655,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				);
 
 				if (defined('IMPORT_DEBUG') && IMPORT_DEBUG) {
-					echo ': ' . $id->get_error_message();
+					echo ': ' . esc_html( $id->get_error_message() );
 				}
 
 				echo '<br />';
@@ -730,7 +730,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 				);
 
 				if (defined('IMPORT_DEBUG') && IMPORT_DEBUG) {
-					echo ': ' . $id->get_error_message();
+					echo ': ' . esc_html( $id->get_error_message() );
 				}
 
 				echo '<br />';
@@ -992,12 +992,12 @@ class SaykoAI_WP_Import extends WP_Importer {
 							'Failed to import %1$s &#8220;%2$s&#8221;',
 							'saykoai-companion'
 						),
-						$post_type_object->labels->singular_name,
+						esc_html( $post_type_object->labels->singular_name ),
 						esc_html($post['post_title'])
 					);
 
 					if (defined('IMPORT_DEBUG') && IMPORT_DEBUG) {
-						echo ': ' . $post_id->get_error_message();
+						echo ': ' . esc_html( $post_id->get_error_message() );
 					}
 
 					echo '<br />';
@@ -1042,7 +1042,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 							);
 
 							if (defined('IMPORT_DEBUG') && IMPORT_DEBUG) {
-								echo ': ' . $t->get_error_message();
+								echo ': ' . esc_html( $t->get_error_message() );
 							}
 
 							echo '<br />';

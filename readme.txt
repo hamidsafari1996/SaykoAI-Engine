@@ -52,6 +52,14 @@ Unminified admin JavaScript and CSS live in `resources/admin/`. The compiled fil
 
 Opening Starter Sites does not contact a remote server until you agree to load the catalog from saykoai.site. Importing a demo downloads content from that service. Required plugins are installed from WordPress.org only.
 
+== External services ==
+
+This plugin can connect to the SaykoAI starter sites service at saykoai.site. That service is used only to list available demo sites and to download a demo package after an administrator explicitly agrees.
+
+No remote request is made until an administrator checks the consent box and clicks "Load starter sites". After that, the plugin may send the requested demo slug and, if a license key is saved, that key in an `X-SaykoAI-License-Key` header so pro demos can be unlocked. Importing a demo also downloads the demo content and its media files from that host. Visitor data is not sent. Required plugins are installed from WordPress.org, not from saykoai.site.
+
+This service is provided by SaykoAI: [terms of use](https://saykoai.site/terms/), [privacy policy](https://saykoai.site/privacy/).
+
 == Changelog ==
 
 = 1.0.0 =

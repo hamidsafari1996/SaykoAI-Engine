@@ -94,36 +94,29 @@ class SaykoAI_Starter_Content_Installer {
 
 		$is_first_import_request = true;
 		$raw_body                = file_get_contents( 'php://input' );
-		$body                    = is_string( $raw_body ) ? json_decode( $raw_body, true ) : null;
+		$body                    = $this->sanitize_resume_payload( $raw_body );
 
-		if ( ! is_array( $body ) ) {
-			$body = array();
-		}
-
-		if ( isset( $body['importer_data'] ) && is_array( $body['importer_data'] ) ) {
+		if ( ! empty( $body['importer_data'] ) ) {
 			$is_first_import_request = false;
 			$importer_data           = $body['importer_data'];
 
-			$wp_import->processed_authors    = isset( $importer_data['processed_authors'] ) && is_array( $importer_data['processed_authors'] ) ? $importer_data['processed_authors'] : array();
-			$wp_import->author_mapping       = isset( $importer_data['author_mapping'] ) && is_array( $importer_data['author_mapping'] ) ? $importer_data['author_mapping'] : array();
-			$wp_import->processed_terms      = isset( $importer_data['processed_terms'] ) && is_array( $importer_data['processed_terms'] ) ? $importer_data['processed_terms'] : array();
-			$wp_import->processed_posts      = isset( $importer_data['processed_posts'] ) && is_array( $importer_data['processed_posts'] ) ? $importer_data['processed_posts'] : array();
-			$wp_import->post_orphans         = isset( $importer_data['post_orphans'] ) && is_array( $importer_data['post_orphans'] ) ? $importer_data['post_orphans'] : array();
-			$wp_import->processed_menu_items = isset( $importer_data['processed_menu_items'] ) && is_array( $importer_data['processed_menu_items'] ) ? $importer_data['processed_menu_items'] : array();
-			$wp_import->menu_item_orphans    = isset( $importer_data['menu_item_orphans'] ) && is_array( $importer_data['menu_item_orphans'] ) ? $importer_data['menu_item_orphans'] : array();
-			$wp_import->missing_menu_items   = isset( $importer_data['missing_menu_items'] ) && is_array( $importer_data['missing_menu_items'] ) ? $importer_data['missing_menu_items'] : array();
-			$wp_import->url_remap            = isset( $importer_data['url_remap'] ) && is_array( $importer_data['url_remap'] ) ? $importer_data['url_remap'] : array();
-			$wp_import->featured_images      = isset( $importer_data['featured_images'] ) && is_array( $importer_data['featured_images'] ) ? $importer_data['featured_images'] : array();
+			$wp_import->processed_authors    = $importer_data['processed_authors'];
+			$wp_import->author_mapping       = $importer_data['author_mapping'];
+			$wp_import->processed_terms      = $importer_data['processed_terms'];
+			$wp_import->processed_posts      = $importer_data['processed_posts'];
+			$wp_import->post_orphans         = $importer_data['post_orphans'];
+			$wp_import->processed_menu_items = $importer_data['processed_menu_items'];
+			$wp_import->menu_item_orphans    = $importer_data['menu_item_orphans'];
+			$wp_import->missing_menu_items   = $importer_data['missing_menu_items'];
+			$wp_import->url_remap            = $importer_data['url_remap'];
+			$wp_import->featured_images      = $importer_data['featured_images'];
 		}
 
 		$this->content_started_at = microtime( true );
-		$content_import_timeout   = 600;
+		$content_import_timeout   = isset( $body['duration'] ) ? absint( $body['duration'] ) : 600;
 
-		if ( isset( $body['duration'] ) ) {
-			$content_import_timeout = absint( $body['duration'] );
-			if ( 0 === $content_import_timeout ) {
-				$content_import_timeout = 600;
-			}
+		if ( 0 === $content_import_timeout ) {
+			$content_import_timeout = 600;
 		}
 
 		add_filter(
@@ -297,6 +290,171 @@ class SaykoAI_Starter_Content_Installer {
 			'url_remap'            => $wp_import->url_remap,
 			'featured_images'      => $wp_import->featured_images,
 		);
+	}
+
+	/**
+	 * Decode and sanitize the SSE resume payload from php://input.
+	 *
+	 * @param mixed $raw_body Raw request body.
+	 * @return array{importer_data?: array<string, mixed>, duration?: int}
+	 */
+	private function sanitize_resume_payload( $raw_body ) {
+		if ( ! is_string( $raw_body ) || '' === $raw_body ) {
+			return array();
+		}
+
+		$decoded = json_decode( $raw_body, true );
+
+		if ( ! is_array( $decoded ) ) {
+			return array();
+		}
+
+		$payload = array();
+
+		if ( isset( $decoded['duration'] ) ) {
+			$payload['duration'] = absint( $decoded['duration'] );
+		}
+
+		if ( isset( $decoded['importer_data'] ) && is_array( $decoded['importer_data'] ) ) {
+			$payload['importer_data'] = $this->sanitize_importer_resume_data( $decoded['importer_data'] );
+		}
+
+		return $payload;
+	}
+
+	/**
+	 * Keep only expected importer resume keys with sanitized values.
+	 *
+	 * @param array<string, mixed> $data Raw importer state.
+	 * @return array<string, mixed>
+	 */
+	private function sanitize_importer_resume_data( $data ) {
+		$int_maps = array(
+			'processed_authors',
+			'processed_terms',
+			'processed_posts',
+			'post_orphans',
+			'processed_menu_items',
+			'menu_item_orphans',
+			'featured_images',
+		);
+
+		$sanitized = array();
+
+		foreach ( $int_maps as $key ) {
+			$sanitized[ $key ] = $this->sanitize_int_map( isset( $data[ $key ] ) ? $data[ $key ] : array() );
+		}
+
+		$sanitized['author_mapping']     = $this->sanitize_author_mapping( isset( $data['author_mapping'] ) ? $data['author_mapping'] : array() );
+		$sanitized['url_remap']          = $this->sanitize_url_map( isset( $data['url_remap'] ) ? $data['url_remap'] : array() );
+		$sanitized['missing_menu_items'] = $this->sanitize_missing_menu_items( isset( $data['missing_menu_items'] ) ? $data['missing_menu_items'] : array() );
+
+		return $sanitized;
+	}
+
+	/**
+	 * @param mixed $map Raw map.
+	 * @return array<int, int>
+	 */
+	private function sanitize_int_map( $map ) {
+		if ( ! is_array( $map ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $map as $key => $value ) {
+			$out[ absint( $key ) ] = absint( $value );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param mixed $map Raw author mapping.
+	 * @return array<string, int>
+	 */
+	private function sanitize_author_mapping( $map ) {
+		if ( ! is_array( $map ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $map as $login => $user_id ) {
+			$login = sanitize_user( (string) $login, true );
+
+			if ( '' === $login ) {
+				continue;
+			}
+
+			$out[ $login ] = absint( $user_id );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param mixed $map Raw URL remap.
+	 * @return array<string, string>
+	 */
+	private function sanitize_url_map( $map ) {
+		if ( ! is_array( $map ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $map as $from => $to ) {
+			$from_url = esc_url_raw( (string) $from );
+			$to_url   = esc_url_raw( (string) $to );
+
+			if ( $from_url && $to_url ) {
+				$out[ $from_url ] = $to_url;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param mixed $items Raw missing menu items.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function sanitize_missing_menu_items( $items ) {
+		if ( ! is_array( $items ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $items as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			$clean = array();
+
+			foreach ( $item as $key => $value ) {
+				$key = sanitize_key( (string) $key );
+
+				if ( '' === $key ) {
+					continue;
+				}
+
+				if ( is_int( $value ) || is_float( $value ) || ( is_string( $value ) && is_numeric( $value ) ) ) {
+					$clean[ $key ] = absint( $value );
+				} elseif ( is_string( $value ) ) {
+					$clean[ $key ] = sanitize_text_field( $value );
+				}
+			}
+
+			if ( ! empty( $clean ) ) {
+				$out[] = $clean;
+			}
+		}
+
+		return $out;
 	}
 
 	private function setup_sse_headers() {

@@ -12,11 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SaykoAI_Starter_Plugins_Installer {
 
 	public static function handle_activate() {
-		if ( ! current_user_can( 'install_plugins' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Sorry, you do not have permission to install plugins.', 'saykoai-companion' ) ) );
+		check_ajax_referer( 'saykoai_starter_sites', 'nonce' );
+
+		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Sorry, you do not have permission to install and activate plugins.', 'saykoai-companion' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
 		$plugins = isset( $_POST['plugins'] ) ? sanitize_text_field( wp_unslash( $_POST['plugins'] ) ) : '';
 
 		if ( '' === $plugins ) {

@@ -15,6 +15,8 @@ class SaykoAI_Starter_Content_Eraser {
 	 * Delete all posts and pages, restore WordPress default content, and reset Customizer settings.
 	 */
 	public static function handle_reset_posts_pages() {
+		check_ajax_referer( 'saykoai_starter_sites', 'nonce' );
+
 		if ( ! current_user_can( 'delete_posts' ) || ! current_user_can( 'delete_pages' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete content.', 'saykoai-companion' ) ) );
 		}
@@ -23,7 +25,6 @@ class SaykoAI_Starter_Content_Eraser {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to reset Customizer settings.', 'saykoai-companion' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
 		$slug = isset( $_POST['slug'] ) ? sanitize_title( wp_unslash( $_POST['slug'] ) ) : '';
 
 		self::reset_posts_and_pages_to_fresh_wordpress( get_current_user_id(), $slug );
@@ -128,7 +129,12 @@ class SaykoAI_Starter_Content_Eraser {
 	}
 
 	public static function handle_erase() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified upstream in SaykoAI_Starter_Import::dispatch_ajax().
+		check_ajax_referer( 'saykoai_starter_sites', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to erase demo content.', 'saykoai-companion' ) ) );
+		}
+
 		$scope = isset( $_POST['scope'] ) ? sanitize_text_field( wp_unslash( $_POST['scope'] ) ) : 'all';
 
 		if ( ! in_array( $scope, array( 'all', 'content', 'widgets' ), true ) ) {
@@ -271,7 +277,7 @@ class SaykoAI_Starter_Content_Eraser {
 		$hello_post_id = wp_insert_post(
 			array(
 				'post_title'     => __( 'Hello world!', 'saykoai-companion' ),
-				'post_name'      => sanitize_title( _x( 'hello-world', 'Default post slug', 'default' ) ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- core string
+				'post_name'      => sanitize_title( _x( 'hello-world', 'Default post slug', 'saykoai-companion' ) ),
 				'post_content'   => $first_post_content,
 				'post_status'    => 'publish',
 				'post_type'      => 'post',
