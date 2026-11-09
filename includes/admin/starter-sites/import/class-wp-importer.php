@@ -463,10 +463,10 @@ class SaykoAI_WP_Import extends WP_Importer {
 				$value = '';
 			} else {
 				esc_html_e( 'as a new user:', 'saykoai-companion' );
-				$value = esc_attr( sanitize_user( $author['author_login'], true ) );
+				$value = sanitize_user( $author['author_login'], true );
 			}
 
-			echo ' <input type="text" name="user_new['.$n.']" value="'. $value .'" /><br />';
+			echo ' <input type="text" name="user_new[' . esc_attr( (string) $n ) . ']" value="' . esc_attr( $value ) . '" /><br />';
 		}
 
 		if ( ! $create_users && $this->version == '1.0' ) {
@@ -482,7 +482,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 			'show'            => 'display_name_with_login',
 		) );
 
-		echo '<input type="hidden" name="imported_authors['.$n.']" value="' . esc_attr( $author['author_login'] ) . '" />';
+		echo '<input type="hidden" name="' . esc_attr( 'imported_authors[' . $n . ']' ) . '" value="' . esc_attr( $author['author_login'] ) . '" />';
 
 		if ( $this->version != '1.0' )
 			echo '</div>';
@@ -897,11 +897,11 @@ class SaykoAI_WP_Import extends WP_Importer {
 				printf(
 					// translators: %1$s is the post type name, %2$s is the post title.
 					esc_html__(
-						'%1$s &#8220;%1$s&#8221; already exists.',
+						'%1$s &#8220;%2$s&#8221; already exists.',
 						'saykoai-companion'
 					),
-					$post_type_object->labels->singular_name,
-					esc_html($post['post_title'])
+					esc_html( $post_type_object->labels->singular_name ),
+					esc_html( $post['post_title'] )
 				);
 
 				echo '<br />';
@@ -1656,7 +1656,7 @@ class SaykoAI_WP_Import extends WP_Importer {
 					'A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files.',
 					'saykoai-companion'
 				),
-				$update->update->new_version
+				esc_html( $update->update->new_version )
 			);
 
 			echo '</strong></p></div>';

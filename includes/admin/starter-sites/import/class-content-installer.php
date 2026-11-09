@@ -128,8 +128,8 @@ class SaykoAI_Starter_Content_Installer {
 					sprintf(
 						/* translators: 1: post type, 2: post title */
 						__( 'Importing %1$s: %2$s', 'saykoai-companion' ),
-						$post['post_type'],
-						$post['post_title']
+						sanitize_key( $post['post_type'] ),
+						sanitize_text_field( $post['post_title'] )
 					)
 				);
 
@@ -241,7 +241,7 @@ class SaykoAI_Starter_Content_Installer {
 					sprintf(
 						/* translators: %s: file name */
 						__( 'Downloaded image: %s', 'saykoai-companion' ),
-						$filename
+						sanitize_file_name( $filename )
 					)
 				);
 			}
@@ -254,8 +254,8 @@ class SaykoAI_Starter_Content_Installer {
 					sprintf(
 						/* translators: 1: file name, 2: error message */
 						__( 'Failed: %1$s (%2$s)', 'saykoai-companion' ),
-						$filename,
-						$error_message
+						sanitize_file_name( $filename ),
+						sanitize_text_field( $error_message )
 					)
 				);
 			},
