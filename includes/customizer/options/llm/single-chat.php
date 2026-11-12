@@ -111,8 +111,12 @@ class SaykoAI_LLM_Single_Chat_Customizer {
             'post_type'      => 'saykoai_template',
             'posts_per_page' => -1,
             'post_status'    => array( 'publish', 'draft' ),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'single_chat',
+            'meta_query'     => array(
+                array(
+                    'key'   => 'saykoai_template_driver_type',
+                    'value' => 'single_chat',
+                ),
+            ),
         ) );
         if ( ! is_wp_error( $layouts ) ) {
             foreach ( $layouts as $layout ) {
@@ -214,8 +218,12 @@ class SaykoAI_LLM_Single_Chat_Customizer {
             'post_type'      => 'saykoai_template',
             'posts_per_page' => -1,
             'post_status'    => array( 'publish', 'draft' ),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'header',
+            'meta_query'     => array(
+                array(
+                    'key'   => 'saykoai_template_driver_type',
+                    'value' => 'header',
+                ),
+            ),
         ) );
         if ( ! is_wp_error( $headers ) ) {
             foreach ( $headers as $header ) {
@@ -250,8 +258,12 @@ class SaykoAI_LLM_Single_Chat_Customizer {
             'post_type'      => 'saykoai_template',
             'posts_per_page' => -1,
             'post_status'    => array( 'publish', 'draft' ),
-            'meta_key'       => 'saykoai_template_driver_type',
-            'meta_value'     => 'footer',
+            'meta_query'     => array(
+                array(
+                    'key'   => 'saykoai_template_driver_type',
+                    'value' => 'footer',
+                ),
+            ),
         ) );
         if ( ! is_wp_error( $footers ) ) {
             foreach ( $footers as $footer ) {

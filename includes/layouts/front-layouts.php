@@ -85,11 +85,7 @@ function saykoai_companion_get_layout_blocks( $post_id ) {
 		return '';
 	}
 
-	if ( function_exists( 'do_blocks' ) ) {
-		return do_blocks( $post->post_content );
-	}
-
-	return apply_filters( 'the_content', $post->post_content );
+	return do_blocks( $post->post_content );
 }
 
 /**
@@ -331,7 +327,7 @@ function saykoai_companion_render_custom_single_post( $rendered ) {
 		the_content();
 		wp_link_pages(
 			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'saykoai' ),
+				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'saykoai-companion' ),
 				'after'  => '</div>',
 			)
 		);
@@ -403,7 +399,7 @@ function saykoai_companion_render_custom_archive_layout( $rendered, $show_title 
 		}
 	}
 
-	$html = function_exists( 'do_blocks' ) ? do_blocks( $content ) : apply_filters( 'the_content', $content );
+	$html = do_blocks( $content );
 
 	echo '<div class="saykoai-archive-gutenberg-entry entry-content">';
 	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted Gutenberg layout content.

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T13:07:29+00:00\n"
+"POT-Creation-Date: 2026-11-12T13:27:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saykoai-companion\n"
@@ -1766,8 +1766,8 @@ msgstr ""
 
 #: includes/customizer/options/layouts.php:296
 #: includes/customizer/options/llm/single-chat.php:109
-#: includes/customizer/options/llm/single-chat.php:212
-#: includes/customizer/options/llm/single-chat.php:248
+#: includes/customizer/options/llm/single-chat.php:216
+#: includes/customizer/options/llm/single-chat.php:256
 msgid "— Default —"
 msgstr ""
 
@@ -1875,63 +1875,63 @@ msgstr ""
 msgid "Open Single Chat Builder"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:131
+#: includes/customizer/options/llm/single-chat.php:135
 msgid "Active Single Chat Layout"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:132
+#: includes/customizer/options/llm/single-chat.php:136
 msgid "Choose which single chat layout to use. Falls back to the default layout if none selected."
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:148
+#: includes/customizer/options/llm/single-chat.php:152
 msgid "Show Chat Title"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:149
+#: includes/customizer/options/llm/single-chat.php:153
 msgid "Display the title in LLM single chat context."
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:164
+#: includes/customizer/options/llm/single-chat.php:168
 msgid "Chat Layout"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:165
+#: includes/customizer/options/llm/single-chat.php:169
 msgid "Choose the layout."
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:171
+#: includes/customizer/options/llm/single-chat.php:175
 msgid "Narrow (678px)"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:176
+#: includes/customizer/options/llm/single-chat.php:180
 msgid "Wide (container max-width)"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:181
+#: includes/customizer/options/llm/single-chat.php:185
 msgid "Full width (no max-width)"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:234
+#: includes/customizer/options/llm/single-chat.php:242
 msgid "Header for Single Chat Pages"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:235
+#: includes/customizer/options/llm/single-chat.php:243
 msgid "Select a custom header for single chat pages. If \"Default\" is selected, the header from Header settings will be used."
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:270
+#: includes/customizer/options/llm/single-chat.php:282
 msgid "Footer for Single Chat Pages"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:271
+#: includes/customizer/options/llm/single-chat.php:283
 msgid "Select a custom footer for single chat pages. If \"Default\" is selected, the footer from Footer settings will be used."
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:288
+#: includes/customizer/options/llm/single-chat.php:300
 msgid "Chat Title Color"
 msgstr ""
 
-#: includes/customizer/options/llm/single-chat.php:289
+#: includes/customizer/options/llm/single-chat.php:301
 msgid "Set the color for the title."
 msgstr ""
 
@@ -2876,6 +2876,10 @@ msgstr ""
 
 #: includes/frontend/class-saykoai-social-share.php:115
 msgid "Copy post link"
+msgstr ""
+
+#: includes/layouts/front-layouts.php:330
+msgid "Pages:"
 msgstr ""
 
 #: src/Chat/ChatAjaxHandler.php:56

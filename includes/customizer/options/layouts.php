@@ -358,8 +358,12 @@ class SaykoAI_Companion_Layouts_Customizer {
 				'post_status'    => array( 'publish', 'draft' ),
 				'orderby'        => 'title',
 				'order'          => 'ASC',
-				'meta_key'       => 'saykoai_template_driver_type',
-				'meta_value'     => $driver_type,
+				'meta_query'     => array(
+					array(
+						'key'   => 'saykoai_template_driver_type',
+						'value' => $driver_type,
+					),
+				),
 			)
 		);
 
