@@ -107,25 +107,11 @@ class SaykoAI_LLM_Single_Chat_Customizer {
         ) );
 
         $choices = array( '' => __( '— Default —', 'saykoai-companion' ) );
-        $layouts = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'meta_query'     => array(
-                array(
-                    'key'   => 'saykoai_template_driver_type',
-                    'value' => 'single_chat',
-                ),
-            ),
-        ) );
-        if ( ! is_wp_error( $layouts ) ) {
-            foreach ( $layouts as $layout ) {
-                // Skip null or invalid layout objects
-                if ( ! $layout || ! is_object( $layout ) || ! isset( $layout->ID ) ) {
-                    continue;
-                }
-                $choices[ (string) $layout->ID ] = $layout->post_title . ( 'publish' === $layout->post_status ? '' : ' (' . ucfirst( $layout->post_status ) . ')' );
-            }
+        $layouts = function_exists( 'saykoai_companion_get_templates_by_driver' )
+            ? saykoai_companion_get_templates_by_driver( 'single_chat' )
+            : array();
+        foreach ( $layouts as $layout ) {
+            $choices[ (string) $layout->ID ] = saykoai_companion_template_choice_label( $layout );
         }
 
         $wp_customize->add_control(new Saykoai_Select_Box_Control(
@@ -214,25 +200,11 @@ class SaykoAI_LLM_Single_Chat_Customizer {
         ) );
 
         $header_choices = array( '' => __( '— Default —', 'saykoai-companion' ) );
-        $headers = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'meta_query'     => array(
-                array(
-                    'key'   => 'saykoai_template_driver_type',
-                    'value' => 'header',
-                ),
-            ),
-        ) );
-        if ( ! is_wp_error( $headers ) ) {
-            foreach ( $headers as $header ) {
-                // Skip null or invalid header objects
-                if ( ! $header || ! is_object( $header ) || ! isset( $header->ID ) ) {
-                    continue;
-                }
-                $header_choices[ (string) $header->ID ] = $header->post_title . ( 'publish' === $header->post_status ? '' : ' (' . ucfirst( $header->post_status ) . ')' );
-            }
+        $headers = function_exists( 'saykoai_companion_get_templates_by_driver' )
+            ? saykoai_companion_get_templates_by_driver( 'header' )
+            : array();
+        foreach ( $headers as $header ) {
+            $header_choices[ (string) $header->ID ] = saykoai_companion_template_choice_label( $header );
         }
 
         $wp_customize->add_control(new Saykoai_Select_Box_Control(
@@ -254,25 +226,11 @@ class SaykoAI_LLM_Single_Chat_Customizer {
         ) );
 
         $footer_choices = array( '' => __( '— Default —', 'saykoai-companion' ) );
-        $footers = get_posts( array(
-            'post_type'      => 'saykoai_template',
-            'posts_per_page' => -1,
-            'post_status'    => array( 'publish', 'draft' ),
-            'meta_query'     => array(
-                array(
-                    'key'   => 'saykoai_template_driver_type',
-                    'value' => 'footer',
-                ),
-            ),
-        ) );
-        if ( ! is_wp_error( $footers ) ) {
-            foreach ( $footers as $footer ) {
-                // Skip null or invalid footer objects
-                if ( ! $footer || ! is_object( $footer ) || ! isset( $footer->ID ) ) {
-                    continue;
-                }
-                $footer_choices[ (string) $footer->ID ] = $footer->post_title . ( 'publish' === $footer->post_status ? '' : ' (' . ucfirst( $footer->post_status ) . ')' );
-            }
+        $footers = function_exists( 'saykoai_companion_get_templates_by_driver' )
+            ? saykoai_companion_get_templates_by_driver( 'footer' )
+            : array();
+        foreach ( $footers as $footer ) {
+            $footer_choices[ (string) $footer->ID ] = saykoai_companion_template_choice_label( $footer );
         }
 
         $wp_customize->add_control(new Saykoai_Select_Box_Control(

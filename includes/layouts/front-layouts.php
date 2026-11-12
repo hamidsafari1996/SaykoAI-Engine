@@ -74,6 +74,57 @@ function saykoai_companion_resolve_layout_id( $theme_mod_key, $driver_type, $leg
 }
 
 /**
+ * Template posts for a driver type, filtered in PHP (Customizer dropdowns).
+ *
+ * @param string $driver_type Template driver meta value.
+ * @return WP_Post[]
+ */
+function saykoai_companion_get_templates_by_driver( $driver_type ) {
+	$driver_type = is_string( $driver_type ) ? $driver_type : '';
+	$posts       = get_posts(
+		array(
+			'post_type'      => 'saykoai_template',
+			'posts_per_page' => -1,
+			'post_status'    => array( 'publish', 'draft' ),
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		)
+	);
+
+	if ( empty( $posts ) || is_wp_error( $posts ) ) {
+		return array();
+	}
+
+	update_meta_cache( 'post', wp_list_pluck( $posts, 'ID' ) );
+
+	$matched = array();
+	foreach ( $posts as $post ) {
+		if ( ! $post instanceof WP_Post ) {
+			continue;
+		}
+		if ( get_post_meta( $post->ID, 'saykoai_template_driver_type', true ) === $driver_type ) {
+			$matched[] = $post;
+		}
+	}
+
+	return $matched;
+}
+
+/**
+ * Label for a template select choice.
+ *
+ * @param WP_Post $post Template post.
+ * @return string
+ */
+function saykoai_companion_template_choice_label( $post ) {
+	if ( ! $post instanceof WP_Post ) {
+		return '';
+	}
+
+	return $post->post_title . ( 'publish' === $post->post_status ? '' : ' (' . ucfirst( $post->post_status ) . ')' );
+}
+
+/**
  * Render Gutenberg blocks from a layout post.
  *
  * @param int $post_id Layout post ID.

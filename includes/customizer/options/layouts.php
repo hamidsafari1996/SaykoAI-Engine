@@ -351,32 +351,12 @@ class SaykoAI_Companion_Layouts_Customizer {
 			);
 		}
 
-		$layouts = get_posts(
-			array(
-				'post_type'      => 'saykoai_template',
-				'posts_per_page' => -1,
-				'post_status'    => array( 'publish', 'draft' ),
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'meta_query'     => array(
-					array(
-						'key'   => 'saykoai_template_driver_type',
-						'value' => $driver_type,
-					),
-				),
-			)
-		);
-
-		if ( is_wp_error( $layouts ) || empty( $layouts ) ) {
-			return $choices;
-		}
+		$layouts = function_exists( 'saykoai_companion_get_templates_by_driver' )
+			? saykoai_companion_get_templates_by_driver( $driver_type )
+			: array();
 
 		foreach ( $layouts as $layout ) {
-			if ( ! $layout || ! is_object( $layout ) || ! isset( $layout->ID ) ) {
-				continue;
-			}
-
-			$choices[ (string) $layout->ID ] = $layout->post_title . ( 'publish' === $layout->post_status ? '' : ' (' . ucfirst( $layout->post_status ) . ')' );
+			$choices[ (string) $layout->ID ] = saykoai_companion_template_choice_label( $layout );
 		}
 
 		return $choices;
