@@ -12,14 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SaykoAI_Starter_Finish_Actions {
 
 	public static function handle_import() {
-		if ( ! function_exists( 'saykoai_apply_pages_ids_options' ) || ! function_exists( 'saykoai_apply_site_identity_from_payload' ) ) {
-			require_once get_parent_theme_file_path( '/inc/customizer/options/general/manage-options.php' );
-		}
-
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();
 
-		if ( ! empty( $demo['demo']['pages_ids_options'] ) && function_exists( 'saykoai_apply_pages_ids_options' ) ) {
-			saykoai_apply_pages_ids_options( $demo['demo'] );
+		if ( ! empty( $demo['demo']['pages_ids_options'] ) ) {
+			self::apply_pages_ids_options( $demo['demo'] );
 		}
 
 		self::replace_urls( $demo );
@@ -169,16 +165,110 @@ class SaykoAI_Starter_Finish_Actions {
 		}
 	}
 
-	private static function apply_site_identity( $demo_content ) {
-		$processed_posts = self::get_processed_posts();
-
-		if ( empty( $processed_posts ) || ! function_exists( 'saykoai_apply_site_identity_from_payload' ) ) {
+	/**
+	 * Resolve homepage pages from titles stored in the demo payload.
+	 *
+	 * @param array<string, mixed> $decoded Demo payload.
+	 */
+	private static function apply_pages_ids_options( $decoded ) {
+		if ( empty( $decoded['pages_ids_options'] ) || ! is_array( $decoded['pages_ids_options'] ) ) {
 			return;
 		}
 
-		$options_payload = isset( $demo_content['options'] ) ? $demo_content['options'] : array();
+		$pages_ids = $decoded['pages_ids_options'];
 
-		saykoai_apply_site_identity_from_payload( $options_payload, $processed_posts );
+		if ( ! empty( $pages_ids['page_on_front'] ) ) {
+			$page_id = self::resolve_page_id_by_title( $pages_ids['page_on_front'] );
+			if ( $page_id > 0 ) {
+				update_option( 'show_on_front', 'page' );
+				update_option( 'page_on_front', $page_id );
+			}
+		}
+
+		if ( ! empty( $pages_ids['page_for_posts'] ) ) {
+			$page_id = self::resolve_page_id_by_title( $pages_ids['page_for_posts'] );
+			if ( $page_id > 0 ) {
+				update_option( 'page_for_posts', $page_id );
+			}
+		}
+	}
+
+	/**
+	 * Resolve a published page ID from its title.
+	 *
+	 * @param string $title Page title.
+	 * @return int
+	 */
+	private static function resolve_page_id_by_title( $title ) {
+		$title = trim( (string) $title );
+		if ( '' === $title ) {
+			return 0;
+		}
+
+		if ( function_exists( 'saykoai_resolve_page_id_by_title' ) ) {
+			return (int) saykoai_resolve_page_id_by_title( $title );
+		}
+
+		$query = new WP_Query(
+			array(
+				'post_type'              => 'page',
+				'title'                  => $title,
+				'post_status'            => 'any',
+				'posts_per_page'         => 1,
+				'no_found_rows'          => true,
+				'ignore_sticky_posts'    => true,
+				'update_post_term_cache' => false,
+				'update_post_meta_cache' => false,
+				'orderby'                => 'post_date ID',
+				'order'                  => 'ASC',
+			)
+		);
+
+		if ( ! empty( $query->posts ) ) {
+			return (int) $query->posts[0]->ID;
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Remap site identity attachment IDs after demo content import.
+	 *
+	 * @param array<string, mixed> $demo_content Demo payload.
+	 */
+	private static function apply_site_identity( $demo_content ) {
+		$processed_posts = self::get_processed_posts();
+		$options_payload = isset( $demo_content['options'] ) && is_array( $demo_content['options'] )
+			? $demo_content['options']
+			: array();
+
+		if ( isset( $options_payload['blogname'] ) ) {
+			update_option( 'blogname', sanitize_text_field( $options_payload['blogname'] ) );
+		}
+
+		if ( isset( $options_payload['blogdescription'] ) ) {
+			update_option( 'blogdescription', sanitize_text_field( $options_payload['blogdescription'] ) );
+		}
+
+		if ( isset( $options_payload['site_icon'] ) ) {
+			$icon_id = absint( $options_payload['site_icon'] );
+			$mapped  = self::get_remapped_post_id( $icon_id, $processed_posts );
+			if ( $mapped ) {
+				$icon_id = $mapped;
+			}
+			if ( 0 === $icon_id || false !== get_post_status( $icon_id ) ) {
+				update_option( 'site_icon', $icon_id );
+			}
+		}
+
+		$logo_id = absint( get_theme_mod( 'custom_logo', 0 ) );
+		if ( isset( $options_payload['custom_logo'] ) ) {
+			$logo_id = absint( $options_payload['custom_logo'] );
+		}
+		$mapped_logo = self::get_remapped_post_id( $logo_id, $processed_posts );
+		if ( $mapped_logo ) {
+			set_theme_mod( 'custom_logo', $mapped_logo );
+		}
 	}
 
 	private static function get_processed_posts() {

@@ -13,7 +13,10 @@ class SaykoAI_Starter_Widgets_Installer {
 
 	public static function handle_import() {
 		if ( ! function_exists( 'saykoai_import_demo_widgets' ) ) {
-			require_once get_parent_theme_file_path( '/inc/customizer/options/general/manage-options.php' );
+			$manage_options = get_parent_theme_file_path( '/inc/customizer/options/general/manage-options.php' );
+			if ( is_readable( $manage_options ) ) {
+				require_once $manage_options;
+			}
 		}
 
 		$demo = SaykoAI_Starter_Demo_Session::get_installing_demo();

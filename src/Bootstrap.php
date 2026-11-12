@@ -179,6 +179,16 @@ class Bootstrap
         if (file_exists($customizer)) {
             require_once $customizer;
         }
+
+        $layouts = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/layouts/front-layouts.php';
+        if (file_exists($layouts)) {
+            require_once $layouts;
+        }
+
+        $share = SAYKOAI_COMPANION_PLUGIN_DIR . 'includes/frontend/class-saykoai-social-share.php';
+        if (file_exists($share)) {
+            require_once $share;
+        }
     }
 
     /**

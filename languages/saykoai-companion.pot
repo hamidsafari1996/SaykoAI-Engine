@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T08:44:35+00:00\n"
+"POT-Creation-Date: 2026-11-12T13:07:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saykoai-companion\n"
@@ -21,14 +21,13 @@ msgid "SaykoAI Companion"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: saykoai-companion.php
 msgid "https://saykoai.site"
 msgstr ""
 
 #. Description of the plugin
 #: saykoai-companion.php
-msgid "This plugin is the companion for the SaykoAI theme, it runs and adds its enhacements only if the SaykoAI theme is installed and active."
+msgid "This plugin is the companion for the SaykoAI theme, it runs and adds its enhancements only if the SaykoAI theme is installed and active."
 msgstr ""
 
 #. Author of the plugin
@@ -50,233 +49,234 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:141
+#: includes/admin/class-saykoai-admin.php:145
 #: includes/admin/class-saykoai-theme-installer.php:122
-#: includes/admin/views/tab-starter-sites.php:163
+#: includes/admin/views/tab-starter-sites.php:197
 msgid "Installing…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:142
+#: includes/admin/class-saykoai-admin.php:146
 #: includes/admin/class-saykoai-theme-installer.php:123
 msgid "Activating…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:143
+#: includes/admin/class-saykoai-admin.php:147
 msgid "Deactivating…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:144
+#: includes/admin/class-saykoai-admin.php:148
 #: includes/admin/class-saykoai-theme-installer.php:125
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:145
+#: includes/admin/class-saykoai-admin.php:149
 #: includes/admin/class-saykoai-plugin-installer.php:69
 #: includes/admin/class-saykoai-theme-installer.php:44
 #: includes/admin/class-saykoai-useful-plugins.php:57
 msgid "This feature will soon be available through the official WordPress.org repository."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:179
-#: includes/admin/views/tab-starter-sites.php:127
+#: includes/admin/class-saykoai-admin.php:183
+#: includes/admin/views/tab-starter-sites.php:161
 msgid "Import Content"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:180
+#: includes/admin/class-saykoai-admin.php:184
 msgid "This will import posts, pages, comments, navigation menus, custom fields, terms and custom posts."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:181
+#: includes/admin/class-saykoai-admin.php:185
 msgid "Import Settings"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:182
+#: includes/admin/class-saykoai-admin.php:186
 msgid "Import theme customizer settings and widgets."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:183
-#: includes/admin/views/tab-starter-sites.php:141
+#: includes/admin/class-saykoai-admin.php:187
+#: includes/admin/views/tab-starter-sites.php:175
 msgid "Cleanup previous settings and content"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:184
+#: includes/admin/class-saykoai-admin.php:188
 msgid "This option will remove the previous imported content and will perform a fresh and clean install."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:185
-#: includes/admin/views/tab-starter-sites.php:152
+#: includes/admin/class-saykoai-admin.php:189
+#: includes/admin/views/tab-starter-sites.php:186
 msgid "Install & Activate Plugins"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:186
+#: includes/admin/class-saykoai-admin.php:190
 msgid "The following plugins are required for this starter site in order to work properly."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:187
+#: includes/admin/class-saykoai-admin.php:191
 msgid "Installing"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:188
+#: includes/admin/class-saykoai-admin.php:192
 msgid "Please be patient and do not refresh this page. The import process may take a while depending on your server."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:189
-#: includes/admin/views/tab-starter-sites.php:196
+#: includes/admin/class-saykoai-admin.php:193
+#: includes/admin/views/tab-starter-sites.php:230
 msgid "Back"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:190
-#: includes/admin/views/tab-starter-sites.php:197
+#: includes/admin/class-saykoai-admin.php:194
+#: includes/admin/views/tab-starter-sites.php:231
 msgid "Next"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:191
-#: includes/admin/class-saykoai-useful-plugins.php:335
+#: includes/admin/class-saykoai-admin.php:195
+#: includes/admin/class-saykoai-useful-plugins.php:323
 #: includes/admin/views/tab-useful-plugins.php:67
 msgid "Install"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:192
-#: includes/admin/views/tab-starter-sites.php:82
+#: includes/admin/class-saykoai-admin.php:196
+#: includes/admin/views/tab-starter-sites.php:116
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:193
-#: includes/admin/views/tab-starter-sites.php:86
+#: includes/admin/class-saykoai-admin.php:197
+#: includes/admin/views/tab-starter-sites.php:120
 msgid "Import"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:194
-#: includes/admin/views/tab-starter-sites.php:86
+#: includes/admin/class-saykoai-admin.php:198
+#: includes/admin/views/tab-starter-sites.php:120
 msgid "Modify"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:195
-#: includes/admin/views/tab-starter-sites.php:107
-#: includes/admin/views/tab-starter-sites.php:206
-#: includes/admin/views/tab-starter-sites.php:226
+#: includes/admin/class-saykoai-admin.php:199
+#: includes/admin/views/tab-starter-sites.php:141
+#: includes/admin/views/tab-starter-sites.php:240
+#: includes/admin/views/tab-starter-sites.php:260
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:196
-#: includes/admin/views/tab-starter-sites.php:178
+#: includes/admin/class-saykoai-admin.php:200
+#: includes/admin/views/tab-starter-sites.php:212
 msgid "View Site"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:197
-#: includes/admin/views/tab-starter-sites.php:185
+#: includes/admin/class-saykoai-admin.php:201
+#: includes/admin/views/tab-starter-sites.php:219
 msgid "Try Again"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:198
-#: includes/admin/views/tab-starter-sites.php:176
-#: includes/admin/views/tab-starter-sites.php:209
+#: includes/admin/class-saykoai-admin.php:202
+#: includes/admin/views/tab-starter-sites.php:210
+#: includes/admin/views/tab-starter-sites.php:243
 msgid "Import Complete!"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:199
-#: includes/admin/views/tab-starter-sites.php:177
-#: includes/admin/views/tab-starter-sites.php:210
+#: includes/admin/class-saykoai-admin.php:203
+#: includes/admin/views/tab-starter-sites.php:211
+#: includes/admin/views/tab-starter-sites.php:244
 msgid "Your starter site has been imported successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:200
-#: includes/admin/views/tab-starter-sites.php:183
+#: includes/admin/class-saykoai-admin.php:204
+#: includes/admin/views/tab-starter-sites.php:217
 msgid "Import Failed"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:201
+#: includes/admin/class-saykoai-admin.php:205
 msgid "Something went wrong during the import. Please try again."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:202
+#: includes/admin/class-saykoai-admin.php:206
 msgid "Fetching demo package…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:203
+#: includes/admin/class-saykoai-admin.php:207
 msgid "Preparing demo…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:204
+#: includes/admin/class-saykoai-admin.php:208
 msgid "Installing plugins…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:205
+#: includes/admin/class-saykoai-admin.php:209
 msgid "Cleaning previous content…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:206
+#: includes/admin/class-saykoai-admin.php:210
 msgid "Importing settings…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:207
+#: includes/admin/class-saykoai-admin.php:211
 msgid "Importing widgets…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:208
+#: includes/admin/class-saykoai-admin.php:212
 msgid "Importing content…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:209
+#: includes/admin/class-saykoai-admin.php:213
 msgid "Importing Fluent Forms…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:210
+#: includes/admin/class-saykoai-admin.php:214
 msgid "Finishing import…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:211
-#: includes/admin/views/tab-starter-sites.php:232
+#: includes/admin/class-saykoai-admin.php:215
+#: includes/admin/views/tab-starter-sites.php:266
 msgid "This is a Pro starter site"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:212
-#: includes/admin/views/tab-starter-sites.php:234
+#: includes/admin/class-saykoai-admin.php:216
+#: includes/admin/views/tab-starter-sites.php:268
 msgid "Purchase SaykoAI Blocks to unlock this starter site and get instant access to premium demos and AI Gutenberg blocks."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:213
-#: includes/admin/views/tab-starter-sites.php:243
+#: includes/admin/class-saykoai-admin.php:217
+#: includes/admin/views/tab-starter-sites.php:277
 msgid "Get SaykoAI Blocks"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:214
+#: includes/admin/class-saykoai-admin.php:218
 msgid "This will permanently delete all posts and pages, restore the default WordPress content (Hello world!, Sample Page, etc.), and reset Customizer settings to their defaults. Plugins will not be changed. Continue?"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:215
+#: includes/admin/class-saykoai-admin.php:219
 msgid "Resetting content and Customizer settings…"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:216
-#: includes/admin/views/tab-starter-sites.php:240
+#: includes/admin/class-saykoai-admin.php:220
+#: includes/admin/views/tab-starter-sites.php:274
 #: includes/customizer/controls/openai-models-checkbox.php:217
+#: includes/customizer/options/PMPro/blocks-button.php:73
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:227
+#: includes/admin/class-saykoai-admin.php:231
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:71
 msgid "Preload"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:228
+#: includes/admin/class-saykoai-admin.php:232
 msgid "Delete this font?"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:229
+#: includes/admin/class-saykoai-admin.php:233
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:61
 msgid "No custom fonts yet. Add one above."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:230
+#: includes/admin/class-saykoai-admin.php:234
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:231
+#: includes/admin/class-saykoai-admin.php:235
 msgid "Request failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:232
+#: includes/admin/class-saykoai-admin.php:236
 #: includes/admin/class-saykoai-custom-fonts.php:206
 #: includes/admin/class-saykoai-custom-fonts.php:222
 #: includes/admin/class-saykoai-custom-fonts.php:236
@@ -284,68 +284,68 @@ msgstr ""
 msgid "Please select a .woff2 font file."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:233
+#: includes/admin/class-saykoai-admin.php:237
 msgid "Font added successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:234
+#: includes/admin/class-saykoai-admin.php:238
 msgid "Upload failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:235
+#: includes/admin/class-saykoai-admin.php:239
 msgid "Uploading..."
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:236
+#: includes/admin/class-saykoai-admin.php:240
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:21
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:48
 msgid "Add Font"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:237
+#: includes/admin/class-saykoai-admin.php:241
 #: includes/admin/views/extensions/sections/section-typography-extensions.php:73
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:349
+#: includes/admin/class-saykoai-admin.php:353
 #: includes/admin/class-saykoai-custom-fonts.php:346
 #: includes/admin/class-saykoai-custom-fonts.php:441
 #: includes/admin/class-saykoai-custom-fonts.php:487
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:359
+#: includes/admin/class-saykoai-admin.php:363
 msgid "Invalid option"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:370
+#: includes/admin/class-saykoai-admin.php:374
 msgid "Home"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:371
-#: includes/admin/views/tab-starter-sites.php:34
+#: includes/admin/class-saykoai-admin.php:375
+#: includes/admin/views/tab-starter-sites.php:50
 msgid "Starter Sites"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:372
+#: includes/admin/class-saykoai-admin.php:376
 #: includes/admin/views/tab-extensions.php:20
 msgid "Extensions"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:373
+#: includes/admin/class-saykoai-admin.php:377
 msgid "Useful Plugins"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:374
+#: includes/admin/class-saykoai-admin.php:378
 msgid "Changelog"
 msgstr ""
 
-#: includes/admin/class-saykoai-admin.php:454
+#: includes/admin/class-saykoai-admin.php:458
 msgid "Powerful WordPress theme for quickly building AI and SaaS websites with full customization features."
 msgstr ""
 
 #. translators: %s: tab name
-#: includes/admin/class-saykoai-admin.php:504
+#: includes/admin/class-saykoai-admin.php:508
 #, php-format
 msgid "View file for \"%s\" tab not found."
 msgstr ""
@@ -459,8 +459,8 @@ msgid "You do not have permission to install plugins."
 msgstr ""
 
 #: includes/admin/class-saykoai-plugin-installer.php:272
-#: includes/admin/class-saykoai-plugin-installer.php:337
-#: includes/admin/class-saykoai-plugin-installer.php:377
+#: includes/admin/class-saykoai-plugin-installer.php:333
+#: includes/admin/class-saykoai-plugin-installer.php:373
 #: includes/admin/class-saykoai-theme-installer.php:244
 #: includes/admin/class-saykoai-theme-installer.php:281
 msgid "Security check failed."
@@ -470,45 +470,45 @@ msgstr ""
 msgid "Plugin is already installed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:286
+#: includes/admin/class-saykoai-plugin-installer.php:282
 msgid "Plugin found locally."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:317
+#: includes/admin/class-saykoai-plugin-installer.php:313
 msgid "Installation failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:323
-#: includes/admin/class-saykoai-useful-plugins.php:350
+#: includes/admin/class-saykoai-plugin-installer.php:319
+#: includes/admin/class-saykoai-useful-plugins.php:338
 msgid "Plugin installed successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:332
-#: includes/admin/class-saykoai-useful-plugins.php:197
+#: includes/admin/class-saykoai-plugin-installer.php:328
+#: includes/admin/class-saykoai-useful-plugins.php:193
 msgid "You do not have permission to activate plugins."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:342
-#: includes/admin/class-saykoai-useful-plugins.php:236
-#: includes/admin/class-saykoai-useful-plugins.php:560
+#: includes/admin/class-saykoai-plugin-installer.php:338
+#: includes/admin/class-saykoai-useful-plugins.php:232
+#: includes/admin/class-saykoai-useful-plugins.php:414
 msgid "Plugin is not installed."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:347
+#: includes/admin/class-saykoai-plugin-installer.php:343
 msgid "Plugin is already activated."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:365
-#: includes/admin/class-saykoai-useful-plugins.php:348
+#: includes/admin/class-saykoai-plugin-installer.php:361
+#: includes/admin/class-saykoai-useful-plugins.php:336
 msgid "Plugin activated successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:373
+#: includes/admin/class-saykoai-plugin-installer.php:369
 #: includes/admin/starter-sites/class-starter-import.php:44
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-saykoai-plugin-installer.php:381
+#: includes/admin/class-saykoai-plugin-installer.php:377
 msgid "Notice dismissed."
 msgstr ""
 
@@ -649,92 +649,54 @@ msgid "Advanced template engine and chat system with custom post types, AJAX han
 msgstr ""
 
 #: includes/admin/class-saykoai-useful-plugins.php:166
-#: includes/admin/class-saykoai-useful-plugins.php:205
-#: includes/admin/class-saykoai-useful-plugins.php:230
+#: includes/admin/class-saykoai-useful-plugins.php:201
+#: includes/admin/class-saykoai-useful-plugins.php:226
 msgid "Invalid plugin."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:222
+#: includes/admin/class-saykoai-useful-plugins.php:218
 msgid "You do not have permission to deactivate plugins."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:331
+#: includes/admin/class-saykoai-useful-plugins.php:319
 #: includes/admin/views/tab-useful-plugins.php:59
 msgid "Deactivate"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:333
+#: includes/admin/class-saykoai-useful-plugins.php:321
 msgid "Activate"
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:346
+#: includes/admin/class-saykoai-useful-plugins.php:334
 msgid "Plugin deactivated successfully."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:406
-#: includes/admin/starter-sites/import/class-plugins-installer.php:177
+#: includes/admin/class-saykoai-useful-plugins.php:394
+#: includes/admin/starter-sites/import/class-plugins-installer.php:166
 msgid "Plugin installation failed."
 msgstr ""
 
-#: includes/admin/class-saykoai-useful-plugins.php:430
-#: includes/admin/starter-sites/import/class-plugins-installer.php:234
-msgid "Bundled plugin download URL is not available."
-msgstr ""
-
-#. translators: %s: plugin slug
-#: includes/admin/class-saykoai-useful-plugins.php:465
-#: includes/admin/starter-sites/import/class-plugins-installer.php:270
-#, php-format
-msgid "Could not install bundled plugin \"%s\" from the demo host."
-msgstr ""
-
-#. translators: 1: plugin slug, 2: error message
-#: includes/admin/class-saykoai-useful-plugins.php:495
-#: includes/admin/starter-sites/import/class-plugins-installer.php:295
-#, php-format
-msgid "Could not download \"%1$s\" from the demo host: %2$s"
-msgstr ""
-
-#. translators: 1: plugin slug, 2: HTTP status code
-#: includes/admin/class-saykoai-useful-plugins.php:509
-#: includes/admin/starter-sites/import/class-plugins-installer.php:309
-#, php-format
-msgid "Demo host returned HTTP %2$d when downloading \"%1$s\"."
-msgstr ""
-
-#. translators: %s: plugin slug
-#: includes/admin/class-saykoai-useful-plugins.php:523
-#: includes/admin/starter-sites/import/class-plugins-installer.php:323
-#, php-format
-msgid "Demo host returned an empty package for \"%s\"."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:536
-#: includes/admin/starter-sites/import/class-plugins-installer.php:336
-msgid "Could not create a temporary file for plugin installation."
-msgstr ""
-
-#: includes/admin/class-saykoai-useful-plugins.php:542
-#: includes/admin/starter-sites/import/class-plugins-installer.php:342
-msgid "Could not save the downloaded plugin package."
-msgstr ""
-
 #. translators: %d: HTTP status code
-#: includes/admin/starter-sites/class-starter-api.php:77
+#: includes/admin/starter-sites/class-starter-api.php:95
 #, php-format
 msgid "Remote API returned HTTP %d."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:99
+#: includes/admin/starter-sites/class-starter-api.php:117
 msgid "Remote API returned invalid JSON."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:170
+#: includes/admin/starter-sites/class-starter-api.php:128
+#: includes/admin/starter-sites/class-starter-api.php:195
+msgid "Remote starter sites are not loaded until you agree to download the catalog from saykoai.site."
+msgstr ""
+
+#: includes/admin/starter-sites/class-starter-api.php:202
 #: includes/admin/starter-sites/class-starter-import.php:121
 msgid "Invalid demo slug."
 msgstr ""
 
-#: includes/admin/starter-sites/class-starter-api.php:191
+#: includes/admin/starter-sites/class-starter-api.php:223
 msgid "Remote demo package is missing content."
 msgstr ""
 
@@ -755,32 +717,41 @@ msgstr ""
 msgid "Demo content could not be saved. The package may be too large for this server."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:19
+#: includes/admin/starter-sites/import/class-content-eraser.php:21
 msgid "You do not have permission to delete content."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:23
+#: includes/admin/starter-sites/import/class-content-eraser.php:25
 msgid "You do not have permission to reset Customizer settings."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:268
+#: includes/admin/starter-sites/import/class-content-eraser.php:135
+msgid "You do not have permission to erase demo content."
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:274
 msgid "Welcome to WordPress. This is your first post. Edit or delete it, then start writing!"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:273
+#: includes/admin/starter-sites/import/class-content-eraser.php:279
 msgid "Hello world!"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:288
+#: includes/admin/starter-sites/import/class-content-eraser.php:280
+msgctxt "Default post slug"
+msgid "hello-world"
+msgstr ""
+
+#: includes/admin/starter-sites/import/class-content-eraser.php:294
 msgid "A WordPress Commenter"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:290
+#: includes/admin/starter-sites/import/class-content-eraser.php:296
 msgid "https://wordpress.org/"
 msgstr ""
 
 #. translators: %s: Gravatar URL.
-#: includes/admin/starter-sites/import/class-content-eraser.php:293
+#: includes/admin/starter-sites/import/class-content-eraser.php:299
 #, php-format
 msgid ""
 "Hi, this is a comment.\n"
@@ -788,45 +759,45 @@ msgid ""
 "Commenter avatars come from <a href=\"%s\">Gravatar</a>."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:299
+#: includes/admin/starter-sites/import/class-content-eraser.php:305
 msgid "https://gravatar.com/"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:308
+#: includes/admin/starter-sites/import/class-content-eraser.php:314
 msgid "This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:311
+#: includes/admin/starter-sites/import/class-content-eraser.php:317
 msgid "Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin' caught in the rain.)"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:314
+#: includes/admin/starter-sites/import/class-content-eraser.php:320
 msgid "...or something like this:"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:317
+#: includes/admin/starter-sites/import/class-content-eraser.php:323
 msgid "The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community."
 msgstr ""
 
 #. translators: %s: Site admin URL.
-#: includes/admin/starter-sites/import/class-content-eraser.php:322
+#: includes/admin/starter-sites/import/class-content-eraser.php:328
 #, php-format
 msgid "As a new WordPress user, you should go to <a href=\"%s\">your dashboard</a> to delete this page and create new pages for your content. Have fun!"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:329
+#: includes/admin/starter-sites/import/class-content-eraser.php:335
 msgid "Sample Page"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:330
+#: includes/admin/starter-sites/import/class-content-eraser.php:336
 msgid "sample-page"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:355
+#: includes/admin/starter-sites/import/class-content-eraser.php:361
 msgid "Privacy Policy"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-content-eraser.php:356
+#: includes/admin/starter-sites/import/class-content-eraser.php:362
 msgid "privacy-policy"
 msgstr ""
 
@@ -839,19 +810,19 @@ msgid "No demo content found. Try installing the package again."
 msgstr ""
 
 #. translators: 1: post type, 2: post title
-#: includes/admin/starter-sites/import/class-content-installer.php:129
+#: includes/admin/starter-sites/import/class-content-installer.php:130
 #, php-format
 msgid "Importing %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: file name
-#: includes/admin/starter-sites/import/class-content-installer.php:242
+#: includes/admin/starter-sites/import/class-content-installer.php:243
 #, php-format
 msgid "Downloaded image: %s"
 msgstr ""
 
 #. translators: 1: file name, 2: error message
-#: includes/admin/starter-sites/import/class-content-installer.php:255
+#: includes/admin/starter-sites/import/class-content-installer.php:256
 #, php-format
 msgid "Failed: %1$s (%2$s)"
 msgstr ""
@@ -884,11 +855,11 @@ msgstr ""
 msgid "Could not import a Fluent Form."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-options-installer.php:22
+#: includes/admin/starter-sites/import/class-options-installer.php:25
 msgid "No settings to import."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-options-installer.php:32
+#: includes/admin/starter-sites/import/class-options-installer.php:35
 msgid "Invalid settings payload."
 msgstr ""
 
@@ -909,37 +880,37 @@ msgstr ""
 msgid "This does not appear to be a WXR file, missing/invalid WXR version number"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-plugins-installer.php:20
-msgid "Sorry, you do not have permission to install plugins."
+#: includes/admin/starter-sites/import/class-plugins-installer.php:18
+msgid "Sorry, you do not have permission to install and activate plugins."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-plugins-installer.php:27
+#: includes/admin/starter-sites/import/class-plugins-installer.php:24
 msgid "No plugins to install."
 msgstr ""
 
 #. translators: %s: comma-separated plugin slugs
-#: includes/admin/starter-sites/import/class-plugins-installer.php:107
+#: includes/admin/starter-sites/import/class-plugins-installer.php:100
 #, php-format
-msgid "Could not install required plugins: %s. Ensure ZIP files are hosted on the demo reference site (Tools → Demo Host → Bundled Plugins)."
+msgid "Could not install required plugins: %s. Those plugins must be available on WordPress.org."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/starter-sites/import/class-plugins-installer.php:193
+#: includes/admin/starter-sites/import/class-plugins-installer.php:176
 #, php-format
-msgid "Could not find plugin \"%s\" on WordPress.org or the demo host."
+msgid "Could not find plugin \"%s\" on WordPress.org."
 msgstr ""
 
 #. translators: %s: plugin slug
-#: includes/admin/starter-sites/import/class-plugins-installer.php:356
+#: includes/admin/starter-sites/import/class-plugins-installer.php:221
 #, php-format
 msgid "Plugin \"%s\" is not installed."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-widgets-installer.php:22
+#: includes/admin/starter-sites/import/class-widgets-installer.php:25
 msgid "No widgets to import."
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-widgets-installer.php:32
+#: includes/admin/starter-sites/import/class-widgets-installer.php:35
 msgid "Invalid widgets payload."
 msgstr ""
 
@@ -1003,10 +974,6 @@ msgstr ""
 msgid "Download and import file attachments"
 msgstr ""
 
-#: includes/admin/starter-sites/import/class-wp-importer.php:438
-msgid "Submit"
-msgstr ""
-
 #: includes/admin/starter-sites/import/class-wp-importer.php:451
 msgid "Import author:"
 msgstr ""
@@ -1059,7 +1026,7 @@ msgstr ""
 #. translators: %1$s is the post type name, %2$s is the post title.
 #: includes/admin/starter-sites/import/class-wp-importer.php:899
 #, php-format
-msgid "%1$s &#8220;%1$s&#8221; already exists."
+msgid "%1$s &#8220;%2$s&#8221; already exists."
 msgstr ""
 
 #. translators: %1$s is the post type name, %2$s is the post title.
@@ -1196,7 +1163,7 @@ msgstr ""
 #: includes/admin/views/tab-home.php:144
 #: includes/admin/views/tab-home.php:162
 #: includes/admin/views/tab-home.php:179
-#: includes/admin/views/tab-starter-sites.php:216
+#: includes/admin/views/tab-starter-sites.php:250
 msgid "Customize"
 msgstr ""
 
@@ -1323,83 +1290,103 @@ msgstr ""
 msgid "Change the LLM behaviour and style with a nice set of options that come in handy."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:36
+#: includes/admin/views/tab-starter-sites.php:52
 msgid "Import a pre-built demo site in a few clicks."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:40
+#: includes/admin/views/tab-starter-sites.php:57
 msgid "Refresh"
 msgstr ""
 
+#: includes/admin/views/tab-starter-sites.php:65
+msgid "Starter site demos are hosted on saykoai.site. Loading this catalog contacts that server to list available demos. Nothing is downloaded until you import a demo, and required plugins are installed only from WordPress.org."
+msgstr ""
+
+#: includes/admin/views/tab-starter-sites.php:71
+msgid "I agree to load the starter sites catalog from saykoai.site."
+msgstr ""
+
+#: includes/admin/views/tab-starter-sites.php:74
+msgid "Load starter sites"
+msgstr ""
+
 #. translators: %s: API base URL
-#: includes/admin/views/tab-starter-sites.php:51
+#: includes/admin/views/tab-starter-sites.php:85
 #, php-format
 msgid "Could not reach the demo catalog at %s. Make sure the reference site is running and demo-transfer-host is active."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:59
+#: includes/admin/views/tab-starter-sites.php:93
 msgid "No starter sites are available yet."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:76
+#: includes/admin/views/tab-starter-sites.php:110
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:114
+#: includes/admin/views/tab-starter-sites.php:148
 msgid "Modify Starter Site"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:115
+#: includes/admin/views/tab-starter-sites.php:149
 msgid "This demo has already been imported. Remove it to restore default WordPress content and Customizer settings, or reinstall the demo with the same import options as before."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:117
+#: includes/admin/views/tab-starter-sites.php:151
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:118
+#: includes/admin/views/tab-starter-sites.php:152
 msgid "Reinstall"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:120
+#: includes/admin/views/tab-starter-sites.php:154
 msgid "Remove deletes all posts and pages, restores the default WordPress content, and resets Customizer settings to their defaults. Installed plugins are not changed."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:128
+#: includes/admin/views/tab-starter-sites.php:162
 msgid "Choose what to import from this starter site."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:132
+#: includes/admin/views/tab-starter-sites.php:166
 msgid "Import content"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:136
+#: includes/admin/views/tab-starter-sites.php:170
 msgid "Import settings"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:142
+#: includes/admin/views/tab-starter-sites.php:176
 msgid "Remove previously imported content before installing this demo."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:153
+#: includes/admin/views/tab-starter-sites.php:187
 msgid "Select the plugins you want to install for this starter site."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:164
+#: includes/admin/views/tab-starter-sites.php:198
 msgid "Please be patient and do not refresh this page."
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:166
+#: includes/admin/views/tab-starter-sites.php:200
 msgid "Preparing…"
 msgstr ""
 
-#: includes/admin/views/tab-starter-sites.php:213
+#: includes/admin/views/tab-starter-sites.php:247
 msgid "View Homepage"
 msgstr ""
 
 #: includes/admin/views/tab-useful-plugins.php:55
 #: includes/admin/views/tab-useful-plugins.php:63
 msgid "Download"
+msgstr ""
+
+#: includes/customizer/class-saykoai-companion-customizer.php:31
+msgid "LLM"
+msgstr ""
+
+#: includes/customizer/class-saykoai-companion-customizer.php:59
+msgid "PMPro"
 msgstr ""
 
 #: includes/customizer/controls/openai-models-checkbox.php:50
@@ -1484,6 +1471,14 @@ msgid "Reasoning Effort"
 msgstr ""
 
 #: includes/customizer/controls/openai-models-checkbox.php:181
+#: includes/customizer/options/PMPro/blocks-button.php:184
+#: includes/customizer/options/PMPro/blocks-button.php:361
+#: includes/customizer/options/PMPro/blocks-tag-a.php:154
+#: includes/customizer/options/PMPro/blocks.php:108
+#: includes/customizer/options/PMPro/membership-login-page.php:301
+#: includes/customizer/options/PMPro/membership-login-page.php:709
+#: includes/customizer/options/PMPro/membership-login-page.php:947
+#: includes/customizer/options/PMPro/tables.php:179
 msgid "None"
 msgstr ""
 
@@ -1533,6 +1528,247 @@ msgstr ""
 
 #: includes/customizer/controls/openai-models-checkbox.php:220
 msgid "Add Model"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:35
+msgid "Cursor"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:56
+msgid "Cursor Settings"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:57
+msgid "Configure cursor behavior and design."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:61
+#: includes/customizer/options/llm/single-chat.php:74
+#: includes/customizer/options/PMPro/blocks.php:55
+#: includes/customizer/options/PMPro/general.php:68
+#: includes/customizer/options/PMPro/membership-login-page.php:69
+msgid "General"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:62
+msgid "Cursor style and basic behavior."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:65
+#: includes/customizer/options/llm/single-chat.php:78
+#: includes/customizer/options/PMPro/general.php:72
+#: includes/customizer/options/PMPro/membership-login-page.php:73
+msgid "Design"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:66
+msgid "Cursor images, color, and size."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:76
+msgid "Default cursor"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:77
+msgid "Upload SVG cursor icon"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:78
+msgid "Small dot above cursor"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:79
+msgid "Centered dot with dashed circle"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:100
+msgid "Cursor style"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:101
+msgid "Choose the mouse cursor style. For \\\"Upload SVG cursor icon\\\" use the cursor images below."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:128
+msgid "Cursor image (normal state)"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:129
+msgid "Upload an image or SVG for the cursor in normal state. Used when \\\"Upload SVG cursor icon\\\" is selected."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:156
+msgid "Cursor image (hover state)"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:157
+msgid "Upload an image or SVG for the cursor when hovering over links, buttons, and other clickable elements. Used when \\\"Upload SVG cursor icon\\\" is selected."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:188
+msgid "Dot / circle color"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:189
+msgid "Color for the dot or dashed circle when using \\\"Small dot above cursor\\\" or \\\"Centered dot with dashed circle\\\"."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:225
+msgid "Dot / circle size"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:226
+msgid "Adjust the size of the dot and dashed circle for the custom cursor modes."
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:266
+msgid "Dot vertical offset"
+msgstr ""
+
+#: includes/customizer/options/general/cursor.php:267
+msgid "Controls how far above the native cursor the small dot appears in the \"Small dot above cursor\" mode. Negative values move it up, positive down."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:39
+msgid "Header Builder"
+msgstr ""
+
+#. translators: %s: HTML link to the template builder.
+#: includes/customizer/options/layouts.php:42
+#, php-format
+msgid "Design your header using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:43
+msgid "Open Header Builder"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:51
+msgid "Active Header Layout"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:52
+msgid "Choose which header layout to use site-wide. Falls back to the default header if none selected."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:59
+msgid "Footer Builder"
+msgstr ""
+
+#. translators: %s: HTML link to the template builder.
+#: includes/customizer/options/layouts.php:62
+#, php-format
+msgid "Design your footer using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:63
+msgid "Open Footer Builder"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:71
+msgid "Active Footer Layout"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:72
+msgid "Choose which footer layout to use site-wide. Falls back to the default footer if none selected."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:79
+msgid "Sidebar Builder"
+msgstr ""
+
+#. translators: %s: HTML link to the template builder.
+#: includes/customizer/options/layouts.php:82
+#, php-format
+msgid "Design your sidebar using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:83
+msgid "Open Sidebar Builder"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:91
+msgid "Active Sidebar Layout"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:92
+msgid "Choose which sidebar layout to use site-wide. Falls back to the default sidebar if none selected."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:99
+msgid "Single Post Builder"
+msgstr ""
+
+#. translators: %s: HTML link to the template builder.
+#: includes/customizer/options/layouts.php:102
+#, php-format
+msgid "Design your single post layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:103
+msgid "Open Single Post Builder"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:111
+msgid "Active Single Post Layout"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:112
+msgid "Choose which single post layout to use. Falls back to the default layout if none selected."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:120
+msgid "Template Builder"
+msgstr ""
+
+#. translators: %s: HTML link to the template builder.
+#: includes/customizer/options/layouts.php:123
+#, php-format
+msgid "Design your 404 page layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:124
+msgid "Open Template Builder"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:132
+msgid "404 Template"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:133
+msgid "Choose a Template Builder item to render on the 404 page."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:138
+#: includes/customizer/options/layouts.php:348
+msgid "— Select Template —"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:148
+msgid "Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg blog layout."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:154
+msgid "Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg category layout."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:160
+msgid "Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg search layout."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:166
+msgid "Lists Template Builder items with Driver Type set to Layout. Used with the Gutenberg author layout."
+msgstr ""
+
+#: includes/customizer/options/layouts.php:180
+msgid "Layout Template"
+msgstr ""
+
+#: includes/customizer/options/layouts.php:296
+#: includes/customizer/options/llm/single-chat.php:109
+#: includes/customizer/options/llm/single-chat.php:212
+#: includes/customizer/options/llm/single-chat.php:248
+msgid "— Default —"
 msgstr ""
 
 #: includes/customizer/options/llm/custom-api.php:19
@@ -1603,6 +1839,367 @@ msgstr ""
 msgid "here"
 msgstr ""
 
+#: includes/customizer/options/llm/single-chat.php:53
+msgid "LLM Single Chat"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:69
+msgid "LLM Single Chat Settings"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:70
+msgid "Customize LLM-related chat settings and layout."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:75
+msgid "General settings and layout."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:79
+#: includes/customizer/options/PMPro/general.php:73
+#: includes/customizer/options/PMPro/membership-login-page.php:74
+msgid "Visual design and styling options."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:93
+msgid "Single Chat Builder"
+msgstr ""
+
+#. translators: %s: URL to edit single chat layouts
+#: includes/customizer/options/llm/single-chat.php:96
+#, php-format
+msgid "Design your single chat layout using Gutenberg blocks. %s"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:97
+msgid "Open Single Chat Builder"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:131
+msgid "Active Single Chat Layout"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:132
+msgid "Choose which single chat layout to use. Falls back to the default layout if none selected."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:148
+msgid "Show Chat Title"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:149
+msgid "Display the title in LLM single chat context."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:164
+msgid "Chat Layout"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:165
+msgid "Choose the layout."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:171
+msgid "Narrow (678px)"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:176
+msgid "Wide (container max-width)"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:181
+msgid "Full width (no max-width)"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:234
+msgid "Header for Single Chat Pages"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:235
+msgid "Select a custom header for single chat pages. If \"Default\" is selected, the header from Header settings will be used."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:270
+msgid "Footer for Single Chat Pages"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:271
+msgid "Select a custom footer for single chat pages. If \"Default\" is selected, the footer from Footer settings will be used."
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:288
+msgid "Chat Title Color"
+msgstr ""
+
+#: includes/customizer/options/llm/single-chat.php:289
+msgid "Set the color for the title."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:48
+#: includes/customizer/options/PMPro/blocks-button.php:69
+msgid "Button"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:64
+#: includes/customizer/options/PMPro/general.php:679
+msgid "Button Settings"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:65
+msgid "Style the submit and cancel buttons in PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:70
+msgid "Submit buttons: .pmpro_btn-submit-update-profile, .pmpro_btn-submit-change-password"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:74
+msgid "Cancel button: .pmpro_btn-cancel"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:117
+#: includes/customizer/options/PMPro/blocks-button.php:294
+#: includes/customizer/options/PMPro/blocks-tag-a.php:88
+#: includes/customizer/options/PMPro/blocks.php:76
+#: includes/customizer/options/PMPro/tables.php:154
+msgid "Background Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:118
+msgid "Normal state. Targets .pmpro_btn-submit-update-profile, .pmpro_btn-submit-change-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:143
+#: includes/customizer/options/PMPro/blocks-button.php:320
+#: includes/customizer/options/PMPro/blocks-tag-a.php:114
+msgid "Background Color (Hover)"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:144
+msgid "Hover state for submit buttons."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:163
+#: includes/customizer/options/PMPro/blocks-button.php:340
+#: includes/customizer/options/PMPro/blocks-tag-a.php:133
+#: includes/customizer/options/PMPro/tables.php:331
+msgid "Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:181
+#: includes/customizer/options/PMPro/blocks-button.php:358
+#: includes/customizer/options/PMPro/blocks-tag-a.php:151
+#: includes/customizer/options/PMPro/blocks.php:104
+#: includes/customizer/options/PMPro/membership-login-page.php:297
+#: includes/customizer/options/PMPro/tables.php:175
+msgid "Border Style"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:185
+#: includes/customizer/options/PMPro/blocks-button.php:362
+#: includes/customizer/options/PMPro/blocks-tag-a.php:155
+#: includes/customizer/options/PMPro/blocks.php:109
+#: includes/customizer/options/PMPro/membership-login-page.php:302
+#: includes/customizer/options/PMPro/membership-login-page.php:710
+#: includes/customizer/options/PMPro/membership-login-page.php:948
+#: includes/customizer/options/PMPro/tables.php:180
+msgid "Solid"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:186
+#: includes/customizer/options/PMPro/blocks-button.php:363
+#: includes/customizer/options/PMPro/blocks-tag-a.php:156
+#: includes/customizer/options/PMPro/blocks.php:110
+#: includes/customizer/options/PMPro/membership-login-page.php:303
+#: includes/customizer/options/PMPro/membership-login-page.php:711
+#: includes/customizer/options/PMPro/membership-login-page.php:949
+#: includes/customizer/options/PMPro/tables.php:181
+msgid "Dashed"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:187
+#: includes/customizer/options/PMPro/blocks-button.php:364
+#: includes/customizer/options/PMPro/blocks-tag-a.php:157
+#: includes/customizer/options/PMPro/blocks.php:111
+#: includes/customizer/options/PMPro/membership-login-page.php:304
+#: includes/customizer/options/PMPro/membership-login-page.php:712
+#: includes/customizer/options/PMPro/membership-login-page.php:950
+#: includes/customizer/options/PMPro/tables.php:182
+msgid "Dotted"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:188
+#: includes/customizer/options/PMPro/blocks-button.php:365
+#: includes/customizer/options/PMPro/blocks-tag-a.php:158
+#: includes/customizer/options/PMPro/blocks.php:112
+#: includes/customizer/options/PMPro/membership-login-page.php:305
+#: includes/customizer/options/PMPro/membership-login-page.php:713
+#: includes/customizer/options/PMPro/membership-login-page.php:951
+#: includes/customizer/options/PMPro/tables.php:183
+msgid "Double"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:189
+#: includes/customizer/options/PMPro/blocks-button.php:366
+#: includes/customizer/options/PMPro/blocks-tag-a.php:159
+#: includes/customizer/options/PMPro/blocks.php:113
+#: includes/customizer/options/PMPro/membership-login-page.php:306
+#: includes/customizer/options/PMPro/membership-login-page.php:714
+#: includes/customizer/options/PMPro/membership-login-page.php:952
+#: includes/customizer/options/PMPro/tables.php:184
+msgid "Groove"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:190
+#: includes/customizer/options/PMPro/blocks-button.php:367
+#: includes/customizer/options/PMPro/blocks-tag-a.php:160
+#: includes/customizer/options/PMPro/blocks.php:114
+#: includes/customizer/options/PMPro/membership-login-page.php:307
+#: includes/customizer/options/PMPro/membership-login-page.php:715
+#: includes/customizer/options/PMPro/membership-login-page.php:953
+#: includes/customizer/options/PMPro/tables.php:185
+msgid "Ridge"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:191
+#: includes/customizer/options/PMPro/blocks-button.php:368
+#: includes/customizer/options/PMPro/blocks-tag-a.php:161
+#: includes/customizer/options/PMPro/blocks.php:115
+#: includes/customizer/options/PMPro/membership-login-page.php:308
+#: includes/customizer/options/PMPro/membership-login-page.php:716
+#: includes/customizer/options/PMPro/membership-login-page.php:954
+#: includes/customizer/options/PMPro/tables.php:186
+msgid "Inset"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:192
+#: includes/customizer/options/PMPro/blocks-button.php:369
+#: includes/customizer/options/PMPro/blocks-tag-a.php:162
+#: includes/customizer/options/PMPro/blocks.php:116
+#: includes/customizer/options/PMPro/membership-login-page.php:309
+#: includes/customizer/options/PMPro/membership-login-page.php:717
+#: includes/customizer/options/PMPro/membership-login-page.php:955
+#: includes/customizer/options/PMPro/tables.php:187
+msgid "Outset"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:207
+#: includes/customizer/options/PMPro/blocks-button.php:384
+#: includes/customizer/options/PMPro/blocks-tag-a.php:177
+#: includes/customizer/options/PMPro/blocks.php:159
+#: includes/customizer/options/PMPro/membership-login-page.php:352
+#: includes/customizer/options/PMPro/tables.php:230
+msgid "Border Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:224
+#: includes/customizer/options/PMPro/blocks-button.php:401
+#: includes/customizer/options/PMPro/blocks-tag-a.php:194
+#: includes/customizer/options/PMPro/blocks.php:186
+#: includes/customizer/options/PMPro/membership-login-page.php:379
+#: includes/customizer/options/PMPro/tables.php:257
+msgid "Border Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:242
+#: includes/customizer/options/PMPro/blocks-button.php:419
+#: includes/customizer/options/PMPro/blocks-tag-a.php:212
+#: includes/customizer/options/PMPro/blocks.php:233
+#: includes/customizer/options/PMPro/general.php:286
+#: includes/customizer/options/PMPro/membership-login-page.php:426
+#: includes/customizer/options/PMPro/tables.php:304
+msgid "Border Radius"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:259
+#: includes/customizer/options/PMPro/blocks-button.php:436
+#: includes/customizer/options/PMPro/blocks-tag-a.php:229
+#: includes/customizer/options/PMPro/blocks.php:286
+#: includes/customizer/options/PMPro/general.php:339
+#: includes/customizer/options/PMPro/membership-login-page.php:479
+msgid "Padding"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:276
+#: includes/customizer/options/PMPro/blocks-button.php:453
+#: includes/customizer/options/PMPro/blocks-tag-a.php:246
+#: includes/customizer/options/PMPro/blocks.php:339
+#: includes/customizer/options/PMPro/membership-login-page.php:532
+msgid "Margin"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:295
+msgid "Normal state. Targets .pmpro_btn-cancel."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-button.php:321
+msgid "Hover state for cancel button."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-tag-a.php:48
+msgid "Tag A"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks-tag-a.php:89
+msgid "Normal state. Targets .pmpro_card_action>a, .pmpro_actions_nav-right>a."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:49
+msgid "PMPro Blocks"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:77
+msgid "Set the background color or gradient for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:105
+msgid "Choose the border style for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:160
+msgid "Set the border width for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:187
+msgid "Set the border color for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:234
+msgid "Set the border radius for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:287
+msgid "Set the padding for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:340
+msgid "Set the margin for PMPro blocks."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:363
+msgid "Box Shadow"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:364
+msgid "Set the box shadow for PMPro blocks. Use CSS box-shadow syntax (e.g., \"0 2px 4px rgba(0,0,0,0.1)\" or \"none\")."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:381
+msgid "Card Title Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:382
+msgid "Set the text color for card titles (h2.pmpro_card_title)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:402
+msgid "Paragraph Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/blocks.php:403
+msgid "Set the text color for paragraphs inside PMPro blocks."
+msgstr ""
+
 #: includes/customizer/options/PMPro/general.php:48
 msgid "PMPro General"
 msgstr ""
@@ -1615,20 +2212,8 @@ msgstr ""
 msgid "Customize general Paid Memberships Pro settings."
 msgstr ""
 
-#: includes/customizer/options/PMPro/general.php:68
-msgid "General"
-msgstr ""
-
 #: includes/customizer/options/PMPro/general.php:69
 msgid "General PMPro settings and options."
-msgstr ""
-
-#: includes/customizer/options/PMPro/general.php:72
-msgid "Design"
-msgstr ""
-
-#: includes/customizer/options/PMPro/general.php:73
-msgid "Visual design and styling options."
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:92
@@ -1679,16 +2264,8 @@ msgstr ""
 msgid "Pick a color or gradient for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
 msgstr ""
 
-#: includes/customizer/options/PMPro/general.php:286
-msgid "Border Radius"
-msgstr ""
-
 #: includes/customizer/options/PMPro/general.php:287
 msgid "Set the border radius for .saykoai-limit-modal-content (styles applied via CSS, not inline)."
-msgstr ""
-
-#: includes/customizer/options/PMPro/general.php:339
-msgid "Padding"
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:340
@@ -1744,18 +2321,32 @@ msgid "Set the text alignment for the popup content."
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:464
+#: includes/customizer/options/PMPro/membership-login-page.php:100
+#: includes/customizer/options/PMPro/membership-login-page.php:136
+#: includes/customizer/options/PMPro/membership-login-page.php:172
+#: includes/customizer/options/PMPro/membership-login-page.php:222
 msgid "Left"
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:472
+#: includes/customizer/options/PMPro/membership-login-page.php:105
+#: includes/customizer/options/PMPro/membership-login-page.php:141
+#: includes/customizer/options/PMPro/membership-login-page.php:180
+#: includes/customizer/options/PMPro/membership-login-page.php:230
 msgid "Center"
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:477
+#: includes/customizer/options/PMPro/membership-login-page.php:110
+#: includes/customizer/options/PMPro/membership-login-page.php:146
+#: includes/customizer/options/PMPro/membership-login-page.php:185
+#: includes/customizer/options/PMPro/membership-login-page.php:235
 msgid "Right"
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:485
+#: includes/customizer/options/PMPro/membership-login-page.php:193
+#: includes/customizer/options/PMPro/membership-login-page.php:243
 msgid "Justify"
 msgstr ""
 
@@ -1837,10 +2428,6 @@ msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:660
 msgid "Text color for .saykoai-limit-modal-progress-text"
-msgstr ""
-
-#: includes/customizer/options/PMPro/general.php:679
-msgid "Button Settings"
 msgstr ""
 
 #: includes/customizer/options/PMPro/general.php:680
@@ -1947,6 +2534,350 @@ msgstr ""
 msgid "Upgrade Larger"
 msgstr ""
 
+#: includes/customizer/options/PMPro/membership-login-page.php:48
+msgid "Membership Login Page"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:64
+msgid "Membership Login Page Settings"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:65
+msgid "Customize the membership login page appearance and behavior."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:70
+msgid "General login page settings."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:93
+msgid "Username or Email Address"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:94
+msgid "Set the justify-content property for the label tag under .login-username."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:129
+msgid " Remember Me"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:130
+msgid "Set the justify-content property for .login-remember."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:165
+msgid "Lost Password"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:166
+msgid "Set the text-align property for .pmpro_actions_nav."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:215
+msgid "Submit Button Alignment"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:216
+msgid "Set the text-align property for p.login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:269
+msgid "Login Card Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:270
+msgid "Set the background color or gradient for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:298
+msgid "Choose the border style for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:353
+msgid "Set the border width for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:380
+msgid "Set the border color for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:427
+msgid "Set the border radius for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:480
+msgid "Set the padding for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:533
+msgid "Set the margin for .pmpro_card.pmpro_login_wrap."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:560
+msgid "Username Label Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:561
+msgid "Set the text color for the label tag under .login-username."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:581
+msgid "Password Label Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:582
+msgid "Set the text color for the label tag under .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:602
+msgid "Password Toggle Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:603
+msgid "Set the text color for the span tag with class pmpro_form_field-password-toggle-state."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:623
+msgid "Remember Me Label Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:624
+msgid "Set the text color for the label tag under .login-remember."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:644
+msgid "Lost Password Link Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:645
+msgid "Set the text color for the a tag under .pmpro_actions_nav."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:663
+msgid "Input Fields Styling"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:664
+msgid "Customize the input fields appearance and layout."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:684
+msgid "Input Fields Background Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:685
+msgid "Set the background color for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:705
+msgid "Input Fields Border Style"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:706
+msgid "Set the border style for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:760
+msgid "Input Fields Border Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:761
+msgid "Set the border width for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:787
+msgid "Input Fields Border Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:788
+msgid "Set the border color for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:834
+msgid "Input Fields Border Radius"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:835
+msgid "Set the border radius for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:861
+msgid "Input Fields Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:862
+msgid "Set the text color for input fields under .login-username and .login-password."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:879
+msgid "Submit Button Styling"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:880
+msgid "Customize the submit button appearance and layout."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:901
+msgid "Submit Button Background Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:902
+msgid "Set the background color for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:922
+msgid "Submit Button Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:923
+msgid "Set the text color for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:943
+msgid "Submit Button Border Style"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:944
+msgid "Set the border style for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:998
+msgid "Submit Button Border Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:999
+msgid "Set the border width for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1025
+msgid "Submit Button Border Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1026
+msgid "Set the border color for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1072
+msgid "Submit Button Border Radius"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1073
+msgid "Set the border radius for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1125
+msgid "Submit Button Padding"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1126
+msgid "Set the padding for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1178
+msgid "Submit Button Margin"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1179
+msgid "Set the margin for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1205
+msgid "Submit Button Width"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1206
+msgid "Set the width for the submit button under .login-submit."
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1212
+msgid "25%"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1217
+msgid "50%"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1222
+msgid "75%"
+msgstr ""
+
+#: includes/customizer/options/PMPro/membership-login-page.php:1227
+msgid "100%"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:48
+msgid "Tables"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:65
+msgid "Table Background"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:66
+msgid "Set the background color for PMPro tables."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:93
+msgid "Table Text Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:94
+msgid "Set the text color for PMPro tables."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:114
+msgid "Table Link Color"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:115
+msgid "Set the color for links inside PMPro tables."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:136
+msgid "Success Tag Styling"
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:137
+msgid "Customize the appearance of success tags (span.pmpro_tag.pmpro_tag-success)."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:155
+msgid "Set the background color for success tags."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:176
+msgid "Choose the border style for success tags."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:231
+msgid "Set the border width for success tags."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:258
+msgid "Set the border color for success tags."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:305
+msgid "Set the border radius for success tags."
+msgstr ""
+
+#: includes/customizer/options/PMPro/tables.php:332
+msgid "Set the text color for success tags."
+msgstr ""
+
+#: includes/frontend/class-saykoai-social-share.php:48
+msgid "Copied!"
+msgstr ""
+
+#: includes/frontend/class-saykoai-social-share.php:108
+msgid "Share this post"
+msgstr ""
+
+#: includes/frontend/class-saykoai-social-share.php:115
+msgid "Copy post link"
+msgstr ""
+
 #: src/Chat/ChatAjaxHandler.php:56
 msgid "User must be logged in"
 msgstr ""
@@ -1956,7 +2887,7 @@ msgid "Chat ID is required"
 msgstr ""
 
 #: src/Chat/ChatAjaxHandler.php:85
-#: src/Chat/ChatController.php:178
+#: src/Chat/ChatController.php:209
 msgid "Failed to create chat"
 msgstr ""
 
@@ -1964,7 +2895,7 @@ msgstr ""
 #: src/Chat/ChatAjaxHandler.php:150
 #: src/Chat/ChatAjaxHandler.php:187
 #: src/Chat/ChatAjaxHandler.php:216
-#: src/Chat/ChatController.php:155
+#: src/Chat/ChatController.php:186
 msgid "Chat not found"
 msgstr ""
 
@@ -1981,7 +2912,7 @@ msgid "Failed to add message"
 msgstr ""
 
 #: src/Chat/ChatAjaxHandler.php:222
-#: src/Chat/ChatController.php:218
+#: src/Chat/ChatController.php:258
 msgid "Failed to delete chat"
 msgstr ""
 
@@ -1989,7 +2920,13 @@ msgstr ""
 msgid "Chat deleted successfully"
 msgstr ""
 
-#: src/Chat/ChatController.php:199
+#: src/Chat/ChatController.php:180
+#: src/Chat/ChatController.php:228
+#: src/Chat/ChatController.php:252
+msgid "You cannot access this chat."
+msgstr ""
+
+#: src/Chat/ChatController.php:234
 msgid "Failed to update chat"
 msgstr ""
 
